@@ -74,28 +74,31 @@ input{font-family:inherit}
 #loupe.tl{left:10px;top:10px}#loupe.tr{right:10px;top:10px}
 #loupe.bl{left:10px;bottom:14px}#loupe.br{right:10px;bottom:14px}
 
-/* ---------- live hud (정렬 / 신호등) ---------- */
-#liveHud{position:absolute;left:8px;right:8px;top:44px;display:flex;justify-content:space-between;
-  align-items:flex-start;gap:8px;z-index:4;pointer-events:none}
-.lh-left{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
-.s-chip{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:8px;
+/* ---------- live hud (정렬 / 신호등) : v2.3 초슬림 상단 바 ---------- */
+#liveHud{position:absolute;left:8px;right:44px;top:calc(3px + var(--sat));display:flex;justify-content:space-between;
+  align-items:flex-start;gap:6px;z-index:6;pointer-events:none}
+.lh-left{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;flex:1 1 auto}
+.lh-right{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+#liveHud .align-chip{max-width:172px}
+.s-chip{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;
   background:rgba(38,28,6,.86);border:1px solid rgba(255,201,60,.5);color:#ffd76b;white-space:nowrap}
-.s-chip b{font-size:9.5px;font-weight:900;color:#04121f;background:#ffc93c;border-radius:4px;padding:0 4px}
-.align-chip{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:5px 9px;
-  border-radius:9px;background:rgba(6,10,17,.82);border:1px solid rgba(120,150,200,.3);color:#c8d6ee;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
-.align-chip i{width:7px;height:7px;border-radius:50%;background:#5b6b85;flex:0 0 auto}
+.s-chip b{font-size:9px;font-weight:900;color:#04121f;background:#ffc93c;border-radius:4px;padding:0 3px}
+.align-chip{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 8px;
+  border-radius:8px;background:rgba(6,10,17,.78);border:1px solid rgba(120,150,200,.3);color:#c8d6ee;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;
+  max-width:224px;overflow:hidden;text-overflow:ellipsis}
+.align-chip i{width:6px;height:6px;border-radius:50%;background:#5b6b85;flex:0 0 auto}
 .align-chip.ok{color:#8ff0bb;border-color:rgba(30,224,123,.5);background:rgba(8,32,20,.84)}
 .align-chip.ok i{background:#1ee07b;box-shadow:0 0 6px rgba(30,224,123,.95)}
 .align-chip.warn{color:#ffd27a;border-color:rgba(255,190,60,.5);background:rgba(38,28,6,.84)}
 .align-chip.warn i{background:#ffc93c;box-shadow:0 0 6px rgba(255,201,60,.9)}
-.tl-chip{display:flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:12px;
-  background:rgba(6,10,17,.82);border:1px solid rgba(120,150,200,.3);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:94px}
-.tl-chip .tl-dot{width:15px;height:15px;border-radius:50%;background:#5b6b85;flex:0 0 auto;transition:background .12s}
-.tl-col{display:flex;flex-direction:column;line-height:1.05}
-.tl-col b{font-size:14px;font-weight:900;color:#c8d6ee;letter-spacing:-.2px}
-.tl-col span{font-size:10px;font-weight:700;color:#8b9cbb;font-variant-numeric:tabular-nums}
+.tl-chip{display:flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border-radius:11px;
+  background:rgba(6,10,17,.80);border:1px solid rgba(120,150,200,.3);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:88px}
+.tl-chip .tl-dot{width:13px;height:13px;border-radius:50%;background:#5b6b85;flex:0 0 auto;transition:background .12s}
+.tl-col{display:flex;flex-direction:column;line-height:1.02}
+.tl-col b{font-size:13px;font-weight:900;color:#c8d6ee;letter-spacing:-.2px}
+.tl-col span{font-size:9.5px;font-weight:700;color:#8b9cbb;font-variant-numeric:tabular-nums}
 .tl-chip.ok{border-color:rgba(30,224,123,.6);background:rgba(8,32,20,.86)}
 .tl-chip.ok .tl-dot{background:#1ee07b;box-shadow:0 0 11px rgba(30,224,123,.95)}
 .tl-chip.ok b{color:#7cf3b3}
@@ -103,54 +106,49 @@ input{font-family:inherit}
 .tl-chip.ng .tl-dot{background:#ff5468;box-shadow:0 0 11px rgba(255,84,104,.95)}
 .tl-chip.ng b{color:#ff97a5}
 .tl-chip.ng span{color:#e0a3ac}
+.tl-chip.warn{border-color:rgba(255,190,60,.55);background:rgba(38,28,6,.86)}
+.tl-chip.warn .tl-dot{background:#ffc93c;box-shadow:0 0 9px rgba(255,201,60,.9)}
+.tl-chip.warn b{color:#ffd76b}
 
-/* ---------- live control bar ---------- */
-#liveBar{position:absolute;left:8px;right:8px;bottom:112px;z-index:4;display:flex;flex-direction:column;gap:6px}
-.lb-row{display:flex;align-items:center;gap:6px}
-.lb-toggle{height:32px;padding:0 10px;border-radius:9px;font-size:11px;font-weight:900;white-space:nowrap;
-  background:rgba(10,16,26,.86);border:1px solid rgba(120,150,200,.3);color:#8fa3c2;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.lb-toggle.on{color:#8ff0bb;border-color:rgba(30,224,123,.55);background:rgba(8,32,20,.82)}
-/* 기준선 방향 원탭 스위치 (동서 / 남북) */
-.lb-dirrow{gap:6px}
+/* v2.3 : LIVE 전용 풀스크린 크롬 — 상단은 초슬림 투명 바만 */
+#app.live #topbar{position:absolute;left:0;right:0;top:0;z-index:7;justify-content:flex-end;
+  padding:calc(3px + var(--sat)) 8px 3px;background:transparent;border-bottom:none;pointer-events:none}
+#app.live #topbar .tb-left{display:none}
+#app.live #btnHelp{display:none}
+#app.live .tb-right{pointer-events:auto;gap:6px}
+#app.live .status-chip{height:25px;font-size:10px;padding:0 8px;background:rgba(6,10,17,.74);
+  border-color:rgba(120,150,200,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#app.live .status-chip .dot{width:7px;height:7px}
+#app.live .icon-btn{width:30px;height:30px;background:rgba(6,10,17,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#app.live .status-chip.mini-hide{display:none}
+
+/* ---------- live control bar : v2.3 얇은 1줄 플로팅 바 ---------- */
+#liveBar{position:absolute;left:8px;right:8px;bottom:calc(6px + var(--sab));z-index:6;
+  display:flex;align-items:center;gap:5px;padding:5px 6px;border-radius:15px;
+  background:rgba(7,11,18,.70);border:1px solid rgba(120,150,200,.22);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.lb-modes{display:flex;flex:1 1 auto;min-width:0;border:1px solid rgba(120,150,200,.26);border-radius:10px;overflow:hidden}
+.lb-mode{flex:1 1 0;height:34px;font-size:11.5px;font-weight:900;color:#9fb2cc;background:rgba(10,16,26,.55);white-space:nowrap}
+.lb-mode.on{color:#04121f;background:linear-gradient(180deg,#84cbff,#2f8bff)}
+.lb-mode.on.manual{color:#231503;background:linear-gradient(180deg,#ffd479,#f0a020)}
+.lb-key{flex:0 0 auto;height:34px;padding:0 9px;border-radius:10px;font-size:11px;font-weight:900;white-space:nowrap;
+  background:rgba(12,19,30,.85);border:1px solid rgba(120,150,200,.28);color:#dfe9fb}
+.lb-key:active{background:rgba(35,52,80,.95)}
+.lb-key.done{color:#8ff0bb;border-color:rgba(30,224,123,.5);background:rgba(8,32,20,.85)}
+#btnShutter{background:rgba(255,255,255,.94);color:#0a1220;border-color:rgba(255,255,255,.9);padding:0 11px}
+#btnShutter:active{background:#dce8f8}
+
+/* ---------- settings helper ---------- */
 .dir-lab{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.3px;color:#93a6c4}
 .dir-btn{flex:1 1 0;height:36px;border-radius:11px;font-size:12.5px;font-weight:900;white-space:nowrap;
   display:flex;align-items:center;justify-content:center;gap:5px;
-  background:rgba(10,16,26,.88);border:1px solid rgba(120,150,200,.3);color:#c2d2ea;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  background:rgba(10,16,26,.88);border:1px solid rgba(120,150,200,.3);color:#c2d2ea}
 .dir-btn i{font-style:normal;font-size:9.5px;font-weight:800;color:#8fa3c2}
 .dir-btn:active{transform:translateY(1px)}
 .dir-btn.on{color:#04121f;border-color:rgba(120,190,255,.95);
   background:linear-gradient(180deg,#84cbff,#2f8bff);
   box-shadow:0 0 0 1px rgba(120,190,255,.4),0 6px 16px rgba(40,130,230,.32)}
 .dir-btn.on i{color:#0a2a44}
-#orientRow{display:flex;gap:6px;align-items:center;padding:6px 10px 2px;flex:0 0 auto}
-#btRow{display:flex;gap:6px;align-items:center;padding:2px 10px 0;flex:0 0 auto}
-#btRow .dir-btn{height:32px;font-size:11.5px}
-/* 버트/팁 위치 (LIVE 퀵 제어) */
-.lb-btrow .dir-btn{height:30px;font-size:11.5px;border-radius:9px}
-.lb-slider{flex:1 1 auto;display:flex;align-items:center;gap:6px;height:32px;padding:0 9px;border-radius:9px;
-  background:rgba(10,16,26,.86);border:1px solid rgba(120,150,200,.3);min-width:0}
-.lb-slider span{font-size:10px;font-weight:800;color:#93a6c4;white-space:nowrap}
-.lb-slider input[type=range]{height:22px;margin:0;flex:1 1 auto;min-width:40px}
-.lb-slider input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6px}
-.lb-mini{height:32px;padding:0 9px;border-radius:9px;font-size:11px;font-weight:800;white-space:nowrap;
-  background:rgba(10,16,26,.86);border:1px solid rgba(120,150,200,.3);color:#dfe9fb}
-.lb-btn{flex:1 1 0;height:34px;border-radius:10px;font-size:11.5px;font-weight:800;white-space:nowrap;
-  background:rgba(10,16,26,.86);border:1px solid rgba(120,150,200,.3);color:#dfe9fb;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.lb-btn:active{background:rgba(35,52,80,.95)}
-.lb-btn.done{color:#8ff0bb;border-color:rgba(30,224,123,.5);background:rgba(8,32,20,.82)}
-
-/* ---------- shutter ---------- */
-#shutterBar{position:absolute;left:0;right:0;bottom:0;padding:0 0 14px;display:flex;flex-direction:column;
-  align-items:center;gap:6px;z-index:4;pointer-events:none}
-#shutterBar > *{pointer-events:auto}
-#btnShutter{width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.85);
-  display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25)}
-#btnShutter .sh-inner{width:52px;height:52px;border-radius:50%;background:#fff;display:block}
-#btnShutter:active .sh-inner{transform:scale(.92)}
-.sh-hint{font-size:10.5px;color:#c8d6ee;background:rgba(6,10,17,.7);padding:3px 9px;border-radius:20px}
 
 /* ---------- start overlay ---------- */
 #startOverlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
@@ -376,10 +374,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
     <div id="liveHud" class="hidden">
       <div class="lh-left">
-        <div id="alignChip" class="align-chip"><i></i><span id="alignTxt">인식 중…</span></div>
+        <div id="alignChip" class="align-chip hidden"><i></i><span id="alignTxt">인식 중…</span></div>
         <div id="sChip" class="s-chip hidden"><b>S</b><span id="sTxt">S자 휨 · 합산 0.0mm</span></div>
       </div>
-      <div id="tlChip" class="tl-chip"><i class="tl-dot"></i><div class="tl-col"><b id="tlState">—</b><span id="tlVal">0.0mm</span></div></div>
+      <div class="lh-right">
+        <div id="tlChip" class="tl-chip"><i class="tl-dot"></i><div class="tl-col"><b id="tlState">—</b><span id="tlVal">—</span></div></div>
+      </div>
     </div>
 
     <div id="zoomBar" class="hidden">
@@ -394,32 +394,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </div>
 
     <div id="liveBar" class="hidden">
-      <div class="lb-row lb-dirrow">
-        <span class="dir-lab">기준선</span>
-        <button class="dir-btn on" id="lbDirH" data-o="h">↔ 동서 <i>가로</i></button>
-        <button class="dir-btn" id="lbDirV" data-o="v">↕ 남북 <i>세로</i></button>
+      <div class="lb-modes" id="lbModeSeg">
+        <button class="lb-mode on" id="lbModeAuto">🤖 자동</button>
+        <button class="lb-mode" id="lbModeManual">👆 직접</button>
       </div>
-      <div class="lb-row lb-btrow">
-        <span class="dir-lab">버트</span>
-        <button class="dir-btn on" id="lbBtA" data-bt="0">왼쪽=버트</button>
-        <button class="dir-btn" id="lbBtB" data-bt="1">오른쪽=버트</button>
-      </div>
-      <div class="lb-row">
-        <button class="lb-toggle on" id="lbAuto">자동 검출 ON</button>
-        <label class="lb-slider"><span>민감도</span><input type="range" id="lbThr" min="15" max="130" step="5" value="55"></label>
-      </div>
-      <div class="lb-row">
-        <button class="lb-btn" id="lbCalib">📏 300mm 교정</button>
-        <button class="lb-btn" id="lbSave0">0° 저장</button>
-        <button class="lb-btn" id="lbSave90">90° 저장</button>
-      </div>
-    </div>
-
-    <div id="shutterBar" class="hidden">
-      <button id="btnShutter" aria-label="홀드">
-        <span class="sh-inner"></span>
-      </button>
-      <div class="sh-hint" id="shHint">홀드 = 이 화면을 잡아 정밀 확인</div>
+      <button class="lb-key" id="btnShutter">◉ 홀드</button>
+      <button class="lb-key" id="lbSave0">0° 저장</button>
+      <button class="lb-key" id="lbSave90">90° 저장</button>
     </div>
 
     <div id="startOverlay">
@@ -446,18 +427,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </div>
 
     <div id="panelBody"></div>
-
-    <div id="orientRow">
-      <span class="dir-lab">기준선</span>
-      <button class="dir-btn" id="phDirH" data-o="h">↔ 동서 <i>가로</i></button>
-      <button class="dir-btn" id="phDirV" data-o="v">↕ 남북 <i>세로</i></button>
-    </div>
-
-    <div id="btRow">
-      <span class="dir-lab">버트</span>
-      <button class="dir-btn" id="btA" data-bt="0">왼쪽=버트</button>
-      <button class="dir-btn" id="btB" data-bt="1">오른쪽=버트</button>
-    </div>
 
     <div id="dirRow" class="hidden"></div>
 
@@ -514,6 +483,22 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <button data-i="200">200ms</button>
           <button data-i="300">300ms</button>
         </div>
+        <button class="btn sm w100" id="lbCalib">📏 지금 화면으로 교정</button>
+        <p class="hintline">화면을 잡아 자의 <b>0mm·300mm 눈금</b>(또는 버트·팁)을 터치해 mm 눈금을 다시 잡습니다. 교정은 같은 거치에서 한 번이면 충분합니다.</p>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>👆 직접 지정 모드</summary>
+      <div class="sec-body">
+        <p class="hintline">LIVE 아래 <b>👆 직접</b>을 고른 뒤 화면에서 <b>시작점 → 끝점</b>을 터치하면 그 자리에 기준선·±공차선이 그려집니다. 이어 <b>3점째</b>를 터치하면 그 점의 휨(mm)을 잽니다.</p>
+        <div class="row between" style="margin-top:12px"><span class="lab">지정 구간 자동 추적</span><span class="val" id="lbTrackTxt">ON</span></div>
+        <div class="seg2" id="segTrack">
+          <button data-t="1">자동 추적 ON</button>
+          <button data-t="0">자동 추적 OFF</button>
+        </div>
+        <p class="hintline">켜두면 지정한 두 점 사이 <b>띠 안에서만</b> 낚싯대 휨을 실시간으로 잽니다. 띠 밖 배경·다른 물체는 측정하지 않습니다.</p>
+        <button class="btn sm w100" id="lbRoiReset">↺ 지정 구간 초기화 (다시 지정)</button>
       </div>
     </details>
 
@@ -610,7 +595,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <button class="btn danger w100" id="btnWipe">저장된 설정 전부 지우기</button>
-    <div class="sheet-note">v2.2 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.3 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
 
@@ -620,20 +605,25 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <h4>🎥 실시간(LIVE) 모드 — 기본 화면</h4>
     <ol>
       <li>앱을 열면 <b>실시간 카메라</b>가 바로 켜집니다. (https 주소·회사 서버에서 열 때)</li>
-      <li><b>[↔ 동서] / [↕ 남북]</b> 버튼 한 번으로 기준선 방향을 바꿉니다. 사진 모드의 같은 버튼·설정의 ‘기준선 방향’과 항상 같은 상태입니다.</li>
-      <li>화면 양옆 <b>±공차 한계선</b>, 양끝 <b>정렬 타겟(◎ 버트 / ◎ 팁)</b>이 상시 표시됩니다. 남북(세로)에서는 상·하단 조작 바에 가리지 않는 구간 안에 타겟이 그려집니다.</li>
-      <li>낚싯대 <b>버트(굵은 끝)를 어느 쪽에 두었는지</b>에 따라 <b>[버트 ← →]</b> 버튼으로 위치를 바꿉니다. 바꾸면 타겟 라벨과 <b>버트에서 OOcm</b> 거리 기준이 함께 바뀝니다.</li>
-      <li>낚싯대 양끝을 두 타겟 자리에 맞추면 좌측에 <b>정렬 OK</b>, 우측 신호등에 <b>휨(mm)과 초록불/빨간불</b>이 뜹니다. 터치할 필요 없습니다.</li>
-      <li>자동 검출 궤적은 <b>공차 이내 = 초록</b>, <b>공차를 벗어난 구간 = 빨간 굵은 선 + 반투명 하이라이트</b>로 표시되고, 벗어난 구간마다 <b>원형 마커와 이탈 mm</b>가 붙습니다. 중간중간 휘거나(S자) 이음매에서 꺾인(조합곡) 곳도 그대로 드러납니다.</li>
-      <li>양쪽 이탈이 모두 기준치의 50%를 넘으면 좌측에 <b>S자 휨 · 합산 mm</b>(좌+우 폭, 참고값)가 함께 뜹니다. 판정은 언제나 <b>최대 단측 이탈(보우)</b> 기준입니다.</li>
-      <li>맞지 않으면 <b>정렬 맞춤 필요</b>가 뜹니다. 낚싯대를 타겟 높이에 맞춰 다시 놓으세요.</li>
-      <li>결과가 확정되면 <b>0° 저장</b> → 낚싯대만 90° 돌려 다시 측정 → <b>90° 저장</b> → 최종 판정.</li>
-      <li><b>민감도</b> 슬라이더로 검출 세기를 현장 조명에 맞춥니다(그림자가 잡히면 올림, 놓치면 내림).</li>
+      <li>화면 대부분을 카메라 영상이 차지합니다. 상단에는 <b>작은 신호등(OK/NG · 휨 mm)</b>과 <b>⚙ 설정</b>, 하단에는 <b>자동/직접 · 홀드 · 0° · 90°</b> 버튼만 있습니다.</li>
+      <li>방향(동서/남북)·버트 위치·민감도·교정은 모두 <b>⚙ 설정</b> 안에서 바꿉니다.</li>
+      <li>화면 중앙의 <b>기준선 띠(±공차 한계선)</b> 안에 낚싯대가 들어와 <b>정렬 OK</b>가 되면 그때 휨(mm)과 OK/NG가 표시됩니다. <b>띠 밖의 배경이나 떨어진 물체는 측정하지 않습니다.</b></li>
+      <li>낚싯대 양끝을 두 타겟 자리에 맞추면 좌측에 정렬 상태가, 우측 신호등에 <b>휨(mm)과 초록불/빨간불</b>이 뜹니다. 터치할 필요 없습니다.</li>
+      <li>자동 검출 궤적은 <b>공차 이내 = 초록</b>, <b>공차를 벗어난 구간 = 빨간 굵은 선 + 반투명 하이라이트</b>로 표시되고, 벗어난 구간마다 <b>원형 마커와 이탈 mm</b>가 붙습니다.</li>
+      <li>결과가 확정되면 <b>0°</b> → 낚싯대만 90° 돌려 다시 측정 → <b>90°</b> → 최종 판정.</li>
       <li>정밀 확인이 필요하면 <b>◉ 홀드</b>를 눌러 화면을 잡은 뒤 확대·터치로 미세 확인하고, 끝나면 <b>🎥 LIVE 복귀</b>.</li>
+    </ol>
+    <h4>👆 직접 지정 모드 — 내가 원하는 구간만</h4>
+    <ol>
+      <li>하단 <b>👆 직접</b>을 누릅니다. 화면 위에 <b>시작점(1점)</b>과 <b>끝점(2점)</b>을 터치하세요. (낚싯대가 비스듬히 놓였어도 그 두 점을 잇는 기준선이 자동으로 생깁니다.)</li>
+      <li>그 두 점을 잇는 <b>맞춤 기준 직선</b>과 <b>±공차 평행 한계선</b>이 그 자리에 그려집니다.</li>
+      <li><b>3점째</b>를 터치하면 그 점의 휨(mm)을 수동으로 잽니다. 여러 곳을 찍으면 최대값으로 판정합니다.</li>
+      <li><b>⚙ 설정 → 직접 지정 모드</b>의 <b>지정 구간 자동 추적</b>이 켜져 있으면, 그 두 점 사이 띠 안에서 낚싯대 휨을 실시간으로 잽니다. 띠 밖 물체는 무시합니다.</li>
+      <li>다시 지정하려면 <b>⚙ 설정 → 직접 지정 모드 → ↺ 지정 구간 초기화</b>를 누르세요.</li>
     </ol>
     <h4>📏 교정 (한 번만) — 낚싯대 길이 / 기준 자</h4>
     <p><b>낚싯대 길이 기준(기본)</b>은 설정의 <b>낚싯대 길이</b>(예: 2,100mm)만 넣으면 됩니다. ② 양끝 정렬에서 <b>버트·팁 두 점</b>을 터치하면 그 화면 거리를 낚싯대 길이로 계산해 <b>mm 눈금</b>을 잡습니다. LIVE에서는 낚싯대 양끝을 타겟(10~90%)에 맞추는 것만으로 같은 기준을 씁니다.</p>
-    <p><b>기준 자</b>로 더 정밀하게 잡고 싶으면 설정에서 <b>교정 기준 = 기준 자</b>를 고르세요. LIVE 아래 <b>📏 자 300mm 교정</b>을 눌러 화면을 잡고, 자의 <b>0mm 눈금</b>과 <b>300mm 눈금</b>을 차례로 터치하면 됩니다. 교정값은 폰에 자동 저장됩니다.</p>
+    <p><b>기준 자</b>로 더 정밀하게 잡고 싶으면 설정에서 <b>교정 기준 = 기준 자</b>를 고르세요. <b>⚙ 설정 → 실시간 자동 검출 → 📏 지금 화면으로 교정</b>을 누른 뒤, 자의 <b>0mm 눈금</b>과 <b>300mm 눈금</b>을 차례로 터치하면 됩니다. 교정값은 폰에 자동 저장됩니다.</p>
     <p>아직 교정 전이면 <b>미교정(기본값)</b>으로 표시되고, 한계선이 점선으로 그려집니다.</p>
     <h4>0. 준비 (30초)</h4>
     <ol>
@@ -673,6 +663,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 /* ============================================================
    낚싯대 직진도 측정기 · 단일 HTML / 오프라인
+   v2.3 : LIVE 풀스크린(얇은 1줄 바 · 세부설정은 ⚙ 설정으로)
+          + 기준선 띠(ROI) 안의 낚싯대만 측정 (정렬 OK 일 때 유효)
+          + 👆 직접 지정 모드 (2점 기준선 + 3점 수동 측정 + 지정 구간 자동 추적)
    v2.2 : 실시간(LIVE) 카메라 + 자동 중심선 검출 + 정렬/합불 라이브 판정
           + 동서(가로)/남북(세로) 원탭 전환 + S자(다중) 휨·조합곡 피크 표시
           + 버트/팁 위치(반전) 설정 + 낚싯대 길이 기준 교정 + 버트에서 실거리(cm) 표시
@@ -711,6 +704,7 @@ var LS_KEY = 'rodStraightness.v1';
 var MAXPTS = 12;
 var GUESS_MM_W = 300;          /* 미교정 시 가정하는 화면 폭 */
 var DET_MAXDIM = 640;          /* 자동 검출용 다운스케일 최대 변 */
+var ROI_HALF_MM = 14;          /* v2.3: 기준선 좌우로 이만큼(mm) 띠 안만 측정 */
 
 /* ---------- state ---------- */
 var S = {
@@ -731,10 +725,11 @@ var S = {
   lastCalib:null,
   heldFromLive:false, quickCal:false,
   live:{
-    auto:true, thr:55, alignTolMm:2.0, interval:180,
+    auto:true, thr:55, alignTolMm:2.0, interval:180, mode:'auto', track:true,
     mm:null, alignMm:null, alignOk:false, found:false,
     hist:[], histA:[], lastRun:0
   },
+  roi:{ p1:null, p2:null, pts:[], mm:null, res:null, base:null, hist:[], track:true },
   liveRes:null
 };
 var rafOn = false;
@@ -768,6 +763,8 @@ function loadSettings(){
       if(typeof o.live.thr==='number' && o.live.thr>=10 && o.live.thr<=140) S.live.thr=o.live.thr;
       if(typeof o.live.alignTolMm==='number' && o.live.alignTolMm>0) S.live.alignTolMm=o.live.alignTolMm;
       if(typeof o.live.interval==='number' && o.live.interval>=100) S.live.interval=o.live.interval;
+      if(o.live.mode==='manual'||o.live.mode==='auto') S.live.mode=o.live.mode;
+      if(typeof o.live.track==='boolean'){ S.live.track=o.live.track; S.roi.track=o.live.track; }
     }
   }catch(e){}
 }
@@ -777,7 +774,8 @@ function saveSettings(){
       tolMm:S.tolMm, rulerMm:S.rulerMm, judgeMode:S.judgeMode, orient:S.orient,
       btFlip:S.btFlip, rodMm:S.rodMm, scaleSrc:S.scaleSrc, rodCal:S.rodCal,
       color:S.color, lineW:S.lineW, loupeX:S.loupeX, lotName:S.lotName, lastCalib:S.lastCalib,
-      live:{ auto:S.live.auto, thr:S.live.thr, alignTolMm:S.live.alignTolMm, interval:S.live.interval }
+      live:{ auto:S.live.auto, thr:S.live.thr, alignTolMm:S.live.alignTolMm, interval:S.live.interval,
+             mode:S.live.mode, track:S.roi.track }
     }));
   }catch(e){}
 }
@@ -891,6 +889,12 @@ function fitView(){
   if(!S.srcW || !S.srcH || !S.view.w) return;
   var w=S.view.w, h=S.view.h;
   var s = Math.min(w/S.srcW, h/S.srcH);
+  if(S.mode==='live' && S.srcH >= S.srcW){
+    /* v2.3: 세로 카메라 화면은 화면 높이의 90%까지 채운다(양옆만 살짝 잘림).
+       상·하단 바는 그 여백에 떠서 영상을 가리지 않는다. */
+    var cover = Math.max(w/S.srcW, h/S.srcH);
+    s = Math.min(cover, Math.max(s, 0.90*h/S.srcH));
+  }
   S.view.s = s; S.fitS = s;
   S.view.tx = (w - S.srcW*s)/2;
   S.view.ty = (h - S.srcH*s)/2;
@@ -1116,6 +1120,10 @@ function drawOverlay(g, V, ui){
   if(!S.srcW) return;
   var ts = function(x,y){ return { x:x*V.s+V.tx, y:y*V.s+V.ty }; };
   CLIP.w = V.w; CLIP.h = V.h;
+  if(S.live.mode==='manual' && (S.mode==='live' || S.heldFromLive)){
+    drawRoi(g, V, ui);
+    return;
+  }
   var col = S.color;
   var isTir = S.judgeMode==='tir';
   var pmm = pmmNow();
@@ -1198,6 +1206,108 @@ function drawOverlay(g, V, ui){
       pill(g, sp.x + nx*sgn2*(ui.font*1.7), sp.y + ny*sgn2*(ui.font*1.7),
         pt.mm.toFixed(1)+'mm', { color:'#fff', bg:pc, font:ui.font-0.4, h:ui.font+5, padX:5 });
     }
+  }
+}
+
+/* ============================================================
+   👆 직접 지정 모드 그리기 — 맞춤 기준선 · ±공차선 · 지정 구간 추적
+   ============================================================ */
+function drawRoi(g, V, ui){
+  var R = S.roi;
+  var col = S.color;
+  var ts = function(x,y){ return { x:x*V.s+V.tx, y:y*V.s+V.ty }; };
+  var pmm = pmmNow();
+  var tolPx = pmm ? (S.tolMm/judgeFactor())*pmm*V.s : 0;
+
+  var B = roiBaseline();
+  if(B){
+    var a = ts(B.a.x, B.a.y), b = ts(B.b.x, B.b.y);
+    var dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1;
+    var ux=dx/L, uy=dy/L, nx=-uy, ny=ux;
+    var ex = Math.min(26, L*0.02);
+    var A0 = { x:a.x-ux*ex, y:a.y-uy*ex }, B0 = { x:b.x+ux*ex, y:b.y+uy*ex };
+
+    /* ±공차 띠(지정 구간) */
+    if(tolPx > 0.6){
+      g.save();
+      g.beginPath();
+      g.moveTo(A0.x+nx*tolPx, A0.y+ny*tolPx);
+      g.lineTo(B0.x+nx*tolPx, B0.y+ny*tolPx);
+      g.lineTo(B0.x-nx*tolPx, B0.y-ny*tolPx);
+      g.lineTo(A0.x-nx*tolPx, A0.y-ny*tolPx);
+      g.closePath();
+      g.fillStyle = 'rgba(55,162,255,.13)'; g.fill();
+      g.restore();
+      seg(g, A0.x+nx*tolPx, A0.y+ny*tolPx, B0.x+nx*tolPx, B0.y+ny*tolPx, col, ui.lw*0.9, [7,5], 0.95);
+      seg(g, A0.x-nx*tolPx, A0.y-ny*tolPx, B0.x-nx*tolPx, B0.y-ny*tolPx, col, ui.lw*0.9, [7,5], 0.95);
+      var lab = '±'+S.tolMm.toFixed(1)+(S.judgeMode==='tir'?'mm TIR':'mm');
+      var lx = A0.x + ux*(L*0.10) + nx*(tolPx+11);
+      var ly = A0.y + uy*(L*0.10) + ny*(tolPx+11);
+      pill(g, lx, ly, lab, { color:col, font:ui.font-0.6, h:ui.font+5, anchor:'left' });
+    }
+    /* 맞춤 기준 직선 */
+    seg(g, A0.x, A0.y, B0.x, B0.y, col, ui.lw*1.35, null, 1);
+
+    /* 시작 / 끝 손잡이 — 라벨은 선 바깥쪽에 두어 측정 라벨과 겹치지 않게 */
+    if(R.p1){ var s1=ts(R.p1.x,R.p1.y); ring(g, s1, '#ffffff', ui.dot+1.4, false);
+      pill(g, s1.x-ux*17, s1.y-uy*17, '시작', { color:'#fff', bg:'rgba(6,10,18,.86)', font:ui.font-1.2, h:ui.font+3 }); }
+    if(R.p2){ var s2=ts(R.p2.x,R.p2.y); ring(g, s2, '#ffffff', ui.dot+1.4, false);
+      pill(g, s2.x+ux*17, s2.y+uy*17, '끝', { color:'#fff', bg:'rgba(6,10,18,.86)', font:ui.font-1.2, h:ui.font+3 }); }
+  } else if(R.p1){
+    var q = ts(R.p1.x, R.p1.y);
+    ring(g, q, '#ffffff', ui.dot+1.4, false);
+    pill(g, q.x, q.y-18, '시작 · 끝점(2점)을 터치', { color:'#fff', bg:'rgba(6,10,18,.86)', font:ui.font-0.8, h:ui.font+6 });
+  }
+
+  /* 지정 구간 안에서 추적한 낚싯대 중심선 */
+  var res = R.res;
+  if(res && res.pts && res.pts.length){
+    var band = S.tolMm/judgeFactor();
+    var colOk = '#2bff9b', colNg = '#ff3b52';
+    g.save(); g.lineJoin='round'; g.lineCap='round';
+    g.beginPath();
+    for(var i=0;i<res.pts.length;i++){
+      var pp = ts(res.pts[i].x, res.pts[i].y);
+      if(i===0) g.moveTo(pp.x,pp.y); else g.lineTo(pp.x,pp.y);
+    }
+    g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=ui.lw*2.0; g.stroke();
+    for(var i2=0;i2<res.pts.length-1;i2++){
+      var over = Math.abs(res.pts[i2].mm)>band+1e-9 || Math.abs(res.pts[i2+1].mm)>band+1e-9;
+      var p1=ts(res.pts[i2].x,res.pts[i2].y), p2=ts(res.pts[i2+1].x,res.pts[i2+1].y);
+      g.beginPath(); g.moveTo(p1.x,p1.y); g.lineTo(p2.x,p2.y);
+      g.strokeStyle = over ? colNg : colOk;
+      g.lineWidth = ui.lw*(over?2.1:1.15);
+      g.stroke();
+    }
+    g.restore();
+    if(res.maxI>=0 && res.pts[res.maxI]){
+      var pk = res.pts[res.maxI], mp = ts(pk.x, pk.y);
+      var mmv = Math.abs(pk.mm);
+      if(mmv >= 0.3){
+        var pass = mmv <= S.tolMm+1e-9;
+        ring(g, mp, pass?colOk:colNg, ui.dot+1.4, true);
+        pill(g, mp.x, mp.y-16, mmv.toFixed(1)+'mm',
+             { color:'#fff', bg:pass?'#0f7a45':'#e11d33', font:ui.font-0.3, h:ui.font+5.5, padX:5 });
+      }
+    }
+  }
+
+  /* 3점째 이후 수동 측정점 */
+  for(var j=0;j<R.pts.length;j++){
+    var pt = R.pts[j];
+    var sp = ts(pt.x, pt.y);
+    var B2 = roiBaseline();
+    if(B2){
+      var ax=ts(B2.a.x,B2.a.y), bx=ts(B2.b.x,B2.b.y);
+      var ddx=bx.x-ax.x, ddy=bx.y-ax.y, LL=Math.hypot(ddx,ddy)||1;
+      var nX=-ddy/LL, nY=ddx/LL;
+      var sg = pt.perp>=0 ? 1 : -1;
+      seg(g, sp.x, sp.y, sp.x - nX*pt.perp*V.s, sp.y - nY*pt.perp*V.s, '#bcd2ff', ui.lw*0.7, [3,3], 0.8);
+    }
+    var ok2 = pt.mm <= S.tolMm+1e-9;
+    ring(g, sp, ok2?'#1ee07b':'#ff5468', ui.dot+0.8, true);
+    pill(g, sp.x, sp.y-15, pt.mm.toFixed(1)+'mm',
+         { color:'#fff', bg:ok2?'#0f7a45':'#a11a2a', font:ui.font-0.4, h:ui.font+5 });
   }
 }
 
@@ -1449,7 +1559,11 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
   }
 
   function scan(halfMul){
-    var half = Math.max(16, Math.round(nCross*0.18*halfMul));
+    var halfAuto = Math.round(nCross*0.18*halfMul);
+    /* v2.3: 기준선 띠(ROI) 밖은 보지 않는다 — 배경·떨어진 물체 무시 */
+    var bandPx = pmmD > 0 ? Math.max(20, ROI_HALF_MM*pmmD) : 0;
+    var half = bandPx ? Math.min(halfAuto, Math.round(bandPx*halfMul)) : halfAuto;
+    half = Math.max(16, half);
     var bg = bgOf(half);
     bgCur = bg;
     var th = bg - thr;
@@ -1637,53 +1751,305 @@ function runDetect(src, w, h){
 /* ============================================================
    LIVE HUD (정렬 표시 · 신호등)
    ============================================================ */
-function updateLiveHud(){
-  var a=$('#alignChip'), t=$('#tlChip');
-  var at=$('#alignTxt'), ts=$('#tlState'), tv=$('#tlVal');
-  if(!a||!t) return;
-  a.className='align-chip'; t.className='tl-chip';
-  var sc0 = sCurveInfo(), scEl = $('#sChip');
-  if(scEl){
-    if(sc0){ scEl.classList.remove('hidden'); $('#sTxt').textContent = 'S자 휨 · 합산 '+sc0.width.toFixed(1)+'mm'; }
-    else scEl.classList.add('hidden');
-  }
-  if(!S.live.auto){
-    at.textContent='자동 검출 꺼짐';
-    ts.textContent='수동'; tv.textContent='가이드만';
-    return;
-  }
-  if(!S.liveRes || !S.liveRes.ok){
-    at.textContent='낚싯대 인식 중…';
-    ts.textContent='—'; tv.textContent='인식 중';
-    return;
-  }
-  var isH = S.orient==='h';
-  var am = S.live.alignMm || 0;
-  if(S.live.alignOk){
-    a.classList.add('ok'); at.textContent='정렬 OK';
-  } else {
-    a.classList.add('warn');
-    var dirTxt = isH ? (am>0?'아래':'위') : (am>0?'오른쪽':'왼쪽');
-    at.textContent='정렬 맞춤 필요 '+Math.abs(am).toFixed(1)+'mm '+dirTxt;
-  }
-  var mm = S.live.mm;
-  if(mm==null){ ts.textContent='—'; tv.textContent='인식 중'; return; }
-  var pass = mm <= S.tolMm+1e-9;
-  t.classList.add(pass?'ok':'ng');
-  ts.textContent = pass ? 'OK' : 'NG';
-  tv.textContent = mm.toFixed(1)+'mm'+(S.judgeMode==='tir'?' TIR':'');
-
-  /* 상단 칩도 같은 판정을 반영 (0°/90° 둘 다 저장되면 최종 판정) */
+function finalChip(){
   var chip=$('#statusChip'), chipTxt=$('#statusTxt');
+  if(!chip) return false;
   chip.className='status-chip';
   if(S.dir0 && S.dir90){
     var fin = S.dir0.pass && S.dir90.pass;
     chip.classList.add(fin?'ok':'ng');
     chipTxt.textContent = '최종 ' + (fin?'OK':'NG');
-  } else {
-    chip.classList.add(pass?'ok':'ng');
-    chipTxt.textContent = (pass?'OK':'NG')+' '+mm.toFixed(1);
+    return true;
   }
+  chipTxt.textContent = '대기';
+  return false;
+}
+function updateLiveHud(){
+  var a=$('#alignChip'), t=$('#tlChip');
+  var at=$('#alignTxt'), ts=$('#tlState'), tv=$('#tlVal');
+  if(!a||!t) return;
+  a.className='align-chip';
+  t.className='tl-chip';
+  var scEl = $('#sChip');
+  if(scEl) scEl.classList.add('hidden');
+  var chip = $('#statusChip');
+  var isLive = (S.mode==='live');
+  if(chip && !isLive) chip.classList.remove('mini-hide');
+
+  if(S.live.mode==='manual'){
+    var R = S.roi;
+    var mm0 = currentMeasure();
+    if(!R.p1){
+      a.classList.remove('hidden');
+      at.textContent = '👆 시작점(낚싯대 한쪽 끝)을 터치';
+      ts.textContent='직접'; tv.textContent='1점 대기';
+    } else if(!R.p2){
+      a.classList.remove('hidden');
+      at.textContent = '👆 끝점(반대쪽 끝)을 터치';
+      ts.textContent='직접'; tv.textContent='2점 대기';
+    } else {
+      a.classList.add('hidden');                /* 지정 완료 → 화면 깔끔 */
+      if(mm0){
+        var pass0 = mm0.mm <= S.tolMm+1e-9;
+        t.classList.add(pass0?'ok':'ng');
+        ts.textContent = pass0 ? 'OK' : 'NG';
+        tv.textContent = mm0.mm.toFixed(1)+'mm'+(S.judgeMode==='tir'?' TIR':'');
+      } else {
+        ts.textContent='—';
+        tv.textContent = S.roi.track ? '추적 중' : '3점 터치';
+      }
+    }
+    if(chip && isLive){
+      var f0 = finalChip();
+      chip.classList.toggle('mini-hide', !f0);
+    }
+    return;
+  }
+
+  /* 🤖 자동 모드 */
+  if(!S.live.auto){
+    a.classList.remove('hidden');
+    at.textContent='자동 검출 꺼짐';
+    ts.textContent='수동'; tv.textContent='가이드만';
+    if(chip && isLive){ var f1=finalChip(); chip.classList.toggle('mini-hide', !f1); }
+    return;
+  }
+  if(!S.liveRes || !S.liveRes.ok){
+    a.classList.remove('hidden');
+    at.textContent='낚싯대 인식 중…';
+    ts.textContent='—'; tv.textContent='인식 중';
+    if(chip && isLive){ var f2=finalChip(); chip.classList.toggle('mini-hide', !f2); }
+    return;
+  }
+  var sc0 = sCurveInfo();
+  if(scEl && sc0){
+    scEl.classList.remove('hidden');
+    $('#sTxt').textContent = 'S자 휨 · 합산 '+sc0.width.toFixed(1)+'mm';
+  }
+
+  var isH = S.orient==='h';
+  var am = S.live.alignMm || 0;
+  if(S.live.alignOk){
+    a.classList.add('hidden');          /* 정렬 OK → 초록 신호등만 남는다 */
+  } else {
+    a.classList.remove('hidden'); a.classList.add('warn');
+    var dirTxt = isH ? (am>0?'아래':'위') : (am>0?'오른쪽':'왼쪽');
+    at.textContent='정렬 맞춤 필요 '+Math.abs(am).toFixed(1)+'mm '+dirTxt;
+  }
+  var mm = S.live.mm;
+  /* v2.3: 기준선 띠 안에서 정렬이 맞았을 때만 측정값을 유효하게 표시 */
+  if(!S.live.alignOk){
+    t.classList.add('warn'); ts.textContent='정렬'; tv.textContent='—';
+  } else if(mm==null){
+    ts.textContent='—'; tv.textContent='인식 중';
+  } else {
+    var pass = mm <= S.tolMm+1e-9;
+    t.classList.add(pass?'ok':'ng');
+    ts.textContent = pass ? 'OK' : 'NG';
+    tv.textContent = mm.toFixed(1)+'mm'+(S.judgeMode==='tir'?' TIR':'');
+  }
+  if(chip && isLive){
+    var f3 = finalChip();
+    chip.classList.toggle('mini-hide', !f3);
+  }
+}
+
+/* ============================================================
+   👆 직접 지정 모드 — 사용자가 찍은 두 점 사이 띠 안만 측정
+   ============================================================ */
+function clearRoi(silent){
+  S.roi.p1=null; S.roi.p2=null; S.roi.pts=[]; S.roi.mm=null;
+  S.roi.res=null; S.roi.base=null; S.roi.hist.length=0;
+  S.live.hist.length=0;
+  if(!silent){ render(); if(S.mode==='photo'){ renderPanel(); } updateLiveHud(); updateHud(); }
+}
+function roiGeom(){
+  var R=S.roi;
+  if(!R.p1 || !R.p2) return null;
+  var dx=R.p2.x-R.p1.x, dy=R.p2.y-R.p1.y, L=Math.hypot(dx,dy);
+  if(L < 8) return null;
+  return { p1:R.p1, p2:R.p2, ux:dx/L, uy:dy/L, nx:-dy/L, ny:dx/L, len:L };
+}
+/* 휨 측정의 기준이 되는 직선 (추적 결과가 있으면 그 맞춤 기준선) */
+function roiBaseline(){
+  var R=S.roi;
+  if(R.base && R.base.a && R.base.b) return { a:R.base.a, b:R.base.b, fitted:true };
+  if(R.p1 && R.p2) return { a:R.p1, b:R.p2, fitted:false };
+  return null;
+}
+function roiDevAt(p){
+  var B = roiBaseline();
+  if(!B) return null;
+  var dx=B.b.x-B.a.x, dy=B.b.y-B.a.y, L=Math.hypot(dx,dy);
+  if(L < 1) return null;
+  var perp = (p.x-B.a.x)*(-dy/L) + (p.y-B.a.y)*(dx/L);
+  var pmm = pmmNow();
+  if(!pmm) return null;
+  return { perp:perp, mm:Math.abs(perp)/pmm*judgeFactor() };
+}
+/* 화면(또는 홀드 화면) 탭 → 1점 시작 / 2점 끝 / 3점 이후 수동 휨 측정 */
+function manualTap(pt){
+  if(S.live.mode!=='manual') return;
+  var p = { x:clamp(pt.x,0,S.srcW), y:clamp(pt.y,0,S.srcH) };
+  var R = S.roi;
+  if(!R.p1){
+    R.p1 = p; R.p2 = null; R.pts=[]; R.mm=null; R.res=null; R.base=null; R.hist.length=0;
+    toast('1점(시작) 저장 · 반대쪽 끝점(2점)을 터치하세요');
+  } else if(!R.p2){
+    var d = Math.hypot(p.x-R.p1.x, p.y-R.p1.y);
+    if(d < 18){ toast('두 점이 너무 가깝습니다. 조금 떨어진 곳을 터치하세요'); return; }
+    R.p2 = p; R.pts=[]; R.mm=null; R.res=null; R.base=null; R.hist.length=0;
+    var src = (S.mode==='live' && S.video) ? S.video : S.img;
+    if(R.track && src) runRoiTrack(src, S.srcW, S.srcH);
+    toast(R.track ? '기준선 생성 · 지정 구간 추적 중 (3점을 터치하면 수동 측정)'
+                  : '기준선 생성 · 3점을 터치해 휨을 재세요');
+  } else {
+    var dv = roiDevAt(p);
+    if(!dv){ toast('기준선이 없습니다. 다시 지정해 주세요'); return; }
+    if(R.pts.length >= MAXPTS){ toast('측정점은 최대 '+MAXPTS+'곳입니다'); return; }
+    R.pts.push({ x:p.x, y:p.y, mm:dv.mm, perp:dv.perp });
+    toast('휨 '+dv.mm.toFixed(1)+'mm · '+(dv.mm<=S.tolMm?'OK':'NG'));
+  }
+  render(); updateLiveHud(); updateHud();
+  if(S.mode==='photo'){ renderPanel(); renderVerdict(); renderTabs(); }
+}
+
+/* 지정 구간(두 점 사이 띠) 안에서만 낚싯대 중심선을 추적한다 */
+function analyzeRoi(src, srcW, srcH, cfg){
+  var G0 = roiGeom();
+  if(!G0) return null;
+  var pmm = cfg.pmm||0;
+  if(!(pmm>0)) return { ok:false, reason:'noscale' };
+  if(!src || !srcW || !srcH) return null;
+  var k = Math.min(1, DET_MAXDIM/Math.max(srcW,srcH));
+  var dw = Math.max(48, Math.round(srcW*k));
+  var dh = Math.max(48, Math.round(srcH*k));
+  if(!DET.cvs){
+    DET.cvs = document.createElement('canvas');
+    DET.g = DET.cvs.getContext('2d', { willReadFrequently:true });
+  }
+  if(DET.cvs.width!==dw || DET.cvs.height!==dh){ DET.cvs.width=dw; DET.cvs.height=dh; DET.lum=null; }
+  var g = DET.g;
+  g.setTransform(1,0,0,1,0,0);
+  try{ g.drawImage(src, 0, 0, dw, dh); }catch(e){ return null; }
+  var data;
+  try{ data = g.getImageData(0,0,dw,dh).data; }catch(e){ return null; }
+  if(!DET.lum || DET.lum.length!==dw*dh) DET.lum = new Uint8Array(dw*dh);
+  var L = DET.lum;
+  for(var i=0,p=0;i<dw*dh;i++,p+=4) L[i] = (data[p]*77 + data[p+1]*151 + data[p+2]*28) >> 8;
+
+  var pmmD = pmm*k;
+  var x1=G0.p1.x*k, y1=G0.p1.y*k, x2=G0.p2.x*k, y2=G0.p2.y*k;
+  var dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy);
+  if(len < 12) return { ok:false, reason:'short' };
+  var ux=dx/len, uy=dy/len, nx=-uy, ny=ux;
+  var bandPx = Math.max(6, Math.round(ROI_HALF_MM*pmmD));
+  var thr = Math.max(8, Math.min(150, cfg.thr||55));
+
+  /* 배경 밝기: 프레임 전체의 밝은 쪽 85% 지점 (흰 바닥 기준) */
+  var hist = new Uint32Array(256), tot=0;
+  var stp = Math.max(1, Math.round(Math.min(dw,dh)/120));
+  for(var yy=0; yy<dh; yy+=stp){
+    for(var xx=0; xx<dw; xx+=stp){ hist[L[yy*dw+xx]]++; tot++; }
+  }
+  var bg=200, acc=0, want=tot*0.85;
+  for(var v=255; v>=0; v--){ acc += hist[v]; if(acc>=want){ bg=v; break; } }
+  var th = Math.max(24, bg - thr);
+  if(!(th < 250)) return { ok:false, reason:'flat' };
+
+  var n = clamp(Math.round(len/3), 30, 220);
+  function at(x,y){
+    var xi = Math.round(x), yi = Math.round(y);
+    if(xi<0||yi<0||xi>=dw||yi>=dh) return -1;
+    return L[yi*dw+xi];
+  }
+  var ts=[], devs=[];
+  var vals = new Int16Array(bandPx*2+1);
+  for(var si=0; si<n; si++){
+    var t = n>1 ? si/(n-1) : 0;
+    var bx = x1+dx*t, by = y1+dy*t;
+    var cnt=0;
+    for(var oo=-bandPx; oo<=bandPx; oo++){ vals[cnt++] = at(bx+nx*oo, by+ny*oo); }
+    /* 문턱 아래(어두운) 구간을 찾아 기준선에 가장 가까운 구간의 무게중심 */
+    var best=null;
+    var q=0, N=bandPx*2+1;
+    while(q<N){
+      if(vals[q] >= 0 && vals[q] < th){
+        var q0=q, vmin=vals[q];
+        while(q+1<N && vals[q+1] >= 0 && vals[q+1] < th){ q++; if(vals[q]<vmin) vmin=vals[q]; }
+        var hi = vmin + (bg-vmin)*0.42;
+        var wsum=0, sw=0;
+        for(var z=q0; z<=q; z++){
+          var v2=vals[z];
+          if(v2<0 || v2>hi) continue;
+          var ww = hi-v2; if(ww<1) ww=1;
+          wsum += ww; sw += z*ww;
+        }
+        var cOff = wsum>0 ? (sw/wsum) : (q0+q)/2;
+        var dist = Math.abs(cOff-bandPx);
+        if(!best || dist < best.dist) best = { dist:dist, off:(cOff-bandPx), len:(q-q0+1) };
+        q++;
+      } else q++;
+    }
+    if(!best) continue;
+    if(best.len > bandPx*1.6) continue;      /* 띠를 꽉 채운 어둠 = 낚싯대 아님 */
+    ts.push(t); devs.push(best.off);
+  }
+  if(devs.length < Math.max(16, n*0.5)) return { ok:false, reason:'none' };
+
+  /* 양끝 구간에 맞춘 기준 직선 (수동 휨은 이 직선 대비) */
+  var NE = Math.max(3, Math.round(devs.length*0.08));
+  function fit(a,b){
+    var nn=0,sx=0,sy=0,sxx=0,sxy=0;
+    for(var q2=a;q2<=b;q2++){
+      var tt=ts[q2], dd=devs[q2];
+      nn++; sx+=tt; sy+=dd; sxx+=tt*tt; sxy+=tt*dd;
+    }
+    if(!nn) return 0;
+    var den = nn*sxx - sx*sx;
+    if(Math.abs(den) < 1e-9) return sy/nn;
+    var bb = (nn*sxy - sx*sy)/den;
+    var aa = (sy - bb*sx)/nn;
+    return { a:aa, b:bb };
+  }
+  var fA = fit(0, NE-1), fB = fit(devs.length-NE, devs.length-1);
+  function evalFit(f, t){
+    if(f==null) return 0;
+    if(typeof f === 'number') return f;
+    return f.a + f.b*t;
+  }
+  var dA = evalFit(fA, 0), dB = evalFit(fB, 1);
+
+  var toMm = 1/pmmD, pts=[], bow=0, maxI=-1;
+  for(var pi=0; pi<devs.length; pi++){
+    var tt2 = ts[pi];
+    var line = dA + (dB-dA)*tt2;
+    var mmv = (devs[pi]-line)*toMm;
+    pts.push({ x:(x1+dx*tt2+nx*devs[pi])/k, y:(y1+dy*tt2+ny*devs[pi])/k, mm:mmv, a:tt2 });
+    if(Math.abs(mmv) > Math.abs(bow)){ bow = mmv; maxI = pi; }
+  }
+  return {
+    ok:true, orient:'roi', pts:pts, n:pts.length, coverage:devs.length/n,
+    bowMm:Math.abs(bow), signed:bow, maxI:maxI, pmmD:pmmD, k:k, bandMm:ROI_HALF_MM,
+    base:{ a:{ x:(x1+nx*dA)/k, y:(y1+ny*dA)/k }, b:{ x:(x2+nx*dB)/k, y:(y2+ny*dB)/k } }
+  };
+}
+
+function runRoiTrack(src, w, h){
+  var R = S.roi;
+  if(S.live.mode!=='manual' || !R.p1 || !R.p2 || !R.track) return null;
+  var res = analyzeRoi(src, w, h, { pmm:pmmNow(), thr:S.live.thr });
+  if(res && res.ok){
+    R.res = res;
+    R.base = res.base;
+    pushHist(R.hist, res.bowMm*judgeFactor(), 5);
+    R.mm = median(R.hist);
+  } else {
+    R.res = null; R.base = null; R.hist.length = 0; R.mm = null;
+  }
+  updateLiveHud();
+  if(S.mode==='photo'){ renderVerdict(); renderPanel(); }
+  return res;
 }
 
 /* ============================================================
@@ -1696,11 +2062,15 @@ function tick(){
     if(v.videoWidth!==S.srcW || v.videoHeight!==S.srcH){
       S.srcW = v.videoWidth; S.srcH = v.videoHeight; fitView();
     }
-    if(v.readyState>=2 && S.live.auto){
+    if(v.readyState>=2){
       var now = Date.now();
       if(now - S.live.lastRun >= S.live.interval){
         S.live.lastRun = now;
-        runDetect(v, v.videoWidth, v.videoHeight);
+        if(S.live.mode==='manual'){
+          if(S.roi.p1 && S.roi.p2 && S.roi.track) runRoiTrack(v, v.videoWidth, v.videoHeight);
+        } else if(S.live.auto){
+          runDetect(v, v.videoWidth, v.videoHeight);
+        }
       }
     }
   }
@@ -1780,12 +2150,14 @@ function hideLoupe(){ $('#loupe').classList.add('hidden'); }
    pointer (사진/홀드 화면 전용)
    ============================================================ */
 var ptrs = {}, gesture = null;
+function liveManualOn(){ return S.mode==='live' && S.live.mode==='manual'; }
 function localPt(e){
   var r = canvas.getBoundingClientRect();
   return { x:e.clientX-r.left, y:e.clientY-r.top };
 }
 canvas.addEventListener('pointerdown', function(e){
-  if(!S.img || !S.srcW) return;
+  if(!S.img && !liveManualOn()) return;
+  if(!S.srcW) return;
   e.preventDefault();
   try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
   var p = localPt(e);
@@ -1797,6 +2169,7 @@ canvas.addEventListener('pointerdown', function(e){
     showLoupe(p);
     render();
   } else if(ids.length === 2){
+    if(S.mode==='live') return;              /* LIVE는 화면 맞춤 고정 — 핀치 없음 */
     if(gesture && gesture.mode==='point'){ S.draft=null; hideLoupe(); }
     var a = ptrs[ids[0]], b = ptrs[ids[1]];
     gesture = {
@@ -1840,7 +2213,10 @@ function pointerEnd(e){
     S.draft = null;
     hideLoupe();
     gesture = null;
-    if(pt && insideImg(pt)){ commitPoint(pt); }
+    if(pt && insideImg(pt)){
+      if(S.mode==='live' || (S.heldFromLive && S.live.mode==='manual')) manualTap(pt);
+      else commitPoint(pt);
+    }
     else { render(); }
     return;
   }
@@ -1889,10 +2265,17 @@ function recompute(){
   if(S.pts.length) S.maxMm = mx;
 }
 
-/* 현재 측정값(수동 터치 우선, 없으면 자동 검출) */
+/* 현재 측정값(직접 지정 > 수동 터치 > 자동 검출). 자동은 정렬 OK일 때만 유효 */
 function currentMeasure(){
+  if(S.live.mode==='manual' && (S.mode==='live' || S.heldFromLive || S.roi.p1)){
+    var R = S.roi, mx = null;
+    for(var i=0;i<R.pts.length;i++){ if(mx===null || R.pts[i].mm>mx) mx = R.pts[i].mm; }
+    if(mx!==null) return { mm:mx, src:'manual' };
+    if(R.mm!=null) return { mm:R.mm, src:'roi' };
+    return null;
+  }
   if(S.pts.length && S.align && pmmNow()) return { mm:S.maxMm, src:'manual' };
-  if(S.live.mm!=null) return { mm:S.live.mm, src:'auto' };
+  if(S.live.mm!=null && S.liveRes && S.liveRes.ok && S.live.alignOk) return { mm:S.live.mm, src:'auto' };
   return null;
 }
 
@@ -2033,6 +2416,7 @@ function renderPanel(){
       : '<div class="stat">아직 사진이 없습니다. <b>📷 카메라로 찍어 측정</b>을 눌러 시작하세요.</div>';
     return;
   }
+  if(S.heldFromLive && S.live.mode==='manual'){ body.innerHTML = manualPanelHtml(); return; }
   var h = '';
   if(S.step === 1){
     var si1 = scaleInfo();
@@ -2142,15 +2526,53 @@ function renderPanel(){
   }
   body.innerHTML = h;
 }
+/* 홀드 화면의 👆 직접 지정 패널 */
+function manualPanelHtml(){
+  var R=S.roi, m=currentMeasure();
+  var st = !R.p1 ? '대기' : (R.p2 ? '기준선 완료' : '1/2');
+  var h = '<div class="ph"><span class="n">👆</span> 직접 지정 측정'
+        + '<span class="ph-state '+(R.p2?'':'wait')+'">'+st+'</span></div>';
+  h += '<p class="pl">' + (R.p2
+      ? '화면을 터치하면 <b>그 점의 휨(mm)</b>을 잽니다. 지정한 두 점 사이 띠 안의 낚싯대만 측정합니다.'
+      : '<b>시작점</b> → <b>끝점</b> 순서로 두 점을 터치하면 그 자리에 기준선과 ±공차선이 그려집니다.')
+    + '</p>';
+  if(m){
+    h += '<div class="stat">현재 <b>'+m.mm.toFixed(1)+'mm</b> · '+(m.mm<=S.tolMm?'OK':'NG')
+      + (m.src==='roi'?' · 지정 구간 추적':' · 수동 측정') + '</div>';
+  } else if(R.p2){
+    h += '<div class="stat">지정 구간 안에서 낚싯대를 찾는 중입니다. 휜 곳을 직접 터치해도 됩니다.</div>';
+  }
+  if(R.pts.length){
+    h += '<div class="ptlist">';
+    for(var i=0;i<R.pts.length;i++){
+      var p=R.pts[i], ok=p.mm<=S.tolMm+1e-9;
+      h += '<span class="pt '+(ok?'ok':'bad')+'">'+(i+1)+'. '+p.mm.toFixed(1)+'mm</span>';
+    }
+    h += '</div>';
+  }
+  h += '<div class="fieldrow">'
+    +  '<button class="btn sm" data-act="roiReset">↺ 다시 지정</button>'
+    +  '<button class="btn sm ghost" data-act="roiTrack">지정 구간 추적 '+(R.track?'ON':'OFF')+'</button>'
+    +  '<button class="btn sm ghost" data-act="resumeLive">🎥 LIVE 복귀</button>'
+    +  '</div>';
+  h += '<div class="dirbtns">'
+    +  '<button class="btn '+(S.dir0?'done':'')+'" data-act="save0">'+(S.dir0?'✓ ':'')+'0° 결과 저장</button>'
+    +  '<button class="btn '+(S.dir90?'done':'')+'" data-act="save90">'+(S.dir90?'✓ ':'')+'90° 결과 저장</button>'
+    +  '</div>';
+  h += '<p class="pl sub">⚙ 설정 → 직접 지정 모드에서 추적 ON/OFF를 바꿀 수 있습니다.</p>';
+  return h;
+}
 function updateHud(){
   var hud = $('#hud');
   if(!S.img && S.mode!=='live'){ hud.classList.add('hidden'); return; }
-  hud.classList.remove('hidden');
   if(S.mode==='live'){
+    /* v2.3: LIVE 화면은 영상만 — 상단 안내 막대는 숨기고 내용만 갱신해 둔다 */
+    hud.classList.add('hidden');
     $('#stepBadge').textContent = 'LIVE';
     $('#hintBar').textContent = liveHint();
     return;
   }
+  hud.classList.remove('hidden');
   var hint = '';
   if(S.step===1){
     if(S.scaleSrc==='rod'){
@@ -2177,6 +2599,14 @@ function updateHud(){
 }
 function liveHint(){
   if(S.live.paused) return '일시정지';
+  if(S.live.mode==='manual'){
+    var R=S.roi;
+    if(!R.p1) return '👆 직접 지정 · 시작점(1점)을 터치하세요';
+    if(!R.p2) return '👆 직접 지정 · 끝점(2점)을 터치하세요';
+    var m=currentMeasure();
+    return m ? '직접 지정 · 휨 '+m.mm.toFixed(1)+'mm · 0° 저장 또는 홀드'
+             : '지정 구간 안에서 낚싯대를 찾는 중입니다';
+  }
   var lv = calibLevel();
   if(lv==='guessrod') return '낚싯대 '+fmtInt(S.rodMm)+'mm 기준(가정) · 📏 교정 권장';
   if(lv==='guess' || lv==='none') return '미교정(기본값) · 📏 교정 필요';
@@ -2192,7 +2622,8 @@ function renderVerdict(){
   var tir = S.judgeMode==='tir';
   $('#vLabel').textContent = tir ? 'TIR 편차' : '최대 휨';
   $('#vNum').textContent = v==null ? '—' : v.toFixed(1);
-  $('#vTol').textContent = '기준 '+S.tolMm.toFixed(1)+'mm'+(tir?' (TIR)':'')+(m&&m.src==='auto'?' · 자동':'');
+  $('#vTol').textContent = '기준 '+S.tolMm.toFixed(1)+'mm'+(tir?' (TIR)':'')
+    + (m&&m.src==='auto'?' · 자동':(m&&m.src==='roi'?' · 구간 추적':''));
   var bar=$('#verdictBar');
   bar.classList.toggle('pass', v!=null && pass);
   bar.classList.toggle('fail', v!=null && !pass);
@@ -2371,15 +2802,23 @@ function closeSheets(){
 function syncChrome(){
   var live = (S.mode==='live');
   var idle = (S.mode==='idle');
+  $('#app').classList.toggle('live', live);
   $('#panel').classList.toggle('hidden', live || idle);
   $('#liveBar').classList.toggle('hidden', !live);
   $('#liveHud').classList.toggle('hidden', !live);
-  $('#shutterBar').classList.toggle('hidden', !live);
   $('#zoomBar').classList.toggle('hidden', !(S.img && !live));
   $('#startOverlay').classList.toggle('hidden', !idle);
-  if(live){
-    $('#shHint').textContent = '홀드 = 이 화면을 잡아 정밀 확인';
+  var chip = $('#statusChip');
+  if(chip && !live) chip.classList.remove('mini-hide');
+  /* LIVE에서는 최종 판정 칩을 슬림 상단 바(신호등 옆)로 옮기고, 사진 모드에서는 제목줄로 되돌린다 */
+  if(chip){
+    var lr = $('#liveHud .lh-right');
+    var tr = $('#topbar .tb-right');
+    if(live && lr && chip.parentNode !== lr) lr.insertBefore(chip, lr.firstChild);
+    else if(!live && tr && chip.parentNode !== tr) tr.insertBefore(chip, tr.firstChild);
   }
+  var tabs = $('#stepTabs');
+  if(tabs) tabs.classList.toggle('hidden', !!(live || idle || (S.live.mode==='manual' && S.heldFromLive)));
 }
 
 /* ============================================================
@@ -2405,6 +2844,8 @@ function setImage(src,w,h,opt){
   S.pts=[]; S.maxMm=null; S.draft=null;
   S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.found=false;
   S.live.hist.length=0; S.live.histA.length=0;
+  S.roi.p1=null; S.roi.p2=null; S.roi.pts=[]; S.roi.mm=null;
+  S.roi.res=null; S.roi.base=null; S.roi.hist.length=0;
   S.heldFromLive=false; S.quickCal=false;
   var keepWant = (opt.keepCalib || S.autoKeepCalib);
   var keep = keepWant && S.calib;
@@ -2537,13 +2978,20 @@ function holdFrame(calOnly){
   c.width=v.videoWidth; c.height=v.videoHeight;
   c.getContext('2d').drawImage(v,0,0);
   var n=normalize(c,c.width,c.height);
-  var cal = calOnly? null : (S.live.auto ? analyzeFrame(c, c.width, c.height, {
+  var manual = (S.live.mode==='manual' && !calOnly);
+  var keepRoi = manual ? captureRoi() : null;
+  S.roiVideo = manual ? keepRoi : null;
+  var cal = (calOnly || manual)? null : (S.live.auto ? analyzeFrame(c, c.width, c.height, {
     orient:S.orient, thr:S.live.thr, pmm:pmmNow(), alignTol:S.live.alignTolMm,
     tgt:axisTargets()
   }) : null);
   setImage(n.src,n.w,n.h,{ keepCalib: !!(S.calib || S.rodCal) });
   S.heldFromLive = true;
-  if(cal && cal.ok){
+  if(manual){
+    restoreRoi(keepRoi, v.videoWidth ? (n.w/v.videoWidth) : 1);
+    S.step = 3;
+    if(S.roi.p1 && S.roi.p2 && S.roi.track) runRoiTrack(n.src, n.w, n.h);
+  } else if(cal && cal.ok){
     var isH = cal.orient==='h', kk = cal.k||1;
     function toSrc(a,cc){ return isH ? {x:a/kk, y:cc/kk} : {x:cc/kk, y:a/kk}; }
     var p1 = toSrc(cal.axA, cal.yaA), p2 = toSrc(cal.axB, cal.yaB);
@@ -2564,8 +3012,26 @@ function holdFrame(calOnly){
   S.mode='photo';
   syncChrome();
   renderTabs(); renderPanel(); renderVerdict(); updateHud(); render();
-  if(calOnly) toast('자의 0mm 눈금을 터치하세요');
+  if(calOnly) toast(S.scaleSrc==='rod' ? '낚싯대 버트 끝을 터치하세요' : '자의 0mm 눈금을 터치하세요');
+  else if(manual) toast(S.roi.p1&&S.roi.p2 ? '화면을 홀드했습니다 · 터치하면 그 점의 휨을 잽니다' : '화면을 홀드했습니다 · 시작점→끝점을 터치하세요');
   else toast('화면을 홀드했습니다 · 확대해 확인하거나 0°/90° 저장');
+}
+/* 직접 지정 구간을 홀드 화면으로 넘기고/돌려받기 */
+function captureRoi(){
+  var R=S.roi;
+  if(!R.p1 || !R.p2) return null;
+  return {
+    p1:{x:R.p1.x,y:R.p1.y}, p2:{x:R.p2.x,y:R.p2.y},
+    pts:R.pts.map(function(p){ return {x:p.x,y:p.y,mm:p.mm,perp:p.perp}; })
+  };
+}
+function restoreRoi(src,sn,scale){
+  if(!src) return;
+  S.roi.p1 = { x:src.p1.x*sn, y:src.p1.y*sn };
+  S.roi.p2 = { x:src.p2.x*sn, y:src.p2.y*sn };
+  S.roi.pts = src.pts.map(function(p){ return {x:p.x*sn,y:p.y*sn,mm:p.mm,perp:p.perp*sn}; });
+  S.roi.base = null; S.roi.res = null; S.roi.mm = null; S.roi.hist.length = 0;
+  if(scale!=null) S.roiLiveScale = scale;
 }
 function resumeLive(){
   if(!S.stream || !S.video || !S.video.videoWidth){ startLive(); return; }
@@ -2574,6 +3040,7 @@ function resumeLive(){
   S.srcW=S.video.videoWidth; S.srcH=S.video.videoHeight;
   S.mode='live';
   S.live.lastRun=0; S.live.hist.length=0; S.live.histA.length=0;
+  if(S.live.mode==='manual' && S.roiVideo){ restoreRoi(S.roiVideo, 1); S.roiVideo=null; }
   fitView();
   syncChrome();
   renderTabs(); renderPanel(); updateHud(); updateLiveHud(); render();
@@ -2626,6 +3093,9 @@ function buildExportCanvas(){
   var sInf = sCurveInfo();
   var rows=[
     ['기준선 방향', (S.orient==='h'?'↔ 동서 (가로)':'↕ 남북 (세로)')+'  ·  버트 '+buttSideTxt()],
+    ['측정 방식', S.live.mode==='manual'
+      ? ('👆 직접 지정'+(S.roi.p1&&S.roi.p2 ? '  ·  지정 구간 '+(S.roi.res?S.roi.res.bowMm.toFixed(1)+' mm':'—') : '  ·  구간 미지정'))
+      : '🤖 자동 검출 (기준선 띠 안)'],
     ['낚싯대 길이', fmtInt(S.rodMm)+' mm  ·  '+(S.rodMm/1000).toFixed(2)+' m'],
     ['허용 공차', S.tolMm.toFixed(1)+' mm  ·  '+modeTxt],
     ['교정 기준', scaleLabel()],
@@ -2711,6 +3181,8 @@ function resetAll(){
   S.pts=[]; S.maxMm=null; S.dir0=null; S.dir90=null; S.draft=null; S.step=1;
   S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.found=false;
   S.live.hist.length=0; S.live.histA.length=0;
+  S.roi.p1=null; S.roi.p2=null; S.roi.pts=[]; S.roi.mm=null;
+  S.roi.res=null; S.roi.base=null; S.roi.hist.length=0;
   S.heldFromLive=false; S.quickCal=false; rafOn=false;
   syncChrome();
   renderTabs(); renderPanel(); renderVerdict(); render();
@@ -2729,22 +3201,25 @@ function bindUI(){
   $('#zOut').addEventListener('click', function(){ zoomAt({x:S.view.w/2,y:S.view.h/2}, 1/1.6); });
   $('#zFit').addEventListener('click', function(){ fitView(); render(); updateHud(); });
 
-  /* --- LIVE 퀵 바 --- */
-  $('#lbAuto').addEventListener('click', function(){
-    S.live.auto = !S.live.auto; saveSettings(); syncLiveUI();
-    if(S.live.auto && S.video) runDetect(S.video, S.video.videoWidth, S.video.videoHeight);
-    else { S.liveRes=null; S.live.mm=null; }
-    render(); updateHud(); updateLiveHud();
-    toast(S.live.auto?'자동 검출 ON':'자동 검출 OFF · 가이드만 표시');
-  });
-  $('#lbThr').addEventListener('input', function(){
-    S.live.thr = parseFloat(this.value)||55; saveSettings(); syncLiveUI();
-    if(S.video && S.mode==='live') runDetect(S.video, S.video.videoWidth, S.video.videoHeight);
-    render();
-  });
-  $('#lbCalib').addEventListener('click', function(){ holdFrame(true); });
+  /* --- LIVE 하단 1줄 바 : 자동/직접 · 홀드 · 0°/90° --- */
+  $('#lbModeAuto').addEventListener('click', function(){ setLiveMode('auto'); });
+  $('#lbModeManual').addEventListener('click', function(){ setLiveMode('manual'); });
   $('#lbSave0').addEventListener('click', function(){ saveDir(0); });
   $('#lbSave90').addEventListener('click', function(){ saveDir(90); });
+  /* --- ⚙ 설정 안의 교정 / 직접 지정 옵션 --- */
+  $('#lbCalib').addEventListener('click', function(){
+    closeSheets();
+    setTimeout(function(){
+      if(S.video && S.video.videoWidth) holdFrame(true);
+      else toast('LIVE 화면에서 교정할 수 있습니다. 사진 모드는 ① 길이 교정 탭을 쓰세요');
+    }, 140);
+  });
+  $('#lbRoiReset').addEventListener('click', function(){ clearRoi(); toast('지정 구간을 초기화했습니다 · 화면에서 다시 1점부터'); });
+  $$('#segTrack button').forEach(function(b){
+    b.addEventListener('click', function(){
+      setRoiTrack(b.getAttribute('data-t')==='1');
+    });
+  });
 
   $$('#stepTabs .tab').forEach(function(t){
     t.addEventListener('click', function(){
@@ -2905,6 +3380,8 @@ function bindUI(){
     else if(act==='save0') saveDir(0);
     else if(act==='save90') saveDir(90);
     else if(act==='useLast') useLastCalib();
+    else if(act==='roiReset'){ clearRoi(); toast('지정 구간을 초기화했습니다 · 1점부터 다시 터치하세요'); }
+    else if(act==='roiTrack') setRoiTrack(!S.roi.track);
     else if(act==='nudge') nudge(parseInt(el.getAttribute('data-dx'),10), parseInt(el.getAttribute('data-dy'),10));
     else if(act==='nstep'){ S.nudgeStep=parseFloat(el.getAttribute('data-v')); renderPanel(); }
   });
@@ -2926,11 +3403,7 @@ function bindUI(){
     }
   });
 
-  /* --- 기준선 방향: LIVE 퀵바 · 사진 모드 툴바 · 설정 세그먼트 모두 한 상태를 공유 --- */
-  ['#lbDirH','#lbDirV','#phDirH','#phDirV'].forEach(function(sel){
-    var b = $(sel);
-    if(b) b.addEventListener('click', function(){ setOrient(b.getAttribute('data-o')); });
-  });
+  /* --- 기준선 방향은 ⚙ 설정의 세그먼트에서만 바꿉니다 (v2.3) --- */
 
   window.addEventListener('resize', resizeCanvas);
   document.addEventListener('visibilitychange', function(){
@@ -3040,12 +3513,8 @@ function setScaleSrc(s, opt){
   return S.scaleSrc;
 }
 function syncLiveUI(){
-  var t=$('#lbAuto');
-  if(t){
-    t.textContent = '자동 검출 '+(S.live.auto?'ON':'OFF');
-    t.classList.toggle('on', S.live.auto);
-  }
-  if($('#lbThr')) $('#lbThr').value = S.live.thr;
+  if($('#lbModeAuto')){ $('#lbModeAuto').classList.toggle('on', S.live.mode==='auto'); $('#lbModeAuto').classList.remove('manual'); }
+  if($('#lbModeManual')){ $('#lbModeManual').classList.toggle('on', S.live.mode==='manual'); $('#lbModeManual').classList.toggle('manual', S.live.mode==='manual'); }
   syncOrientUI();
   if($('#setThr')) $('#setThr').value = S.live.thr;
   if($('#thrTxt')) $('#thrTxt').textContent = String(S.live.thr);
@@ -3054,12 +3523,45 @@ function syncLiveUI(){
   if($('#autoTxt')) $('#autoTxt').textContent = S.live.auto?'ON':'OFF';
   $$('#segAuto button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-a')==='1')===S.live.auto); });
   $$('#segInt button').forEach(function(b){ b.classList.toggle('on', Math.abs(parseFloat(b.getAttribute('data-i'))-S.live.interval)<1); });
+  $$('#segTrack button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-t')==='1')===S.roi.track); });
+  if($('#lbTrackTxt')) $('#lbTrackTxt').textContent = S.roi.track?'ON':'OFF';
   if($('#lbSave0')) $('#lbSave0').classList.toggle('done', !!S.dir0);
   if($('#lbSave90')) $('#lbSave90').classList.toggle('done', !!S.dir90);
   var cb = $('#lbCalib');
   if(cb) cb.textContent = S.scaleSrc==='rod'
-    ? ('📏 '+fmtInt(S.rodMm)+'mm 교정')
-    : ('📏 자 '+S.rulerMm+'mm 교정');
+    ? ('📏 지금 화면으로 교정 · 낚싯대 '+fmtInt(S.rodMm)+'mm')
+    : ('📏 지금 화면으로 교정 · 자 '+S.rulerMm+'mm');
+}
+function setRoiTrack(v, opt){
+  S.roi.track = !!v; S.live.track = S.roi.track; saveSettings(); syncLiveUI();
+  if(S.roi.track){
+    var src = (S.mode==='live' && S.video) ? S.video : S.img;
+    if(S.roi.p1 && S.roi.p2 && src) runRoiTrack(src, S.srcW, S.srcH);
+  } else {
+    S.roi.res = null; S.roi.base = null; S.roi.mm = null; S.roi.hist.length = 0;
+  }
+  render(); updateLiveHud();
+  if(S.mode==='photo'){ renderPanel(); renderVerdict(); }
+  if(!opt || !opt.silent) toast('지정 구간 자동 추적 '+(S.roi.track?'ON':'OFF'));
+}
+function setLiveMode(m, opt){
+  m = (m==='manual') ? 'manual' : 'auto';
+  if(S.live.mode===m){ syncLiveUI(); return; }
+  S.live.mode = m; saveSettings(); syncLiveUI();
+  if(m==='auto'){
+    S.roi.p1=null; S.roi.p2=null; S.roi.pts=[]; S.roi.mm=null; S.roi.res=null; S.roi.base=null; S.roi.hist.length=0;
+    S.live.hist.length=0; S.live.histA.length=0;
+    if(S.video && S.mode==='live'){ S.live.lastRun=0; runDetect(S.video, S.video.videoWidth, S.video.videoHeight); }
+  } else {
+    S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.alignOk=false;
+    S.live.hist.length=0; S.live.histA.length=0;
+    S.roi.p1=null; S.roi.p2=null; S.roi.pts=[]; S.roi.mm=null; S.roi.res=null; S.roi.base=null; S.roi.hist.length=0;
+  }
+  render(); updateHud(); updateLiveHud();
+  if(S.mode==='photo'){ renderPanel(); renderVerdict(); }
+  if(!opt || !opt.silent) toast(m==='auto'
+    ? '🤖 자동 · 기준선 띠 안의 낚싯대를 자동 측정'
+    : '👆 직접 지정 · 화면에서 시작점→끝점→3점 순서로 터치');
 }
 function syncSettingsUI(){
   $('#setTolRange').value = S.tolMm;
@@ -3147,7 +3649,18 @@ function init(){
         rawAlign:S.liveRes?S.liveRes.alignMm:null }; },
       detectNow:function(){ if(S.video&&S.video.videoWidth) runDetect(S.video,S.video.videoWidth,S.video.videoHeight); return null; },
       hold:function(){ holdFrame(false); },
-      resume:function(){ resumeLive(); }
+      resume:function(){ resumeLive(); },
+      liveMode:function(m){ if(m==null) return S.live.mode; setLiveMode(m,{silent:true}); return S.live.mode; },
+      roi:function(){ var R=S.roi; return {
+        mode:S.live.mode, track:R.track, mm:R.mm,
+        p1:R.p1?{x:R.p1.x,y:R.p1.y}:null, p2:R.p2?{x:R.p2.x,y:R.p2.y}:null,
+        pts:R.pts.map(function(p){ return {x:p.x,y:p.y,mm:p.mm}; }),
+        res: R.res ? { bow:R.res.bowMm, n:R.res.n, cov:R.res.coverage } : null }; },
+      roiReset:function(){ clearRoi(); },
+      track:function(v){ if(v!=null) setRoiTrack(v,{silent:true}); return S.roi.track; },
+      roiNow:function(){ if(S.live.mode!=='manual'||!S.roi.p1||!S.roi.p2) return null;
+        var src=(S.mode==='live'&&S.video)?S.video:S.img; if(!src) return null;
+        return (runRoiTrack(src,S.srcW,S.srcH)||null); }
     };
   }
 }

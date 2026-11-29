@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0d14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="직진도 설명서">
+<title>낚싯대 직진도 측정기 사용 설명서 v2.4</title>
+<style>
+:root{--bg:#0a0d14;--line:#1d2940;--line2:#2a3a57;--txt:#e9eefb;--dim:#8b9cbb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+body{padding:0 12px calc(20px + env(safe-area-inset-bottom))}
+.mhead{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 -12px 10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:linear-gradient(180deg,#0e1524,#0a0d14f2);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mhead b{font-size:14px;font-weight:900;letter-spacing:-.2px}
+.mhead .ver{font-size:10px;font-weight:800;color:#8ec9ff;background:rgba(55,162,255,.16);
+  border:1px solid rgba(55,162,255,.4);border-radius:6px;padding:1px 5px;margin-left:3px;vertical-align:2px}
+.mhead a{font-size:11px;font-weight:800;color:#cfe6ff;text-decoration:none;border:1px solid var(--line2);
+  border-radius:9px;padding:6px 9px;background:#141d2d;white-space:nowrap}
+main{max-width:760px;margin:0 auto}
+h1{font-size:15px;margin:2px 0 8px;letter-spacing:-.3px}
+.pdfbtn{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;text-decoration:none;
+  background:linear-gradient(180deg,rgba(55,162,255,.24),rgba(55,162,255,.09));
+  border:1px solid rgba(96,190,255,.55);color:#eaf4ff;font-size:13px;font-weight:900;margin:0 0 8px}
+.pdfbtn .f{margin-left:auto;font-size:10px;font-weight:700;color:#9ec7ee;font-family:ui-monospace,monospace}
+.pdfbtn.alt{background:#131c2b;border-color:var(--line2);color:#dbe8ff;margin-top:12px}
+.pdfbtn.alt .f{color:#8298b6}
+.pdfbtn:active{filter:brightness(1.25)}
+.lead{font-size:11px;line-height:1.6;color:#8298b6;margin:0 0 12px}
+h4{font-size:13px;margin:18px 0 7px;color:#9ed0ff}
+.mnote{font-size:10.5px;line-height:1.55;color:#8298b6;margin:0 0 9px}
+.jump{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 12px}
+.jump button{font-family:inherit;font-size:11px;font-weight:800;padding:6px 10px;border-radius:20px;
+  background:#131c2b;border:1px solid var(--line2);color:#bcd0ea}
+.quick{background:rgba(30,224,123,.10);border:1px solid rgba(30,224,123,.35);color:#c9efdb;
+  border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.6;margin:0 0 4px}
+.sub3{font-size:11.5px;font-weight:900;color:#cfe2f8;margin:10px 0 5px}
+.steps{margin:0 0 6px;padding-left:18px}
+.steps>li{font-size:12px;line-height:1.6;color:#c2d0e6;margin:3px 0}
+table.mtab{width:100%;border-collapse:collapse;margin:2px 0 10px;table-layout:fixed}
+table.mtab th,table.mtab td{border:1px solid rgba(120,150,200,.24);padding:6px 7px;vertical-align:top;
+  text-align:left;font-size:11px;line-height:1.55;color:#c2d0e6;word-break:keep-all;overflow-wrap:anywhere}
+table.mtab th{background:rgba(55,162,255,.13);color:#bcd9f8;font-weight:800;font-size:10.5px}
+table.mtab td.k{background:rgba(255,255,255,.045);font-weight:800;color:#e3eeff;width:30%}
+table.mtab tr.grp td{background:rgba(55,162,255,.10);color:#9ed0ff;font-weight:900;font-size:10.5px}
+table.mtab .when{display:block;color:#8fa9c9;font-size:10.5px;margin-bottom:3px}
+table.mtab ol{margin:0;padding-left:15px}
+table.mtab li{font-size:11px;line-height:1.55;margin:1px 0;color:#c2d0e6}
+.kbd{display:inline-block;border:1px solid rgba(160,185,220,.45);border-radius:4px;background:rgba(255,255,255,.08);
+  padding:0 4px;font-weight:800;font-size:10.5px;color:#eaf3ff;white-space:nowrap}
+.chip{display:inline-block;border:1px solid rgba(30,224,123,.55);border-radius:4px;background:rgba(30,224,123,.12);
+  padding:0 4px;font-weight:800;font-size:10.5px;color:#8ff0bb;white-space:nowrap}
+b{color:#fff}
+details.sec{background:#0b1220;border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+details.sec>summary{font-size:12px;font-weight:800;color:#cfe2f8;padding:11px 12px;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:'▾';color:var(--dim);font-size:11px}
+details.sec[open]>summary::after{transform:rotate(180deg)}
+details.sec .sec-body{padding:0 10px 8px}
+details.sec table.mtab{margin-bottom:4px}
+.foot{font-size:10px;line-height:1.6;color:#6b7c99;border-top:1px solid var(--line);margin-top:14px;padding-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<div class="mhead"><b>📖 사용 설명서<span class="ver">v2.4</span></b><a href="./">🎣 측정기</a></div>
+<main>
+<h1>낚싯대 직진도(휨) 측정기 — 현장 사용 설명서</h1>
+<p class="lead">거치한 폰 카메라로 낚싯대의 휨(보우 / TIR)을 실시간으로 읽고 <b>OK / NG</b>를 판정하는 웹앱입니다. 설치·회원가입·인터넷 없이 파일 하나(또는 웹주소)로 동작합니다.</p>
+<a class="pdfbtn" id="pdfTop" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
+<p class="mnote">인쇄·보관용 A4 PDF입니다. 이 페이지는 폰 바탕화면에 아이콘으로 추가해 두고 바로 열 수 있습니다 — 브라우저 <b>오른쪽 위 메뉴 → 홈 화면에 추가</b>.</p>
+
+
+    
+    <a class="altlink" href="manual.html" target="_blank" rel="noopener">📲 설명서 전용 페이지 열기 — 이 설명서를 폰 바탕화면에 아이콘으로 따로 둘 수 있습니다</a>
+
+    <div class="jump">
+      <button data-jump="h-setup">① 세팅</button>
+      <button data-jump="h-mode">② 모드</button>
+      <button data-jump="h-conf">③ 설정</button>
+      <button data-jump="h-fix">④ 문제해결</button>
+    </div>
+
+    <div class="quick">🤖 <b>자동</b> + <b>바닥저장</b> → 낚싯대 올리기 → <b>0° 저장</b> → 90° 돌려 <b>90° 저장</b> → 상단 <b>최종 OK / NG</b></div>
+
+    <h4 id="h-setup">① 현장 세팅 3원칙</h4>
+    <table class="mtab">
+      <tr><td class="k">1 · 밝은 바닥</td><td>흰 종이·흰 시트지 위에 낚싯대를 <b>V블록 2개</b>로 수평하게. 바닥과 낚싯대의 밝기 차가 클수록 잘 잡힙니다.</td></tr>
+      <tr><td class="k">2 · 폰 수직 거치</td><td>낚싯대 <b>바로 위에서 수직으로 내려다보게</b> 고정합니다. 손으로 들면 각도가 매번 달라 값이 흔들립니다. 낚싯대는 <b>화면 가운데</b>에.</td></tr>
+      <tr><td class="k">3 · 바닥저장 1회</td><td>낚싯대를 <b>올리기 전에</b> 하단 <span class="kbd">바닥저장</span>을 한 번. 버튼이 <b>배경 ✓</b>로 바뀌고 좌측에 <span class="chip">✓ 배경 적용됨</span> 칩이 뜨면 준비 완료입니다.</td></tr>
+    </table>
+
+    <div class="sub3">바닥저장 순서</div>
+    <ol class="steps">
+      <li>낚싯대를 <b>치우고</b> 빈 거치대·책상이 그대로 보이게 합니다.</li>
+      <li>하단 바의 <span class="kbd">바닥저장</span>을 <b>한 번</b> 누릅니다.</li>
+      <li>버튼이 <b>배경 ✓</b>, 좌측 상단에 <span class="chip">✓ 배경 적용됨</span> 칩이 뜨면 저장 완료.</li>
+      <li>낚싯대를 올려 측정을 시작합니다. 다시 누르면 해제되어 <b>바닥저장</b>으로 돌아옵니다.</li>
+    </ol>
+    <p class="mnote">저장 뒤에는 <b>기억한 바닥과 달라진 어두운 것(새로 올린 낚싯대)만</b> 잡습니다. 거치대·V블록·책상 무늬·고정 그림자는 통째로 무시됩니다.</p>
+
+    <h4 id="h-mode">② 모드별 사용 순서</h4>
+    <table class="mtab">
+      <tr><th style="width:26%">모드</th><th>언제 · 순서</th></tr>
+      <tr>
+        <td class="k">🤖 자동<br><span class="mnote">현장 주력</span></td>
+        <td><span class="when">일상 검사 전부. 화면에 고정된 곧은 기준선을 그대로 씁니다.</span>
+          <ol>
+            <li>하단 <span class="kbd">🤖 자동</span> → ① 원칙대로 <span class="kbd">바닥저장</span></li>
+            <li>낚싯대 양끝을 <b>버트 · 팁 타겟</b>(10% / 90%)에 맞춰 올리기</li>
+            <li>좌측 <b>정렬 OK</b> 확인 → 우측 신호등에 <b>휨(mm) + OK/NG</b></li>
+            <li><span class="kbd">0° 저장</span> → 낚싯대만 90° 돌려 재측정 → <span class="kbd">90° 저장</span> → 상단 칩 <b>최종 OK/NG</b></li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">👆 직접<br><span class="mnote">보조 · 정밀</span></td>
+        <td><span class="when">홀드 사진을 확대해 원하는 구간만 콕 집어 확인할 때.</span>
+          <ol>
+            <li>하단 <span class="kbd">👆 직접</span> → 화면에서 <b>시작점 → 끝점</b> 두 점 터치</li>
+            <li>두 점이 화면 수평/수직과 <b>3° 이내면 자동 보정</b>(토스트로 알림)</li>
+            <li>지정 구간 <b>자동 추적</b>이 켜져 있으면 그 띠 안의 휨을 실시간 표시</li>
+            <li>더 확인하려면 <b>3점째</b>를 터치 → 그 점의 휨(mm) 수동 측정</li>
+            <li>다시 지정 : <b>⚙ 설정 → 직접 지정 모드 → ↺ 지정 구간 초기화</b></li>
+          </ol>
+        </td>
+      </tr>
+      <tr>
+        <td class="k">◉ 홀드<br><span class="mnote">정밀 판정 · 기록</span></td>
+        <td><span class="when">5mm 경계처럼 정밀 판정이 필요할 때, 결과 PNG가 필요할 때.</span>
+          <ol>
+            <li><span class="kbd">◉ 홀드</span>로 화면을 잡습니다(그 순간 프레임 고정)</li>
+            <li><b>＋ 확대</b> · 드래그로 의심 구간을 확대, 돋보기로 미세 확인</li>
+            <li><b>💾 결과 저장</b> → 날짜 · 로트 · 측정값 · OK/NG가 찍힌 PNG</li>
+          </ol>
+        </td>
+      </tr>
+    </table>
+    <p class="mnote">손으로 두 점을 찍는 <b>직접 지정</b>은 손떨림만큼 기준선이 기울고, 곧다는 보장이 없는 낚싯대에 “직선”을 그어야 해 판단이 흔들립니다. 그래서 현장 기본은 <b>자동 + 바닥저장</b>이고, 직접 지정은 <b>확대해 정밀하게 짚는 보조 수단</b>입니다.</p>
+
+    <h4 id="h-conf">③ 설정 항목 안내</h4>
+    <table class="mtab">
+      <tr><th style="width:38%">항목 (기본값)</th><th>설명</th></tr>
+      <tr class="grp"><td colspan="2">🎯 주변 물체 무시 (v2.4)</td></tr>
+      <tr><td class="k">배경 기억 (빈 바닥)</td><td>지금 화면을 배경으로 저장/해제. 저장 중에는 <b>기억한 바닥과 달라진 어두운 것</b>만 낚싯대로 봅니다.</td></tr>
+      <tr><td class="k">인식 띠 폭 <b>보통 ±8mm</b></td><td>좁게 ±6 / 보통 ±8 / 넓게 ±14. 기준선 주변 <b>이 띠 안만</b> 측정합니다. 낚싯대가 띠를 벗어날 때만 넓게.</td></tr>
+      <tr class="grp"><td colspan="2">실시간 자동 검출</td></tr>
+      <tr><td class="k">자동 검출 <b>ON</b> · 주기 <b>180ms</b></td><td>끄면 가이드만 표시. 값이 흔들리면 주기를 200~300ms로 올립니다.</td></tr>
+      <tr><td class="k">정렬 허용 오차 <b>2.0mm</b></td><td>타겟 자리에서 낚싯대 중심이 이 안에 있으면 <b>정렬 OK</b>.</td></tr>
+      <tr><td class="k">검출 민감도 <b>55</b></td><td>배경보다 이만큼 어두운 픽셀을 낚싯대로 봅니다. 그림자가 잡히면 올리고, 낚싯대를 놓치면 내립니다.</td></tr>
+      <tr><td class="k">📏 지금 화면으로 교정</td><td>자의 0 · 300mm(또는 버트 · 팁)을 터치해 mm 눈금을 잡습니다. <b>같은 거치면 한 번이면 충분</b>.</td></tr>
+      <tr class="grp"><td colspan="2">판정 기준 · 길이 · 교정</td></tr>
+      <tr><td class="k">허용 공차 <b>5.0mm</b> · 보우 / TIR</td><td>공차 0 ~ 10mm(0.1 단위). <b>보우</b> = 한쪽 최대 휨 · <b>TIR</b>(Total Indicator Reading, 전량 지시값) = 360° 회전 시 최대−최소 폭(= 보우 × 2). 같은 낚싯대가 TIR 기준에서는 2배로 판정됩니다.</td></tr>
+      <tr><td class="k">낚싯대 길이 <b>2,100mm</b></td><td>버트~팁 길이로 휨 지점을 <b>버트에서 몇 cm</b>로 표시합니다.</td></tr>
+      <tr><td class="k">교정 기준 · 기준 자 <b>300mm</b></td><td><b>낚싯대 길이</b> = 자 없이 두 점 터치 · <b>기준 자</b> = 자 눈금 두 점(가장 정밀). 교정값은 폰에 자동 저장됩니다.</td></tr>
+      <tr class="grp"><td colspan="2">화면 표시 · 기록</td></tr>
+      <tr><td class="k">방향 · 버트 · 굵기 · 돋보기 <b>×3</b></td><td>동서(가로) ↔ 남북(세로), 버트 왼쪽/오른쪽, 가이드 굵기, 돋보기 2/3/4배.</td></tr>
+      <tr><td class="k">로트 / 모델명</td><td>넣어 두면 저장 PNG와 화면 부제에 함께 찍힙니다 (예: 26-A동 3라인 / ROD-702ML).</td></tr>
+    </table>
+
+    <h4 id="h-fix">④ 현장 트러블슈팅</h4>
+    <table class="mtab">
+      <tr><th style="width:34%">증상</th><th>원인 → 조치</th></tr>
+      <tr><td class="k">주변 물체(거치대·그림자·무늬)가 먼저 잡혀 값이 엉뚱함</td><td>바닥저장을 안 했거나 띠가 넓음 → 낚싯대를 치우고 <span class="kbd">바닥저장</span> → <b>배경 ✓</b> 확인 → 그래도 걸리면 <b>인식 띠 좁게 ±6</b></td></tr>
+      <tr><td class="k">바닥저장 뒤 낚싯대가 안 잡힘</td><td>낚싯대가 <b>띠 밖</b>이거나 저장 후 밝기가 크게 바뀜 → 기준선 ±8mm 안으로 → 필요하면 <b>넓게 ±14</b> / <span class="kbd">바닥저장</span> 다시</td></tr>
+      <tr><td class="k">“낚싯대 인식 중…”만 뜸</td><td>민감도가 너무 높거나(그림자를 낚싯대로 오인) 바닥이 어두움 → 민감도 <b>55 → 40</b>, 밝은 흰 바닥, 폰을 수직으로</td></tr>
+      <tr><td class="k">값이 몇 mm씩 흔들림</td><td>손으로 들고 있거나 정렬이 안 맞음 → 거치대 고정 · <b>정렬 OK</b> 확인 · 검출 주기 <b>300ms</b></td></tr>
+      <tr><td class="k">5mm 경계(4.9 vs 5.1) 정밀 판정</td><td>1픽셀이 실제 몇 mm인지가 한계 → <span class="kbd">◉ 홀드</span> → <b>＋ 확대</b>로 판정 부위만 크게 → 필요하면 <b>기준 자 교정</b></td></tr>
+      <tr><td class="k">기준선이 살짝 기울어 보임(직접 지정)</td><td>두 점을 찍을 때 손떨림 → 3° 이내면 <b>자동 스냅</b>, 그보다 크면 <b>↺ 지정 구간 초기화</b> 후 다시 또는 <b>자동 모드</b></td></tr>
+      <tr><td class="k">실시간 카메라가 안 열림</td><td>파일로 열었거나(<b>file://</b>) 권한 거부 → <b>https 주소</b>로 열기 · 주소창 자물쇠에서 <b>카메라 허용</b> · 급하면 <b>📷 사진으로 측정</b></td></tr>
+    </table>
+
+    <details class="sec">
+      <summary>✅ 정확도를 지키는 5가지</summary>
+      <div class="sec-body">
+        <table class="mtab">
+          <tr><td class="k">1 · 같은 평면</td><td>낚싯대와 자는 <b>같은 높이</b>에. 높이가 다르면 원근 때문에 값이 틀어집니다.</td></tr>
+          <tr><td class="k">2 · 화면 가운데</td><td>렌즈 가장자리는 직선이 휘어 보입니다(배럴 왜곡).</td></tr>
+          <tr><td class="k">3 · 수직 촬영</td><td>비스듬히 찍으면 원근 왜곡이 생깁니다.</td></tr>
+          <tr><td class="k">4 · 기준 통일</td><td>휨은 <b>양끝을 이은 직선 대비 최대 편차(보우)</b>. TIR로 관리하는 규격이면 설정에서 <b>TIR</b>로.</td></tr>
+          <tr><td class="k">5 · 1픽셀의 한계</td><td>화면 1픽셀이 실제 몇 mm인지가 정밀도의 한계입니다. <b>＋ 확대</b>해서 볼수록 정확합니다.</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>🎥 LIVE 화면 읽는 법 · 📷 사진 모드</summary>
+      <div class="sec-body">
+        <ul class="steps">
+          <li>앱을 열면 <b>실시간 카메라</b>가 바로 켜집니다(https 주소에서). 화면 대부분이 영상입니다.</li>
+          <li>화면 중앙의 <b>기준선 띠(±공차 한계선)</b> 안에 낚싯대가 들어와 <b>정렬 OK</b>가 되면 휨(mm)과 OK/NG가 표시됩니다. <b>띠 밖 배경·떨어진 물체는 측정하지 않습니다.</b></li>
+          <li>공차 이내 구간은 <b>초록</b>, 벗어난 구간은 <b>빨간 굵은 선 + 하이라이트</b>로 표시되고 이탈 mm가 붙습니다.</li>
+          <li>방향·버트 위치·민감도·교정은 모두 <b>⚙ 설정</b> 안에서 바꿉니다.</li>
+          <li><b>📷 사진으로 측정</b>은 실시간이 안 될 때 ① 길이 교정 → ② 양끝 정렬 → ③ 휨 측정 순서로 같은 판정을 합니다(파일로 열어도 100% 동작).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary>📲 접속 · 폰 바탕화면에 아이콘으로 추가</summary>
+      <div class="sec-body">
+        <ul class="steps">
+          <li><b>안드로이드 크롬</b> : 오른쪽 위 <b>메뉴(⋮)</b> → <b>홈 화면에 추가</b>(또는 앱 설치)</li>
+          <li><b>아이폰 사파리</b> : 아래 <span class="kbd">공유</span> → <b>홈 화면에 추가</b></li>
+          <li>설명서만 따로 두려면 위 <b>📄 PDF</b>를 연 뒤 같은 방법으로 추가하면 됩니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <a class="pdfbtn" id="pdfBottom" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a><a class="pdfbtn alt" href="./">🎣 측정기 열기<span class="f">rod-checker</span></a>
+    
+  
+<div class="foot">v2.4 · 임시 사용 설명서 · 측정값은 폰 안에서만 계산되며 어디에도 전송되지 않습니다.</div>
+</main>
+<script>
+document.querySelectorAll('[data-jump]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = document.getElementById(b.getAttribute('data-jump'));
+    if (t) t.scrollIntoView({block:'start', behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>

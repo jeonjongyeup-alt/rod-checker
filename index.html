@@ -168,7 +168,7 @@ input{font-family:inherit}
   border-radius:9px;padding:7px 9px;text-align:left}
 
 /* ---------- toast ---------- */
-#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;pointer-events:none;
   background:rgba(12,20,32,.95);border:1px solid rgba(120,160,220,.4);color:#eaf2ff;
   font-size:12px;font-weight:600;padding:9px 14px;border-radius:11px;max-width:88%;text-align:center;
   box-shadow:0 8px 26px rgba(0,0,0,.6)}
@@ -2925,6 +2925,19 @@ function enterLive(){
   syncChrome();
   updateHud(); updateLiveHud(); render();
   startTicker();
+  calibNudge();
+}
+/* 아직 교정 전이면 한 번만 살짝 알려준다 (설정 안에 교정이 있다) */
+var calibNudgeShown=false;
+function calibNudge(){
+  if(calibNudgeShown) return;
+  var lv = calibLevel();
+  if(lv==='exact' || lv==='saved' || lv==='rodc') return;
+  calibNudgeShown = true;
+  setTimeout(function(){
+    if(S.mode!=='live') return;
+    toast('미교정 상태입니다 · ⚙ 설정 → 📏 지금 화면으로 교정을 한 번 해두면 더 정확합니다');
+  }, 1100);
 }
 function videoW(){ return (S.video && S.video.videoWidth) || 0; }
 function videoH(){ return (S.video && S.video.videoHeight) || 0; }

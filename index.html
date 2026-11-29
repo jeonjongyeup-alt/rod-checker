@@ -79,6 +79,44 @@ input{font-family:inherit}
 #loupe.tl{left:10px;top:10px}#loupe.tr{right:10px;top:10px}
 #loupe.bl{left:10px;bottom:14px}#loupe.br{right:10px;bottom:14px}
 
+/* ---------- v2.5 : 인식 실패 이유 배지 + 원탭 민감도 ---------- */
+#whyBar{position:absolute;left:8px;right:8px;top:calc(34px + var(--sat));z-index:6;
+  display:flex;align-items:center;gap:6px;padding:4px 9px;border-radius:10px;
+  font-size:11px;font-weight:800;letter-spacing:-.2px;
+  background:rgba(6,10,17,.82);border:1px solid rgba(120,150,200,.32);color:#c8d6ee;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#whyBar .wb-ic{font-size:11.5px;flex:0 0 auto;line-height:1}
+#whyBar .wb-tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#whyBar.why-short{color:#ffd27a;border-color:rgba(255,190,60,.55);background:rgba(38,28,6,.86)}
+#whyBar.why-thick{color:#ffb0bb;border-color:rgba(255,90,110,.5);background:rgba(40,8,12,.84)}
+#whyBar.why-low{color:#9fd4ff;border-color:rgba(70,160,255,.55);background:rgba(6,22,40,.86)}
+#whyBar.why-out{color:#ffc6a3;border-color:rgba(255,150,70,.55);background:rgba(38,20,6,.86)}
+.wb-btn{pointer-events:auto;flex:0 0 auto;height:21px;padding:0 8px;border-radius:7px;
+  border:1px solid rgba(255,255,255,.32);background:#2f8bff;color:#fff;
+  font-size:10.5px;font-weight:900;letter-spacing:-.3px}
+.wb-btn:active{background:#1b6fd8}
+
+/* ---------- v2.5 : 오늘 검사 누적 카운터 ---------- */
+.daily-card{display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px;align-items:center;
+  padding:8px 10px;margin:0 0 10px;border-radius:12px;background:#0b1220;
+  border:1px solid var(--line)}
+.daily-card .dl-k{font-size:11.5px;font-weight:800;color:#9fb0cc}
+.daily-card .dl-v{font-size:12.5px;font-weight:900;color:#e7eefc;text-align:right;
+  font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.daily-card .dl-reset{grid-column:3;grid-row:1;width:24px;height:24px;border-radius:8px;
+  border:1px solid rgba(120,150,200,.3);background:rgba(22,32,48,.9);color:#9fb0cc;
+  font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
+.daily-card .dl-reset:active{background:#1b2740;color:#fff}
+.dl-track{grid-column:1 / -1;height:4px;border-radius:3px;background:rgba(255,255,255,.10);overflow:hidden}
+.dl-track i{display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,#1ee07b,#2bff62);transition:width .25s}
+.daily-start{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.daily-start b{color:#cfe1ff;font-weight:900;font-variant-numeric:tabular-nums}
+.daily-reset-inline{border:none;background:none;padding:0;color:#6b7c99;font-size:10px;
+  text-decoration:underline;text-underline-offset:2px}
+.daily-modal{font-size:11px;font-weight:800;color:#9fb0cc;font-variant-numeric:tabular-nums}
+
 /* ---------- live hud (정렬 / 신호등) : v2.3 초슬림 상단 바 ---------- */
 #liveHud{position:absolute;left:8px;right:44px;top:calc(3px + var(--sat));display:flex;justify-content:space-between;
   align-items:flex-start;gap:6px;z-index:6;pointer-events:none}
@@ -440,6 +478,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       </div>
     </div>
 
+    <!-- v2.5: 인식 실패 이유 배지 + 원탭 민감도 (평소엔 숨김) -->
+    <div id="whyBar" class="why-bar hidden">
+      <span class="wb-ic" id="whyIc">↔</span>
+      <span class="wb-tx" id="whyTxt">더 길게 대주세요 (화면 20%↑)</span>
+      <button class="wb-btn hidden" id="quickThr">민감도 +10</button>
+    </div>
+
     <div id="zoomBar" class="hidden">
       <button class="zbtn" id="zIn" aria-label="확대">＋</button>
       <button class="zbtn" id="zOut" aria-label="축소">－</button>
@@ -471,6 +516,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <button class="big" id="btnCamera">📷 사진으로 측정</button>
         <button class="big ghost" id="btnGallery">🖼 사진 불러오기</button>
         <p class="tiny" id="fileWarn" hidden></p>
+        <p class="tiny daily-start">📊 오늘 검사 <b id="startDaily">OK 0 · NG 0</b>
+          <button class="daily-reset-inline" id="btnDailyReset">초기화</button></p>
         <p class="tiny">인터넷 없이 이 파일 하나로 동작합니다 · 설치 없음</p>
       </div>
     </div>
@@ -513,8 +560,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <div class="sheet-head"><b>설정</b><button class="icon-btn" data-close="1">✕</button></div>
   <div class="sheet-body">
 
+    <!-- v2.5: 오늘 검사 누적 (OK/NG) -->
+    <div class="daily-card">
+      <span class="dl-k">📊 오늘 검사</span>
+      <span class="dl-v" id="dailyTxt">OK 0 · NG 0</span>
+      <button class="dl-reset" id="btnDailyReset2" aria-label="오늘 카운터 초기화">↺</button>
+      <div class="dl-track"><i id="dailyBar"></i></div>
+    </div>
+
     <details class="sec" open>
-      <summary>🎯 주변 물체 무시 · 인식 띠 (v2.4)</summary>
+      <summary>🎯 주변 물체 무시 · 인식 띠 (v2.4~)</summary>
       <div class="sec-body">
         <div class="row between">
           <span class="lab">배경 기억 (빈 바닥)</span>
@@ -677,12 +732,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <button class="btn danger w100" id="btnWipe">저장된 설정 전부 지우기</button>
-    <div class="sheet-note">v2.4 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.5 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
 
 <div id="helpSheet" class="sheet hidden">
-  <div class="sheet-head"><b>📖 사용 설명서 <span class="ver">v2.4</span></b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
+  <div class="sheet-head"><b>📖 사용 설명서 <span class="ver">v2.5</span></b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
   <div class="sheet-body help">
 
     <a class="pdfbtn" id="pdfTop" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
@@ -694,9 +749,19 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <button data-jump="h-mode">② 모드</button>
       <button data-jump="h-conf">③ 설정</button>
       <button data-jump="h-fix">④ 문제해결</button>
+      <button data-jump="h-v25">✨ v2.5</button>
     </div>
 
     <div class="quick">🤖 <b>자동</b> + <b>바닥저장</b> → 낚싯대 올리기 → <b>0° 저장</b> → 90° 돌려 <b>90° 저장</b> → 상단 <b>최종 OK / NG</b></div>
+
+    <h4 id="h-v25">✨ v2.5 — 현장에서 달라진 것</h4>
+    <table class="mtab">
+      <tr><td class="k">짧은 물건도 인식</td><td>자·펜처럼 <b>화면 20%만</b> 차지해도 잡습니다(v2.4는 35%). 20~35% 구간은 연속성까지 확인해 잡음은 그대로 걸러냅니다.</td></tr>
+      <tr><td class="k">안 잡힐 때 이유</td><td>상단에 이유가 뜹니다 — <span class="kbd">더 길게 대주세요 (화면 20%↑)</span> · <span class="kbd">너무 굵어 제외됨 (지름 2cm↓)</span> · <span class="kbd">대비 약함 (흰 바닥/민감도↑)</span> · <span class="kbd">휨이 띠 밖으로 벗어남</span></td></tr>
+      <tr><td class="k">원튭 민감도</td><td><b>대비 약함</b>이 1초 이상 이어지면 이유 표시 옆에 <span class="kbd">민감도 +10</span> 버튼이 떠서, 설정창에 들어가지 않고 한 번 눌러 바로 잡습니다(55→45→35→25→15).</td></tr>
+      <tr><td class="k">값 떨림 방지</td><td>표시 mm는 최근 3~4프레임 평균으로 부드럽게 — 경계값(5.0mm) 판정 때 숫자가 올래가지 않습니다. 크게 바뀌거나 사라지면 바로 새 값으로 리셋합니다.</td></tr>
+      <tr><td class="k">오늘 OK / NG</td><td><b>0° 저장</b>·<b>90° 저장</b>으로 판정하면 오늘 누적(<b>OK n · NG m · 불량률</b>)을 셉니다. LIVE 화면은 그대로 두고 <b>⚙ 설정 상단</b>과 결과 시트에서 확인·초기화합니다.</td></tr>
+    </table>
 
     <h4 id="h-setup">① 현장 세팅 3원칙</h4>
     <table class="mtab">
@@ -762,7 +827,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <tr class="grp"><td colspan="2">실시간 자동 검출</td></tr>
       <tr><td class="k">자동 검출 <b>ON</b> · 주기 <b>180ms</b></td><td>끄면 가이드만 표시. 값이 흔들리면 주기를 200~300ms로 올립니다.</td></tr>
       <tr><td class="k">정렬 허용 오차 <b>2.0mm</b></td><td>타겟 자리에서 낚싯대 중심이 이 안에 있으면 <b>정렬 OK</b>.</td></tr>
-      <tr><td class="k">검출 민감도 <b>55</b></td><td>배경보다 이만큼 어두운 픽셀을 낚싯대로 봅니다. 그림자가 잡히면 올리고, 낚싯대를 놓치면 내립니다.</td></tr>
+      <tr><td class="k">검출 민감도 <b>55</b></td><td>배경보다 이만큼 어두운 픽셀을 낚싯대로 봅니다. 그림자가 잡히면 올리고, 낚싯대를 놓치면 내립니다. <b>숫자가 낮을수록 더 예민</b>합니다.</td></tr>
+      <tr><td class="k">원튭 <span class="kbd">민감도 +10</span></td><td>‘대비 약함’이 1초 이으면 LIVE 상단에 뜨는 버튼. 누를 때마다 문턱이 10씩 내려가 더 예민해집니다(최대 15).</td></tr>
+      <tr class="grp"><td colspan="2">📊 오늘 검사 카운터 (v2.5)</td></tr>
+      <tr><td class="k">OK n · NG m · 불량률</td><td>0°·90° 저장으로 <b>한 낚싯대 = 1건</b>. 90°에서 최종 판정이 바뀌면 그 1건을 정정합니다. 날짜(<b>YYYY-MM-DD</b>)가 바뀌면 자동으로 0부터. ⚙ 설정 상단 <b>↺</b> 로 초기화.</td></tr>
       <tr><td class="k">📏 지금 화면으로 교정</td><td>자의 0 · 300mm(또는 버트 · 팁)을 터치해 mm 눈금을 잡습니다. <b>같은 거치면 한 번이면 충분</b>.</td></tr>
       <tr class="grp"><td colspan="2">판정 기준 · 길이 · 교정</td></tr>
       <tr><td class="k">허용 공차 <b>5.0mm</b> · 보우 / TIR</td><td>공차 0 ~ 10mm(0.1 단위). <b>보우</b> = 한쪽 최대 휨 · <b>TIR</b>(Total Indicator Reading, 전량 지시값) = 360° 회전 시 최대−최소 폭(= 보우 × 2). 같은 낚싯대가 TIR 기준에서는 2배로 판정됩니다.</td></tr>
@@ -779,6 +847,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <tr><td class="k">주변 물체(거치대·그림자·무늬)가 먼저 잡혀 값이 엉뚱함</td><td>바닥저장을 안 했거나 띠가 넓음 → 낚싯대를 치우고 <span class="kbd">바닥저장</span> → <b>배경 ✓</b> 확인 → 그래도 걸리면 <b>인식 띠 좁게 ±6</b></td></tr>
       <tr><td class="k">바닥저장 뒤 낚싯대가 안 잡힘</td><td>낚싯대가 <b>띠 밖</b>이거나 저장 후 밝기가 크게 바뀜 → 기준선 ±8mm 안으로 → 필요하면 <b>넓게 ±14</b> / <span class="kbd">바닥저장</span> 다시</td></tr>
       <tr><td class="k">“낚싯대 인식 중…”만 뜸</td><td>민감도가 너무 높거나(그림자를 낚싯대로 오인) 바닥이 어두움 → 민감도 <b>55 → 40</b>, 밝은 흰 바닥, 폰을 수직으로</td></tr>
+      <tr><td class="k">상단에 “대비 약함”이 뜸 (v2.5)</td><td>바닥과 낚싯대 밝기가 비슷함 → 옆의 <span class="kbd">민감도 +10</span>을 한 번 → 그래도 안 되면 흰 종이 위로</td></tr>
+      <tr><td class="k">상단에 “너무 굵어 제외됨”이 뜸 (v2.5)</td><td>띠를 채운 그림자·손·거치대를 낚싯대로 보고 있음 → 띠 <b>좁게 ±6</b> · <b>바닥저장</b> 다시</td></tr>
+      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸 (v2.5)</td><td>물건이 화면 20%보다 짧음 → 폰을 조금 멀리 두거나 물건을 길게 잡기</td></tr>
+      <tr><td class="k">상단에 “휨이 띠 밖으로 벗어남” (v2.5)</td><td>휨이 ±8mm를 넘어 궤적이 끊김 → 설정 인식 띠 <b>넓게 ±14</b> (이전 버전은 이런 경우 작은 값으로 잘못 OK가 나올 수 있었습니다)</td></tr>
       <tr><td class="k">값이 몇 mm씩 흔들림</td><td>손으로 들고 있거나 정렬이 안 맞음 → 거치대 고정 · <b>정렬 OK</b> 확인 · 검출 주기 <b>300ms</b></td></tr>
       <tr><td class="k">5mm 경계(4.9 vs 5.1) 정밀 판정</td><td>1픽셀이 실제 몇 mm인지가 한계 → <span class="kbd">◉ 홀드</span> → <b>＋ 확대</b>로 판정 부위만 크게 → 필요하면 <b>기준 자 교정</b></td></tr>
       <tr><td class="k">기준선이 살짝 기울어 보임(직접 지정)</td><td>두 점을 찍을 때 손떨림 → 3° 이내면 <b>자동 스냅</b>, 그보다 크면 <b>↺ 지정 구간 초기화</b> 후 다시 또는 <b>자동 모드</b></td></tr>
@@ -823,7 +895,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <a class="pdfbtn" id="pdfBottom" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
-    <div class="sheet-note">v2.4 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.5 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
 
@@ -844,6 +916,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 /* ============================================================
    낚싯대 직진도 측정기 · 단일 HTML / 오프라인
+   v2.5 : 현장 사용성 업그레이드
+          + 짧은 물건 인식 (길이 기준 35% → 20%, 20~35%는 연속성 조건 유지)
+          + 인식 실패 이유 안내 — 짧음 / 너무 굵음 / 대비 약함
+          + 안 잡힐 때 원탭 민감도(+10) · 프레임 안정화(EMA) · 오늘 OK/NG 누적 카운터
    v2.4 : 주변 물체 무시 강화
           + 📷 바닥저장(배경 기억) — 빈 바닥을 기억해 두고 '새로 올라온 어두운 것'만 검출
           + 인식 띠 폭 선택(좁게 ±6 / 보통 ±8 / 넓게 ±14mm) + 띠를 화면에 옅게 표시
@@ -873,6 +949,14 @@ function pushHist(arr, v, n){
   arr.push(v);
   while(arr.length>n) arr.shift();
 }
+/* v2.5: 지수이동평균 — 최근 프레임에 무게를 더 주면서 표시값 떨림을 줄인다 */
+function emaOf(arr, alpha){
+  if(!arr || !arr.length) return null;
+  var a = (alpha==null ? 0.45 : alpha);
+  var e = arr[0];
+  for(var i=1;i<arr.length;i++) e = e*(1-a) + arr[i]*a;
+  return e;
+}
 
 window.__errors = [];
 window.addEventListener('error', function(e){ window.__errors.push(String(e.message||e.error)); });
@@ -891,6 +975,7 @@ var GUESS_MM_W = 300;          /* 미교정 시 가정하는 화면 폭 */
 var DET_MAXDIM = 640;          /* 자동 검출용 다운스케일 최대 변 */
 var ROI_HALF_MM = 8;           /* v2.4: 기준선 좌우로 이만큼(mm) 띠 안만 측정 (기본 ±8) */
 var ROI_HALF_OPTS = [6, 8, 14];/* 좁게 / 보통 / 넓게 */
+var THR_MIN = 15, THR_MAX = 130;   /* v2.5: 검출 민감도(밝기 문턱) 범위 — 값이 작을수록 더 예민 */
 
 /* ---------- state ---------- */
 var S = {
@@ -913,7 +998,8 @@ var S = {
   live:{
     auto:true, thr:55, alignTolMm:2.0, interval:180, mode:'auto', track:true, roiHalf:ROI_HALF_MM,
     mm:null, alignMm:null, alignOk:false, found:false,
-    hist:[], histA:[], lastRun:0
+    hist:[], histA:[], lastRun:0,
+    emaV:null, reason:null, lowSince:0          /* v2.5: 프레임 안정화 · 실패 이유 · 대비약함 시작시각 */
   },
   bg:{ lum:null, w:0, h:0, ts:0 },   /* v2.4: 빈 바닥 기억(배경 차분) */
   bgOn:false,
@@ -1778,6 +1864,9 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     return (bgL[isH ? c*dw+a : a*dw+c] + bgBias) - v;
   }
   var wMax = 14;      /* 핵심 폭 상한(px) — 낚싯대가 아니라 넓은 덩어리면 버린다 */
+  /* v2.5: 왜 못 잡았는지 세는 카운터 — 스캔마다 0으로 되돌린다
+     dbgSig = 굵기 필터를 통과한 후보 수, dbgThick = 굵거나 띠 끝에 걸려 버려진 덩어리 수 */
+  var dbgSig = 0, dbgThick = 0;
 
   function runsAt(a, half, th){
     var c0 = Math.max(0, Math.round(cen-half)), c1 = Math.min(nCross-1, Math.round(cen+half));
@@ -1807,6 +1896,7 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
           var clipped = (i<=c0) || (j-1>=c1);
           /* v2.4 굵기 필터: 핵심이 낚싯대보다 넓으면(그림자·테이블·손) 버린다 */
           if(coreW > 0 && coreW <= wMax && !clipped){
+            dbgSig++;
             var w2=0, sw2=0;
             for(q=i;q<j;q++){
               var sg2 = sigAt(a,q);
@@ -1816,12 +1906,22 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
             }
             var cc = w2>0 ? sw2/w2 : (i+j-1)/2;
             out.push({ c:cc, w:smax, len:j-i, core:coreW });
+          } else if(coreW > wMax || clipped){
+            dbgThick++;             /* v2.5: 굵은 덩어리로 걸러짐 */
           }
         }
         i=j;
       } else i++;
     }
     return out;
+  }
+
+  /* v2.5: 인식 실패 이유 누적 — 좁게/넓게 두 번 시도해도 더 많은 정보를 주는 이유를 남긴다
+     우선순위: short > thick > low_contrast  (잡힌 픽셀이 있으면 '짧음'이 가장 구체적) */
+  var missCode = null;
+  function noteMiss(code){
+    var rank = { 'short':5, 'out':4, 'thick':3, 'low_contrast':2, 'none':1 };
+    if((rank[code]||0) > (rank[missCode]||0)) missCode = code;
   }
 
   function scan(halfMul){
@@ -1844,6 +1944,7 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       var thL = Math.max(24, bg - thr);
       th = bg - thL;
     }
+    dbgSig = 0; dbgThick = 0;
     var n = a1-a0+1;
     var colRuns = new Array(n);
     var a, i;
@@ -1912,7 +2013,13 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
         if(bestCnt >= n*0.92) break;
       }
     }
-    if(!tr || bestCnt < 4) return null;
+    if(!tr || bestCnt < 4){
+      /* v2.5: 이유 판별 — 잡힌 후보가 없을 때만 '굵음/대비약함', 있었는데 궤적이 안 이어지면 'none' */
+      if(dbgSig > 0) noteMiss('none');
+      else if(dbgThick > 0) noteMiss('thick');
+      else noteMiss('low_contrast');
+      return null;
+    }
 
     /* 1-2-1 스무딩 */
     var sm = new Float32Array(n); sm.fill(NaN);
@@ -1931,7 +2038,14 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       if(first===null) first=a;
       last=a;
     }
-    if(first===null || (last-first) < (a1-a0)*0.35) return null;
+    /* v2.5: 길이 기준 완화 35% → 20% (자·펜처럼 짧은 직선 물건도 잡는다).
+       20~35% 구간은 연속성(bestCnt>=8)까지 만족해야 인정해 잡음 오인식을 막는다. */
+    var spanPx = a1-a0;
+    if(first===null || (last-first) < spanPx*0.20){
+      noteMiss(dbgSig > 0 ? 'short' : (dbgThick > 0 ? 'thick' : 'low_contrast'));
+      return null;
+    }
+    if((last-first) < spanPx*0.35 && bestCnt < 8){ noteMiss('short'); return null; }
 
     var span = last-first+1;
     var E = Math.max(6, Math.round(span*0.05));
@@ -2024,10 +2138,15 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     var resW = scan(2.2);
     if(resW){
       if(!res) res = resW;
+      /* v2.5: 좁은 띠에서 궤적이 끊겼는데 넓게 보면 훨씬 길게 이어지면 넓은 쪽을 쓴다
+         (휨이 띠 폭을 넘어 끊긴 조각을 '작은 휨'으로 오판해 OK 내는 것을 막는다) */
+      else if((resW.sat||0) <= (res.sat||0) + 2 && (resW.coverage||0) >= (res.coverage||0)*1.15) res = resW;
       else if((resW.coverage||0) >= (res.coverage||0)*0.9 && (resW.sat||0) < (res.sat||0)) res = resW;
     }
   }
-  if(!res) return { ok:false, reason:'none' };
+  /* 그래도 띠 끝에 붙은 조각만 남았다면 값으로 쓰지 않는다 (거짓 OK 방지) */
+  if(res && (res.sat||0) > 0 && (res.coverage||0) < 0.5){ noteMiss('out'); res = null; }
+  if(!res) return { ok:false, reason: missCode || 'none' };
   res.alignOk = Math.abs(res.alignMm) <= (cfg.alignTol||2);
   return res;
 }
@@ -2137,13 +2256,24 @@ function runDetect(src, w, h){
     S.liveRes = null;
     S.live.found = false; S.live.mm = null; S.live.alignMm = null; S.live.alignOk = false;
     S.live.hist.length = 0; S.live.histA.length = 0;
+    S.live.emaV = null;                       /* v2.5: 물체가 사라지면 안정화도 즉시 리셋 */
+    S.live.reason = (R && R.reason) || 'none';
+    if(S.live.reason==='low_contrast'){
+      if(!S.live.lowSince) S.live.lowSince = Date.now();   /* v2.5: 1초 이상 지속되면 원탭 민감도 버튼 */
+    } else S.live.lowSince = 0;
     updateLiveHud();
     return null;
   }
   S.liveRes = R; S.live.found = true;
-  pushHist(S.live.hist, R.bowMm*judgeFactor(), 5);
+  S.live.reason = null; S.live.lowSince = 0;
+  var rawMm = R.bowMm*judgeFactor();
+  /* v2.5: 프레임 안정화 — 최근 3~4프레임 지수이동평균(EMA). 값이 크게 점프하면 이력을 버리고 새 값으로 시작 */
+  var jumpMm = Math.max(1.0, S.tolMm*0.35);
+  if(S.live.emaV==null || Math.abs(rawMm-S.live.emaV) > jumpMm){ S.live.hist.length = 0; }
+  S.live.emaV = rawMm;
+  pushHist(S.live.hist, rawMm, 4);
   pushHist(S.live.histA, R.alignMm, 3);
-  S.live.mm = median(S.live.hist);
+  S.live.mm = emaOf(S.live.hist, 0.45);
   S.live.alignMm = median(S.live.histA);
   S.live.alignOk = Math.abs(S.live.alignMm) <= S.live.alignTolMm;
   updateLiveHud();
@@ -2167,10 +2297,59 @@ function finalChip(){
   chipTxt.textContent = '대기';
   return false;
 }
+/* ============================================================
+   v2.5: 인식 실패 이유 배지 · 원탭 민감도
+   ============================================================ */
+function reasonInfo(r){
+  if(r==='short')        return { cls:'short', ic:'↔', txt:'더 길게 대주세요 (화면 20%↑)' };
+  if(r==='thick')        return { cls:'thick', ic:'■', txt:'너무 굵어 제외됨 (지름 2cm↓)' };
+  if(r==='low_contrast') return { cls:'low',   ic:'◐', txt:'대비 약함 (흰 바닥/민감도↑)' };
+  if(r==='out')          return { cls:'out',   ic:'⌒', txt:'휨이 띠 밖으로 벗어남 (설정 넓게 ±14)' };
+  return null;
+}
+function whyActive(){
+  if(S.mode!=='live' || S.live.mode!=='auto' || !S.live.auto) return null;
+  if(S.liveRes && S.liveRes.ok) return null;
+  return reasonInfo(S.live.reason);
+}
+/* 대비 약함이 1초 이상 이어질 때만 원탭 민감도를 띄운다 (평소엔 화면을 가리지 않음) */
+function quickThrOn(){
+  var info = whyActive();
+  if(!info || info.cls!=='low') return false;
+  if(S.live.thr <= THR_MIN) return false;
+  return !!(S.live.lowSince && (Date.now()-S.live.lowSince) >= 1000);
+}
+function renderWhy(){
+  var bar=$('#whyBar'), tx=$('#whyTxt'), ic=$('#whyIc'), qb=$('#quickThr');
+  if(!bar) return;
+  var info = whyActive();
+  bar.className = 'why-bar' + (info ? (' why-'+info.cls) : ' hidden');
+  if(info){
+    if(tx) tx.textContent = info.txt;
+    if(ic) ic.textContent = info.ic;
+  }
+  if(qb) qb.classList.toggle('hidden', !quickThrOn());
+}
+/* 한 번 누를 때마다 더 예민하게: 문턱 55→45→35→25→15 (숫자가 낮을수록 어두운 정도가 약해도 잡힘) */
+function bumpThr(step){
+  var d = step||10, old = S.live.thr;
+  var v = clamp(old - d, THR_MIN, THR_MAX);
+  v = Math.round(v/5)*5;
+  if(v === old){ toast('민감도 최대('+old+') · ⚙ 설정에서 직접 조절하세요'); return v; }
+  S.live.thr = v;
+  saveSettings(); syncSettingsUI();
+  S.live.hist.length=0; S.live.histA.length=0; S.live.emaV=null;
+  toast('민감도 +'+d+' · 문턱 '+old+'→'+v+' (낮을수록 더 예민)');
+  if(S.video && S.mode==='live'){ S.live.lastRun=0; runDetect(S.video, S.video.videoWidth, S.video.videoHeight); }
+  render(); updateLiveHud();
+  return v;
+}
+
 function updateLiveHud(){
   var a=$('#alignChip'), t=$('#tlChip');
   var at=$('#alignTxt'), ts=$('#tlState'), tv=$('#tlVal');
   if(!a||!t) return;
+  renderWhy();
   a.className='align-chip';
   t.className='tl-chip';
   var scEl = $('#sChip');
@@ -2218,8 +2397,11 @@ function updateLiveHud(){
     return;
   }
   if(!S.liveRes || !S.liveRes.ok){
-    a.classList.remove('hidden');
-    at.textContent = S.bgOn ? '배경 적용됨 · 낚싯대를 띠 안에 올려 주세요' : '낚싯대 인식 중…';
+    if(whyActive()) a.classList.add('hidden');     /* v2.5: 이유 배지가 대신 말한다 */
+    else {
+      a.classList.remove('hidden');
+      at.textContent = S.bgOn ? '배경 적용됨 · 낚싯대를 띠 안에 올려 주세요' : '낚싯대 인식 중…';
+    }
     ts.textContent='—'; tv.textContent='인식 중';
     if(chip && isLive){ var f2=finalChip(); chip.classList.toggle('mini-hide', !f2); }
     return;
@@ -2796,6 +2978,7 @@ function rescaleLiveRes(){
   R.alignOk = Math.abs(R.alignMm) <= S.live.alignTolMm;
   S.live.hist.length = 0; S.live.histA.length = 0;
   S.live.mm = R.bowMm*judgeFactor();
+  S.live.emaV = S.live.mm;                  /* v2.5: 홀드 순간값으로 안정화 기준을 다시 맞춘다 */
   S.live.alignMm = R.alignMm;
   S.live.alignOk = R.alignOk;
 }
@@ -3154,23 +3337,76 @@ function saveDir(n){
   if(!m){ toast('휨 측정값이 없습니다. 낚싯대를 인식시켜 주세요'); return; }
   saveDirValue(n, m.mm, m.src);
 }
+/* ============================================================
+   v2.5: 오늘 검사 누적 카운터 (localStorage · 날짜가 바뀌면 자동 0으로)
+   0° 저장에서 1건을 세고, 90° 저장에서 최종 판정이 바뀌면 그 1건을 정정한다(한 낚싯대 = 1건).
+   ============================================================ */
+var DAILY_KEY = 'rodStraightness.daily.v1';
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+function dailyLoad(){
+  var o = null;
+  try{ o = JSON.parse(localStorage.getItem(DAILY_KEY)||'null'); }catch(e){ o = null; }
+  if(!o || typeof o!=='object' || o.date!==todayStr()) o = { date:todayStr(), ok:0, ng:0 };
+  o.ok = Math.max(0, o.ok|0); o.ng = Math.max(0, o.ng|0);
+  return o;
+}
+function dailySave(o){ try{ localStorage.setItem(DAILY_KEY, JSON.stringify(o)); }catch(e){} }
+function dailyReset(){ var o={ date:todayStr(), ok:0, ng:0 }; dailySave(o); renderDaily(); return o; }
+function dailyCount0(pass, prev0){
+  var o = dailyLoad();
+  if(prev0 && !S.dir90){                        /* 같은 낚싯대 0° 재저장 → 새로 세지 않고 정정 */
+    if(pass && !prev0.pass){ o.ng=Math.max(0,o.ng-1); o.ok++; }
+    else if(!pass && prev0.pass){ o.ok=Math.max(0,o.ok-1); o.ng++; }
+  } else if(pass) o.ok++; else o.ng++;
+  dailySave(o); renderDaily(); return o;
+}
+function dailyCount90(pass, prev0){
+  var o = dailyLoad();
+  if(prev0){                                    /* 0°에서 센 1건의 최종 판정을 정정 */
+    var fin = prev0.pass && pass;
+    if(prev0.pass && !fin){ o.ok=Math.max(0,o.ok-1); o.ng++; }
+    else if(!prev0.pass && fin){ o.ng=Math.max(0,o.ng-1); o.ok++; }
+  } else if(pass) o.ok++; else o.ng++;
+  dailySave(o); renderDaily(); return o;
+}
+function dailyText(o){
+  o = o || dailyLoad();
+  var tot = o.ok + o.ng;
+  var rate = tot ? Math.round(o.ng/tot*100) : 0;
+  return 'OK '+o.ok+' · NG '+o.ng+(tot?' · 불량 '+rate+'%':'');
+}
+function renderDaily(){
+  var t = dailyText();
+  ['#dailyTxt','#startDaily','#dailyModalTxt'].forEach(function(sel){
+    var el=$(sel); if(el) el.textContent = t;
+  });
+  var bar=$('#dailyBar');
+  if(bar){
+    var o=dailyLoad(), tot=o.ok+o.ng;
+    bar.style.width = tot ? Math.round(o.ok/tot*100)+'%' : '0%';
+  }
+}
 function saveDirValue(n, mm, src){
   var pass = mm <= S.tolMm+1e-9;
+  var prev0 = S.dir0;
   var rec = { mm:mm, pass:pass, tol:S.tolMm, mode:S.judgeMode, ts:Date.now(), src:src||'manual' };
   if(n===0) S.dir0 = rec; else S.dir90 = rec;
+  if(n===0) dailyCount0(pass, prev0); else dailyCount90(pass, prev0);
   renderPanel(); renderVerdict(); render();
   if(n===0){
     S.autoKeepCalib = true;
     if(S.mode==='live'){
       showModal('0° 결과 저장 완료',
         '<b>'+mm.toFixed(1)+'mm · '+(pass?'OK':'NG')+'</b><br><br>'
-        +'이제 <b>낚싯대만 90° 돌려</b> 놓고 같은 자리에서 다시 측정하세요.<br>교정·정렬은 그대로 씁니다.',
+        +'이제 <b>낚싯대만 90° 돌려</b> 놓고 같은 자리에서 다시 측정하세요.<br>교정·정렬은 그대로 씁니다.'
+        +'<br><br><span class="daily-modal" id="dailyModalTxt">📊 오늘 '+dailyText()+'</span>',
         [ {label:'🎥 LIVE로 돌아가기', cls:'primary', fn:function(){ hideModal(); }},
           {label:'닫기', cls:'ghost'} ]);
     } else {
       showModal('0° 결과 저장 완료',
         '<b>'+mm.toFixed(1)+'mm · '+(pass?'OK':'NG')+'</b><br><br>'
-        +'이제 <b>폰은 그대로 두고 낚싯대만 90° 돌려</b> 다시 찍으세요.<br>교정값은 그대로 사용합니다.',
+        +'이제 <b>폰은 그대로 두고 낚싯대만 90° 돌려</b> 다시 찍으세요.<br>교정값은 그대로 사용합니다.'
+        +'<br><br><span class="daily-modal" id="dailyModalTxt">📊 오늘 '+dailyText()+'</span>',
         [ {label:'📷 카메라로 찍기', cls:'primary', fn:function(){ $('#fileCamera').click(); }},
           {label:'🖼 사진 불러오기', fn:function(){ $('#fileGallery').click(); }},
           {label:'닫기', cls:'ghost'} ]);
@@ -3182,7 +3418,8 @@ function saveDirValue(n, mm, src){
       + (fin!==null ? '<br><br>최종 판정: <b>'+(fin?'OK':'NG')+'</b>'
         + (fin?'<br><span style="color:#9fb0cc">0° '+S.dir0.mm.toFixed(1)+'mm · 90° '+mm.toFixed(1)+'mm 모두 기준 이내</span>'
              :'<br><span style="color:#9fb0cc">기준을 넘은 방향이 있어 NG입니다</span>') : '')
-      + '<br><br>💾 결과 저장으로 기록 이미지를 남기세요.',
+      + '<br><br>💾 결과 저장으로 기록 이미지를 남기세요.'
+      + '<br><br><span class="daily-modal" id="dailyModalTxt">📊 오늘 '+dailyText()+'</span>',
       [ {label:'💾 결과 이미지 저장', cls:'primary', fn:exportPng},
         {label:'닫기', cls:'ghost'} ]);
   }
@@ -3269,7 +3506,7 @@ function setImage(src,w,h,opt){
   S.img=src; S.srcW=w; S.srcH=h; S.mode='photo';
   S.c1=null; S.c2=null; S.b1=null; S.b2=null; S.align=null;
   S.pts=[]; S.maxMm=null; S.draft=null;
-  S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.found=false;
+  S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.found=false; S.live.emaV=null;
   S.live.hist.length=0; S.live.histA.length=0;
   S.roi.p1=null; S.roi.p2=null; S.roi.pts=[]; S.roi.mm=null;
   S.roi.res=null; S.roi.base=null; S.roi.hist.length=0;
@@ -3438,6 +3675,7 @@ function holdFrame(calOnly){
     S.align = { a1:p1, a2:p2 };
     S.liveRes = cal;
     S.live.mm = cal.bowMm*judgeFactor();
+    S.live.emaV = S.live.mm;
     S.live.alignMm = cal.alignMm;
     S.live.alignOk = cal.alignOk;
     recompute();
@@ -3619,7 +3857,7 @@ function resetAll(){
   S.img=null; S.srcW=0; S.srcH=0; S.mode='idle';
   S.c1=null; S.c2=null; S.calib=null; S.b1=null; S.b2=null; S.align=null;
   S.pts=[]; S.maxMm=null; S.dir0=null; S.dir90=null; S.draft=null; S.step=1;
-  S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.found=false;
+  S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.found=false; S.live.emaV=null;
   S.live.hist.length=0; S.live.histA.length=0;
   S.roi.p1=null; S.roi.p2=null; S.roi.pts=[]; S.roi.mm=null;
   S.roi.res=null; S.roi.base=null; S.roi.hist.length=0;
@@ -3652,6 +3890,12 @@ function bindUI(){
   });
   $('#lbSave0').addEventListener('click', function(){ saveDir(0); });
   $('#lbSave90').addEventListener('click', function(){ saveDir(90); });
+  /* v2.5: 원탭 민감도 · 오늘 카운터 초기화 */
+  var qb = $('#quickThr');
+  if(qb) qb.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); bumpThr(10); });
+  var dr1 = $('#btnDailyReset'), dr2 = $('#btnDailyReset2');
+  if(dr1) dr1.addEventListener('click', function(e){ e.stopPropagation(); dailyReset(); toast('오늘 카운터를 0으로 초기화했습니다'); });
+  if(dr2) dr2.addEventListener('click', function(e){ e.stopPropagation(); dailyReset(); toast('오늘 카운터를 0으로 초기화했습니다'); });
   /* --- ⚙ 설정 안의 교정 / 직접 지정 옵션 --- */
   $('#lbCalib').addEventListener('click', function(){
     closeSheets();
@@ -3691,7 +3935,7 @@ function bindUI(){
       [ {label:'초기화', cls:'danger', fn:resetAll}, {label:'닫기', cls:'ghost'} ]);
   });
 
-  $('#btnSettings').addEventListener('click', function(){ syncSettingsUI(); openSheet('#settingsSheet'); });
+  $('#btnSettings').addEventListener('click', function(){ syncSettingsUI(); renderDaily(); openSheet('#settingsSheet'); });
   $('#btnHelp').addEventListener('click', function(){ openSheet('#helpSheet'); });
   /* 설명서 시트 : 목차 칩 → 해당 표로 바로 이동 */
   $$('#helpSheet [data-jump]').forEach(function(b){
@@ -4008,7 +4252,7 @@ function setLiveMode(m, opt){
     S.live.hist.length=0; S.live.histA.length=0;
     if(S.video && S.mode==='live'){ S.live.lastRun=0; runDetect(S.video, S.video.videoWidth, S.video.videoHeight); }
   } else {
-    S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.alignOk=false;
+    S.liveRes=null; S.live.mm=null; S.live.alignMm=null; S.live.alignOk=false; S.live.emaV=null;
     S.live.hist.length=0; S.live.histA.length=0;
     S.roi.p1=null; S.roi.p2=null; S.roi.pts=[]; S.roi.mm=null; S.roi.res=null; S.roi.base=null; S.roi.hist.length=0;
   }
@@ -4043,6 +4287,7 @@ function init(){
   buildSwatches();
   bindUI();
   syncSettingsUI();
+  renderDaily();
   resizeCanvas();
   syncChrome();
   renderTabs(); renderPanel(); renderVerdict();
@@ -4101,7 +4346,16 @@ function init(){
       },
       live:function(){ return { found:!!(S.liveRes&&S.liveRes.ok), mm:S.live.mm, alignMm:S.live.alignMm,
         alignOk:S.live.alignOk, bow:S.liveRes?S.liveRes.bowMm:null, coverage:S.liveRes?S.liveRes.coverage:null,
-        rawAlign:S.liveRes?S.liveRes.alignMm:null }; },
+        rawAlign:S.liveRes?S.liveRes.alignMm:null,
+        reason:S.live.reason, thr:S.live.thr, ema:S.live.emaV, histN:S.live.hist.length,
+        why:(function(){ var i=whyActive(); return i?i.cls:null; })(),
+        whyTxt:$('#whyTxt')?$('#whyTxt').textContent:null,
+        whyShown:$('#whyBar')?!$('#whyBar').classList.contains('hidden'):false,
+        quickOn:!!(quickThrOn()) } },
+      bumpThr:function(d){ return bumpThr(d==null?10:d); },
+      daily:function(){ return dailyLoad(); },
+      dailyReset:function(){ return dailyReset(); },
+      dailyText:function(){ return dailyText(); },
       detectNow:function(){ if(S.video&&S.video.videoWidth) runDetect(S.video,S.video.videoWidth,S.video.videoHeight); return null; },
       bgSave:function(){ return bgToggle(); },
       bgClear:function(){ bgClear(true); return null; },

@@ -1866,7 +1866,7 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
   var wMax = 14;      /* 핵심 폭 상한(px) — 낚싯대가 아니라 넓은 덩어리면 버린다 */
   /* v2.5: 왜 못 잡았는지 세는 카운터 — 스캔마다 0으로 되돌린다
      dbgSig = 굵기 필터를 통과한 후보 수, dbgThick = 굵거나 띠 끝에 걸려 버려진 덩어리 수 */
-  var dbgSig = 0, dbgThick = 0;
+  var dbgSig = 0, dbgThick = 0, dbgClip = 0;
 
   function runsAt(a, half, th){
     var c0 = Math.max(0, Math.round(cen-half)), c1 = Math.min(nCross-1, Math.round(cen+half));
@@ -1906,8 +1906,10 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
             }
             var cc = w2>0 ? sw2/w2 : (i+j-1)/2;
             out.push({ c:cc, w:smax, len:j-i, core:coreW });
-          } else if(coreW > wMax || clipped){
-            dbgThick++;             /* v2.5: 굵은 덩어리로 걸러짐 */
+          } else if(coreW > wMax || ((i<=c0) && (j-1>=c1))){
+            dbgThick++;             /* v2.5: 굵은 덩어리 / 띠를 꽉 채운 물체 */
+          } else {
+            dbgClip++;              /* v2.5: 띠 한쪽 끝에 걸친 가느다란 것 — 띠 밖으로 나가는 중일 수 있다 */
           }
         }
         i=j;
@@ -1924,6 +1926,7 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     if((rank[code]||0) > (rank[missCode]||0)) missCode = code;
   }
 
+  var dbgSig = 0, dbgThick = 0, dbgClip = 0;
   function scan(halfMul){
     var halfAuto = Math.round(nCross*0.18*halfMul);
     /* v2.4: 기준선 주변 얇은 띠 안만 본다 (기본 ±8mm, 설정에서 6/8/14) */
@@ -1944,7 +1947,19 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       var thL = Math.max(24, bg - thr);
       th = bg - thL;
     }
-    dbgSig = 0; dbgThick = 0;
+    dbgSig = 0; dbgThick = 0; dbgClip = 0;
+    /* 궤적 끝 바로 바깥(1~2열)에 같은 물체가 이어지는지 — 띠 밖으로 나가는 중인지 판별 */
+    function sigBeyond(a1x, a2x){
+      var cols = [a1x-1, a1x-2, a2x+1, a2x+2];
+      var hw = Math.round(half*2.5);
+      for(var q=0;q<cols.length;q++){
+        var aa = cols[q];
+        if(aa < a0 || aa > a1) continue;
+        var c0 = Math.max(0, Math.round(cen-hw)), c1 = Math.min(nCross-1, Math.round(cen+hw));
+        for(var c=c0;c<=c1;c++){ if(sigAt(aa,c) > th) return true; }
+      }
+      return false;
+    }
     var n = a1-a0+1;
     var colRuns = new Array(n);
     var a, i;
@@ -2014,8 +2029,10 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       }
     }
     if(!tr || bestCnt < 4){
-      /* v2.5: 이유 판별 — 잡힌 후보가 없을 때만 '굵음/대비약함', 있었는데 궤적이 안 이어지면 'none' */
-      if(dbgSig > 0) noteMiss('none');
+      /* v2.5: 이유 판별 — 잡힌 후보가 없을 때만 '굵음/대비약함/띠밖', 있었는데 궤적이 안 이어지면 'none' */
+      if(dbgClip >= 4 && dbgClip >= dbgSig) noteMiss('out');
+      else if(dbgSig > 0) noteMiss('none');
+      else if(dbgClip > 0 && dbgClip >= dbgThick) noteMiss('out');
       else if(dbgThick > 0) noteMiss('thick');
       else noteMiss('low_contrast');
       return null;
@@ -2041,11 +2058,14 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     /* v2.5: 길이 기준 완화 35% → 20% (자·펜처럼 짧은 직선 물건도 잡는다).
        20~35% 구간은 연속성(bestCnt>=8)까지 만족해야 인정해 잡음 오인식을 막는다. */
     var spanPx = a1-a0;
-    if(first===null || (last-first) < spanPx*0.20){
-      noteMiss(dbgSig > 0 ? 'short' : (dbgThick > 0 ? 'thick' : 'low_contrast'));
+    if((last-first) < spanPx*0.20){
+      noteMiss(dbgSig > 0 ? 'short' : (dbgClip > dbgThick ? 'out' : (dbgThick > 0 ? 'thick' : 'low_contrast')));
       return null;
     }
     if((last-first) < spanPx*0.35 && bestCnt < 8){ noteMiss('short'); return null; }
+    /* v2.5: 짧게 끝난 궤적의 바로 바깥에 같은 물체가 이어지면 '물건이 짧은 게 아니라
+       휨이 띠를 벗어나 끊긴 조각'이다 — 조각을 재서 작은 값으로 OK 내지 않는다. */
+    if((last-first) < spanPx*0.92 && sigBeyond(first, last)){ noteMiss('out'); return null; }
 
     var span = last-first+1;
     var E = Math.max(6, Math.round(span*0.05));

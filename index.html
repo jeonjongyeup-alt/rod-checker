@@ -65,6 +65,18 @@ input{font-family:inherit}
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
 #zoomBar{position:absolute;right:8px;bottom:78px;display:flex;flex-direction:column;gap:6px;z-index:3}
+/* v2.6: LIVE 화면 배율 칩 — 하단 1줄 바 바로 위, 엄지가 닿는 오른쪽 */
+#zpBar{position:absolute;right:8px;bottom:calc(60px + var(--sab));z-index:6;
+  display:flex;align-items:center;gap:3px;padding:3px;border-radius:12px;
+  background:rgba(7,11,18,.74);border:1px solid rgba(120,150,200,.26);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.zp-btn{min-width:30px;height:28px;padding:0 7px;border-radius:9px;background:rgba(12,19,30,.86);
+  border:1px solid rgba(120,150,200,.24);color:#dfe9fb;font-size:13px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;line-height:1}
+.zp-btn.val{min-width:48px;font-size:11px;letter-spacing:-.2px;color:#bfe8ff;
+  border-color:rgba(96,190,255,.45);background:rgba(10,26,42,.92)}
+#zpBar.def .zp-btn.val{color:#9fb0cc;border-color:rgba(120,150,200,.24);background:rgba(12,19,30,.86)}
+.zp-btn:active{background:rgba(35,52,80,.95)}
 .zbtn{width:38px;height:38px;border-radius:11px;background:rgba(10,16,26,.82);border:1px solid rgba(120,150,200,.28);
   color:#e6eefc;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -362,6 +374,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   border-left:1px solid var(--line)}
 .seg3 button:first-child{border-left:none}
 .seg3 button.on{background:#22334e;color:#eaf2ff}
+/* v2.6: 배율 5단 세그먼트 */
+.seg5{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;margin-top:6px}
+.seg5 button{flex:1 1 0;padding:9px 2px;font-size:11px;font-weight:800;color:#8fa3c2;background:#0a1220;
+  border-left:1px solid var(--line);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.seg5 button:first-child{border-left:none}
+.seg5 button.on{background:#22334e;color:#eaf2ff}
+.tagnew{font-size:9px;font-weight:900;color:#8ec9ff;background:rgba(55,162,255,.16);
+  border:1px solid rgba(55,162,255,.42);border-radius:5px;padding:0 5px;vertical-align:1px;letter-spacing:.2px}
 .swatches{display:flex;gap:10px;margin-top:8px}
 .sw{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
 .sw.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
@@ -483,6 +503,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <span class="wb-ic" id="whyIc">↔</span>
       <span class="wb-tx" id="whyTxt">더 길게 대주세요 (화면 20%↑)</span>
       <button class="wb-btn hidden" id="quickThr">민감도 +10</button>
+    </div>
+
+    <!-- v2.6: 화면 배율 칩 (LIVE 하단 바 위 · 오른쪽) — 가운데 칩을 누르면 1.0x 리셋 -->
+    <div id="zpBar" class="hidden" role="group" aria-label="화면 배율">
+      <button class="zp-btn" id="zpOut" aria-label="화면 축소">−</button>
+      <button class="zp-btn val" id="zpVal" aria-label="화면 배율 · 누르면 1.0x 로 리셋">1.0x</button>
+      <button class="zp-btn" id="zpIn" aria-label="화면 확대">＋</button>
     </div>
 
     <div id="zoomBar" class="hidden">
@@ -689,6 +716,25 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
 
+    <details class="sec" open>
+      <summary>🔍 화면 배율 (확대 / 축소) <span class="tagnew">v2.6</span></summary>
+      <div class="sec-body">
+        <div class="row between">
+          <span class="lab">지금 화면 배율</span>
+          <span class="val" id="zoomTxt">1.0x · 기본</span>
+        </div>
+        <div class="seg5" id="segZoom">
+          <button data-z="0.75" aria-label="0.75배">0.75x</button>
+          <button data-z="1" aria-label="1배(기본)">1.0x</button>
+          <button data-z="1.5" aria-label="1.5배">1.5x</button>
+          <button data-z="2" aria-label="2배">2x</button>
+          <button data-z="3" aria-label="3배">3x</button>
+        </div>
+        <button class="btn sm w100 ghost" id="btnZoomReset">1.0x 로 초기화 (기본 배율)</button>
+        <p class="hintline">LIVE 화면 <b>오른쪽 아래 − 1.0x ＋</b> 칩이나 <b>두 손가락 핀치</b>로도 바꿉니다. <b>0.75x</b>는 여백까지 넣어 전체 배치를 보고, <b>1.25x~3x</b>는 화면 가운데를 확대합니다. <b>측정값(mm)·인식 띠 ±8mm·±5mm 공차선은 배율과 무관하게 그대로</b>입니다.</p>
+      </div>
+    </details>
+
     <details class="sec">
       <summary>화면 표시</summary>
       <div class="sec-body">
@@ -732,12 +778,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <button class="btn danger w100" id="btnWipe">저장된 설정 전부 지우기</button>
-    <div class="sheet-note">v2.5 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.6 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
 
 <div id="helpSheet" class="sheet hidden">
-  <div class="sheet-head"><b>📖 사용 설명서 <span class="ver">v2.5</span></b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
+  <div class="sheet-head"><b>📖 사용 설명서 <span class="ver">v2.6</span></b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
   <div class="sheet-body help">
 
     <a class="pdfbtn" id="pdfTop" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
@@ -749,12 +795,20 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <button data-jump="h-mode">② 모드</button>
       <button data-jump="h-conf">③ 설정</button>
       <button data-jump="h-fix">④ 문제해결</button>
-      <button data-jump="h-v25">✨ v2.5</button>
+      <button data-jump="h-v26">✨ v2.6</button>
+      <button data-jump="h-v25">v2.5</button>
     </div>
 
     <div class="quick">🤖 <b>자동</b> + <b>바닥저장</b> → 낚싯대 올리기 → <b>0° 저장</b> → 90° 돌려 <b>90° 저장</b> → 상단 <b>최종 OK / NG</b></div>
 
-    <h4 id="h-v25">✨ v2.5 — 현장에서 달라진 것</h4>
+    <h4 id="h-v26">✨ v2.6 — 화면 배율 (확대 / 축소)</h4>
+    <table class="mtab">
+      <tr><td class="k">배율 칩</td><td>LIVE 오른쪽 아래 <span class="kbd">− 1.0x ＋</span> — 누를 때마다 0.75x → 1.0x → 1.25x → 1.5x → 2x → 2.5x → 3x. 가운데 <b>1.0x 칩</b>을 누르면 기본으로 돌아옵니다. 두 손가락 <b>핀치</b>도 같은 동작입니다.</td></tr>
+      <tr><td class="k">0.75x / 2x~3x</td><td><b>0.75x</b>는 여백까지 넣어 낚싯대 전체 배치를 한눈에 볼 때, <b>2~3x</b>는 화면 가운데를 확대해 휨 지점을 눈으로 확인할 때 씁니다. ⚙ 설정 → <b>🔍 화면 배율</b>에서 지금 배율 확인 · 초기화(배율은 폰에 저장).</td></tr>
+      <tr><td class="k">측정값은 그대로</td><td>배율은 <b>보이는 크기만</b> 바꿉니다. 1.0x에서 6.5mm였던 낚싯대는 2.0x로 확대해도 <b>6.5mm</b>, ±5mm 공차선과 인식 띠 ±8mm는 화면에서 함께 커질 뿐 <b>mm 눈금은 그대로</b>입니다.</td></tr>
+    </table>
+
+    <h4 id="h-v25">v2.5 — 현장에서 달라진 것</h4>
     <table class="mtab">
       <tr><td class="k">짧은 물건도 인식</td><td>자·펜처럼 <b>화면 20%만</b> 차지해도 잡습니다(v2.4는 35%). 20~35% 구간은 연속성까지 확인해 잡음은 그대로 걸러냅니다.</td></tr>
       <tr><td class="k">안 잡힐 때 이유</td><td>상단에 이유가 뜹니다 — <span class="kbd">더 길게 대주세요 (화면 20%↑)</span> · <span class="kbd">너무 굵어 제외됨 (지름 2cm↓)</span> · <span class="kbd">대비 약함 (흰 바닥/민감도↑)</span> · <span class="kbd">휨이 띠 밖으로 벗어남</span></td></tr>
@@ -829,6 +883,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <tr><td class="k">정렬 허용 오차 <b>2.0mm</b></td><td>타겟 자리에서 낚싯대 중심이 이 안에 있으면 <b>정렬 OK</b>.</td></tr>
       <tr><td class="k">검출 민감도 <b>55</b></td><td>배경보다 이만큼 어두운 픽셀을 낚싯대로 봅니다. 그림자가 잡히면 올리고, 낚싯대를 놓치면 내립니다. <b>숫자가 낮을수록 더 예민</b>합니다.</td></tr>
       <tr><td class="k">원튭 <span class="kbd">민감도 +10</span></td><td>‘대비 약함’이 1초 이으면 LIVE 상단에 뜨는 버튼. 누를 때마다 문턱이 10씩 내려가 더 예민해집니다(최대 15).</td></tr>
+      <tr class="grp"><td colspan="2">🔍 화면 배율 (v2.6)</td></tr>
+      <tr><td class="k">화면 배율 <b>1.0x</b></td><td>LIVE 배율 칩·핀치와 같은 값. <b>0.75x</b> 넓게 / <b>1.25~3x</b> 가운데 확대. <b>1.0x 로 초기화</b> 버튼으로 기본 복귀. 배율을 바꿔도 측정값(mm)과 공차선 눈금은 그대로입니다.</td></tr>
       <tr class="grp"><td colspan="2">📊 오늘 검사 카운터 (v2.5)</td></tr>
       <tr><td class="k">OK n · NG m · 불량률</td><td>0°·90° 저장으로 <b>한 낚싯대 = 1건</b>. 90°에서 최종 판정이 바뀌면 그 1건을 정정합니다. 날짜(<b>YYYY-MM-DD</b>)가 바뀌면 자동으로 0부터. ⚙ 설정 상단 <b>↺</b> 로 초기화.</td></tr>
       <tr><td class="k">📏 지금 화면으로 교정</td><td>자의 0 · 300mm(또는 버트 · 팁)을 터치해 mm 눈금을 잡습니다. <b>같은 거치면 한 번이면 충분</b>.</td></tr>
@@ -895,7 +951,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <a class="pdfbtn" id="pdfBottom" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
-    <div class="sheet-note">v2.5 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.6 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
 
@@ -916,6 +972,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 /* ============================================================
    낚싯대 직진도 측정기 · 단일 HTML / 오프라인
+   v2.6 : 화면 배율(확대/축소) 조절
+          + LIVE 오른쪽 아래 − 1.0x ＋ 칩 (칩을 누르면 1.0x 리셋) · 두 손가락 핀치
+          + 0.75x ~ 3.0x · 0.75x는 여백까지 넣어 전체 배치 확인 · 1.25x~3.0x는 가운데 기준 확대
+          + 배율은 '보이는 크기'만 바꾼다 — 측정(mm)·인식 띠 ±8mm·±5mm 공차선이 배율과 무관하게 그대로
+          + ⚙ 설정에서 지금 배율 확인·초기화 · 배율은 폰에 저장
    v2.5 : 현장 사용성 업그레이드
           + 짧은 물건 인식 (길이 기준 35% → 20%, 20~35%는 연속성 조건 유지)
           + 인식 실패 이유 안내 — 짧음 / 너무 굵음 / 대비 약함
@@ -976,6 +1037,10 @@ var DET_MAXDIM = 640;          /* 자동 검출용 다운스케일 최대 변 */
 var ROI_HALF_MM = 8;           /* v2.4: 기준선 좌우로 이만큼(mm) 띠 안만 측정 (기본 ±8) */
 var ROI_HALF_OPTS = [6, 8, 14];/* 좁게 / 보통 / 넓게 */
 var THR_MIN = 15, THR_MAX = 130;   /* v2.5: 검출 민감도(밝기 문턱) 범위 — 값이 작을수록 더 예민 */
+/* v2.6: 화면 배율 — 화면(뷰포트)에 그리는 크기만 바꾼다. 영상 원본 픽셀 기반 검출·mm 계산은 그대로 */
+var ZOOM_STEPS = [0.75, 1, 1.25, 1.5, 2, 2.5, 3];
+var ZOOM_MIN = 0.75, ZOOM_MAX = 3.0;
+var ZOOM_DEF = 1.0;
 
 /* ---------- state ---------- */
 var S = {
@@ -995,6 +1060,7 @@ var S = {
   draft:null, view:{s:1,tx:0,ty:0,w:0,h:0,zoomed:false}, fitS:1,
   lastCalib:null,
   heldFromLive:false, quickCal:false,
+  zoomRatio:ZOOM_DEF,          /* v2.6: 화면 배율 (0.75 ~ 3.0, 기본 1.0) */
   live:{
     auto:true, thr:55, alignTolMm:2.0, interval:180, mode:'auto', track:true, roiHalf:ROI_HALF_MM,
     mm:null, alignMm:null, alignOk:false, found:false,
@@ -1031,6 +1097,7 @@ function loadSettings(){
     if(typeof o.lineW==='number') S.lineW=o.lineW;
     if(typeof o.loupeX==='number') S.loupeX=o.loupeX;
     if(typeof o.lotName==='string') S.lotName=o.lotName;
+    if(typeof o.zoomRatio==='number' && o.zoomRatio>=ZOOM_MIN-1e-9 && o.zoomRatio<=ZOOM_MAX+1e-9) S.zoomRatio=normZoom(o.zoomRatio);
     if(o.lastCalib && o.lastCalib.mmPerWidth) S.lastCalib=o.lastCalib;
     if(o.live){
       if(typeof o.live.auto==='boolean') S.live.auto=o.live.auto;
@@ -1049,6 +1116,7 @@ function saveSettings(){
       tolMm:S.tolMm, rulerMm:S.rulerMm, judgeMode:S.judgeMode, orient:S.orient,
       btFlip:S.btFlip, rodMm:S.rodMm, scaleSrc:S.scaleSrc, rodCal:S.rodCal,
       color:S.color, lineW:S.lineW, loupeX:S.loupeX, lotName:S.lotName, lastCalib:S.lastCalib,
+      zoomRatio:S.zoomRatio,
       live:{ auto:S.live.auto, thr:S.live.thr, alignTolMm:S.live.alignTolMm, interval:S.live.interval,
              mode:S.live.mode, track:S.roi.track, roiHalf:S.live.roiHalf }
     }));
@@ -1170,6 +1238,9 @@ function fitView(){
     var cover = Math.max(w/S.srcW, h/S.srcH);
     s = Math.min(cover, Math.max(s, 0.90*h/S.srcH));
   }
+  /* v2.6: 여기에 화면 배율을 곱한다 — 0.75x면 여백까지 넣어 작게, 2x면 가운데 기준 크게.
+     화면에 그리는 크기만 바뀌고 영상 원본 픽셀(mm 계산·검출)은 건드리지 않는다. */
+  s = s * S.zoomRatio;
   S.view.s = s; S.fitS = s;
   S.view.tx = (w - S.srcW*s)/2;
   S.view.ty = (h - S.srcH*s)/2;
@@ -1182,7 +1253,7 @@ function frameRect(V){
   return { x:V.tx, y:V.ty, w:S.srcW*V.s, h:S.srcH*V.s };
 }
 function zoomAt(pt, f){
-  if(S.mode==='live') f = 1;                 /* LIVE는 화면 맞춤 고정 */
+  if(S.mode==='live') f = 1;                 /* LIVE는 배율 칩·핀치로만 (화면 맞춤 기준 유지) */
   var ns = clamp(S.view.s*f, S.fitS*0.9, S.fitS*16);
   var k = ns/S.view.s;
   S.view.tx = pt.x - k*(pt.x - S.view.tx);
@@ -1191,6 +1262,65 @@ function zoomAt(pt, f){
   S.view.zoomed = Math.abs(ns - S.fitS) > 1e-6;
   render();
   updateHud();
+}
+
+/* ============================================================
+   v2.6 화면 배율 (확대 / 축소)
+   — 화면에 '보이는 크기'만 바꾼다. 영상 원본 픽셀로 하는 검출·mm 계산은 배율과 무관하므로
+     1.0x에서 6.5mm로 잰 낚싯대는 0.75x·2.0x·3.0x에서도 똑같이 6.5mm로 잰다.
+     ±공차선·인식 띠는 화면 px로 그리므로 pmm×V.s 로 그려져 배율을 따라간다(눈금은 mm 그대로).
+   — 카메라 하드웨어 줌(getCapabilities().zoom · 광학/디지털 줌)은 의도적으로 쓰지 않는다.
+     기기·브라우저에 따라 지원 범위와 화각이 달라 같은 낚싯대가 다른 값으로 잴 수 있기 때문.
+     뷰포트 렌더 배율만 쓰므로 미지원 브라우저에서도 100% 동일하게 동작한다.
+   ============================================================ */
+function normZoom(r){
+  r = parseFloat(r);
+  if(!isFinite(r) || !(r>0)) r = ZOOM_DEF;
+  return Math.round(clamp(r, ZOOM_MIN, ZOOM_MAX)*100)/100;
+}
+function zoomIsDefault(){ return Math.abs(S.zoomRatio-ZOOM_DEF) < 1e-9; }
+function zoomLabel(r){
+  var v = (r==null ? S.zoomRatio : r);
+  v = Math.round(v*100)/100;
+  if(Math.abs(v-Math.round(v)) < 1e-9) return v.toFixed(1)+'x';
+  if(Math.abs(v*10-Math.round(v*10)) < 1e-9) return v.toFixed(1)+'x';
+  return String(v)+'x';
+}
+function setZoomRatio(r, opt){
+  opt = opt||{};
+  var v = normZoom(r);
+  var old = S.zoomRatio;
+  S.zoomRatio = v;
+  if(Math.abs(old-v) > 1e-9) saveSettings();
+  if(S.srcW && S.view.w) fitView();     /* 가운데 기준으로 다시 배치 */
+  syncZoomUI();
+  render(); updateHud(); updateLiveHud();
+  if(!opt.silent){
+    toast('화면 배율 '+zoomLabel()+(zoomIsDefault()?' (기본)':''));
+  }
+  return v;
+}
+function zoomStep(dir){
+  var cur = S.zoomRatio, i;
+  if(dir > 0){
+    for(i=0;i<ZOOM_STEPS.length;i++) if(ZOOM_STEPS[i] > cur+1e-9) return setZoomRatio(ZOOM_STEPS[i]);
+    toast('화면 배율 최대 '+zoomLabel(ZOOM_MAX));
+  } else {
+    for(i=ZOOM_STEPS.length-1;i>=0;i--) if(ZOOM_STEPS[i] < cur-1e-9) return setZoomRatio(ZOOM_STEPS[i]);
+    toast('화면 배율 최소 '+zoomLabel(ZOOM_MIN));
+  }
+  return cur;
+}
+function syncZoomUI(){
+  var v = $('#zpVal');
+  if(v) v.textContent = zoomLabel();
+  var bar = $('#zpBar');
+  if(bar) bar.classList.toggle('def', zoomIsDefault());
+  var t = $('#zoomTxt');
+  if(t) t.textContent = zoomLabel() + (zoomIsDefault() ? ' · 기본' : '');
+  $$('#segZoom button').forEach(function(b){
+    b.classList.toggle('on', Math.abs(parseFloat(b.getAttribute('data-z'))-S.zoomRatio) < 1e-9);
+  });
 }
 
 /* ============================================================
@@ -1772,6 +1902,10 @@ function drawTrace(g, V, ui){
 var DET = { cvs:null, g:null, w:0, h:0, lum:null, flags:null };
 
 function analyzeFrame(src, srcW, srcH, cfg){
+  /* v2.6: 여기로 들어오는 src 는 언제나 카메라 영상(또는 사진) 원본이다 — 캔버스가 아니다.
+     0.75x로 축소해도 화면 여백(검정)은 영상 바깥이므로 이 픽셀들에 섞이지 않고,
+     검출은 실제 영상 영역 [0..srcW]×[0..srcH] 안에서만 이뤄진다(여백 오인식 0).
+     그래서 화면 배율을 바꿔도 검출 좌표계(원본 px)와 교정 px/mm 가 그대로다. */
   if(!src || !srcW || !srcH) return null;
   var k = Math.min(1, DET_MAXDIM/Math.max(srcW,srcH));
   var dw = Math.max(48, Math.round(srcW*k));
@@ -2785,7 +2919,8 @@ function localPt(e){
   return { x:e.clientX-r.left, y:e.clientY-r.top };
 }
 canvas.addEventListener('pointerdown', function(e){
-  if(!S.img && !liveManualOn()) return;
+  /* v2.6: LIVE 자동 모드에서도 두 손가락 핀치로 화면 배율을 바꿀 수 있다 */
+  if(!S.img && !liveManualOn() && S.mode!=='live') return;
   if(!S.srcW) return;
   e.preventDefault();
   try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
@@ -2793,18 +2928,26 @@ canvas.addEventListener('pointerdown', function(e){
   ptrs[e.pointerId] = p;
   var ids = Object.keys(ptrs);
   if(ids.length === 1){
+    if(S.mode==='live' && !liveManualOn()){       /* LIVE 자동: 한 손가락은 아무것도 하지 않음(핀치 대기) */
+      gesture = { mode:'lpending', start:p }; render(); return;
+    }
     gesture = { mode:'point', start:p };
     S.draft = { x:clamp((p.x-S.view.tx)/S.view.s,0,S.srcW), y:clamp((p.y-S.view.ty)/S.view.s,0,S.srcH) };
     showLoupe(p);
     render();
   } else if(ids.length === 2){
-    if(S.mode==='live') return;              /* LIVE는 화면 맞춤 고정 — 핀치 없음 */
+    var a0 = ptrs[ids[0]], b0 = ptrs[ids[1]];
     if(gesture && gesture.mode==='point'){ S.draft=null; hideLoupe(); }
-    var a = ptrs[ids[0]], b = ptrs[ids[1]];
+    if(S.mode==='live'){
+      /* v2.6: LIVE 핀치 — 두 손가락 벌린 만큼 화면 배율(0.75x~3.0x). 가운데 기준 */
+      gesture = { mode:'lpinch', d0: Math.hypot(a0.x-b0.x, a0.y-b0.y) || 1, z0: S.zoomRatio };
+      render();
+      return;
+    }
     gesture = {
       mode:'pinch',
-      d0: Math.hypot(a.x-b.x, a.y-b.y) || 1,
-      m0: { x:(a.x+b.x)/2, y:(a.y+b.y)/2 },
+      d0: Math.hypot(a0.x-b0.x, a0.y-b0.y) || 1,
+      m0: { x:(a0.x+b0.x)/2, y:(a0.y+b0.y)/2 },
       s0: S.view.s, tx0: S.view.tx, ty0: S.view.ty
     };
     render();
@@ -2820,6 +2963,12 @@ canvas.addEventListener('pointermove', function(e){
     S.draft = { x:clamp((p.x-S.view.tx)/S.view.s,0,S.srcW), y:clamp((p.y-S.view.ty)/S.view.s,0,S.srcH) };
     showLoupe(p);
     render();
+  } else if(gesture && gesture.mode==='lpinch' && ids.length>=2){
+    /* v2.6: LIVE 핀치 → 화면 배율 (가운데 기준, 0.75x~3.0x) */
+    var pa = ptrs[ids[0]], pb = ptrs[ids[1]];
+    var dd = Math.hypot(pa.x-pb.x, pa.y-pb.y) || 1;
+    var z = Math.round(clamp(gesture.z0*(dd/gesture.d0), ZOOM_MIN, ZOOM_MAX)*100)/100;
+    if(Math.abs(z - S.zoomRatio) > 1e-9) setZoomRatio(z, { silent:true });
   } else if(gesture && gesture.mode==='pinch' && ids.length>=2){
     var a = ptrs[ids[0]], b = ptrs[ids[1]];
     var d = Math.hypot(a.x-b.x, a.y-b.y) || 1;
@@ -3491,6 +3640,8 @@ function syncChrome(){
   $('#liveBar').classList.toggle('hidden', !live);
   $('#liveHud').classList.toggle('hidden', !live);
   $('#zoomBar').classList.toggle('hidden', !(S.img && !live));
+  $('#zpBar').classList.toggle('hidden', !live);      /* v2.6: LIVE 배율 칩 (− 1.0x ＋) */
+  syncZoomUI();
   $('#startOverlay').classList.toggle('hidden', !idle);
   var chip = $('#statusChip');
   if(chip && !live) chip.classList.remove('mini-hide');
@@ -3899,6 +4050,21 @@ function bindUI(){
   $('#zOut').addEventListener('click', function(){ zoomAt({x:S.view.w/2,y:S.view.h/2}, 1/1.6); });
   $('#zFit').addEventListener('click', function(){ fitView(); render(); updateHud(); });
 
+  /* --- v2.6: LIVE 화면 배율 칩 (− 1.0x ＋) · 설정 세그먼트 --- */
+  var zi=$('#zpIn'), zo=$('#zpOut'), zv=$('#zpVal');
+  if(zi) zi.addEventListener('click', function(e){ e.stopPropagation(); zoomStep(+1); });
+  if(zo) zo.addEventListener('click', function(e){ e.stopPropagation(); zoomStep(-1); });
+  if(zv) zv.addEventListener('click', function(e){      /* 칩을 누르면 1.0x 로 리셋 */
+    e.stopPropagation();
+    if(zoomIsDefault()){ toast('화면 배율 '+zoomLabel()+' (기본)'); return; }
+    setZoomRatio(ZOOM_DEF);
+  });
+  $$('#segZoom button').forEach(function(b){
+    b.addEventListener('click', function(){ setZoomRatio(b.getAttribute('data-z')); });
+  });
+  var zr=$('#btnZoomReset');
+  if(zr) zr.addEventListener('click', function(){ setZoomRatio(ZOOM_DEF); });
+
   /* --- LIVE 하단 1줄 바 : 자동/직접 · 홀드 · 0°/90° --- */
   $('#lbModeAuto').addEventListener('click', function(){ setLiveMode('auto'); });
   $('#lbModeManual').addEventListener('click', function(){ setLiveMode('manual'); });
@@ -4077,6 +4243,8 @@ function bindUI(){
     S.tolMm=5; S.rulerMm=300; S.judgeMode='bow'; S.orient='h';
     S.btFlip=false; S.rodMm=2100; S.scaleSrc='rod'; S.rodCal=null;
     S.color=COLORS[0].hex; S.lineW=1.7; S.loupeX=3; S.lotName=''; S.lastCalib=null;
+    S.zoomRatio=ZOOM_DEF;
+    if(S.srcW && S.view.w) fitView();
     S.live.auto=true; S.live.thr=55; S.live.alignTolMm=2.0; S.live.interval=180;
     buildSwatches(); syncSettingsUI(); syncLiveUI(); syncSub(); syncOrientUI();
     renderPanel(); renderTabs(); renderVerdict(); render(); updateLiveHud();
@@ -4298,6 +4466,7 @@ function syncSettingsUI(){
   $$('#swatches .sw').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-c')===S.color); });
   $('#calibStoreTxt').textContent = scaleLabel();
   syncLiveUI();
+  syncZoomUI();
   syncSub();
   syncBtUI();
 }
@@ -4324,8 +4493,21 @@ function init(){
     window.RSC_DEBUG = {
       state:S,
       view:function(){ return { s:S.view.s, tx:S.view.tx, ty:S.view.ty, w:S.view.w, h:S.view.h, fitS:S.fitS }; },
+      /* v2.6: 화면 배율 — 테스트·점검용 */
+      zoom:function(r){ return (r==null ? S.zoomRatio : setZoomRatio(r, {silent:true})); },
+      zoomInfo:function(){
+        var pmm = pmmNow();
+        var tolPx = pmm ? (S.tolMm/judgeFactor())*pmm*S.view.s : 0;
+        var bandPx = pmm ? effectiveBandMm()*pmm*S.view.s : 0;
+        var R = frameRect(S.view);
+        return { ratio:S.zoomRatio, label:zoomLabel(), def:zoomIsDefault(), steps:ZOOM_STEPS.slice(),
+                 min:ZOOM_MIN, max:ZOOM_MAX, viewS:S.view.s, pmm:pmm, tolPx:tolPx, bandPx:bandPx,
+                 tolMm:S.tolMm, bandMm:effectiveBandMm(),
+                 frame: R?{x:R.x,y:R.y,w:R.w,h:R.h}:null };
+      },
       toScreen:function(x,y){ var r=canvas.getBoundingClientRect(); return { x:r.left + x*S.view.s + S.view.tx, y:r.top + y*S.view.s + S.view.ty }; },
-      toImage:function(x,y){ return { x:(x-S.view.tx)/S.view.s, y:(y-S.view.ty)/S.view.s }; },
+      toImage:function(x,y){ var r=canvas.getBoundingClientRect();
+        return { x:((x-r.left)-S.view.tx)/S.view.s, y:((y-r.top)-S.view.ty)/S.view.s }; },
       geom:function(){
         var V=S.view;
         var g=guideGeom(V, { lw:S.lineW, font:11.2, dot:3.4, gap:14 }, true);

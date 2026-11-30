@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="직진도 설명서">
-<title>낚싯대 직진도 측정기 사용 설명서 v2.6</title>
+<title>낚싯대 직진도 측정기 사용 설명서 v2.7</title>
 <style>
 :root{--bg:#0a0d14;--line:#1d2940;--line2:#2a3a57;--txt:#e9eefb;--dim:#8b9cbb}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -70,7 +70,7 @@ details.sec table.mtab{margin-bottom:4px}
 </style>
 </head>
 <body>
-<div class="mhead"><b>📖 사용 설명서<span class="ver">v2.6</span></b><a href="./">🎣 측정기</a></div>
+<div class="mhead"><b>📖 사용 설명서<span class="ver">v2.7</span></b><a href="./">🎣 측정기</a></div>
 <main>
 <h1>낚싯대 직진도(휨) 측정기 — 현장 사용 설명서</h1>
 <p class="lead">거치한 폰 카메라로 낚싯대의 휨(보우 / TIR)을 실시간으로 읽고 <b>OK / NG</b>를 판정하는 웹앱입니다. 설치·회원가입·인터넷 없이 파일 하나(또는 웹주소)로 동작합니다.</p>
@@ -87,13 +87,22 @@ details.sec table.mtab{margin-bottom:4px}
       <button data-jump="h-mode">② 모드</button>
       <button data-jump="h-conf">③ 설정</button>
       <button data-jump="h-fix">④ 문제해결</button>
-      <button data-jump="h-v26">✨ v2.6</button>
+      <button data-jump="h-v27">✨ v2.7</button>
+      <button data-jump="h-v26">v2.6</button>
       <button data-jump="h-v25">v2.5</button>
     </div>
 
     <div class="quick">🤖 <b>자동</b> + <b>바닥저장</b> → 낚싯대 올리기 → <b>0° 저장</b> → 90° 돌려 <b>90° 저장</b> → 상단 <b>최종 OK / NG</b></div>
 
-    <h4 id="h-v26">✨ v2.6 — 화면 배율 (확대 / 축소)</h4>
+    <h4 id="h-v27">✨ v2.7 — 완제품(릴시트·가이드 부착) 검사</h4>
+    <table class="mtab">
+      <tr><td class="k">릴시트 구간 제외 <b>ON</b></td><td>완제품은 버트 쪽에 <b>릴시트·그립</b>이 두껍게 붙어 그 구간의 중심이 기준선에서 밀립니다. ON이면 <b>버트 끝 22%</b>가 실제로 두꺼울 때만 휨·중심선 계산에서 빼고 화면에 <b>회색 점선 ‘릴시트 제외’</b>로 표시합니다. ⚙ 설정 → <b>주변 물체 무시 · 인식 띠</b>에서 끄고 켤 수 있습니다.</td></tr>
+      <tr><td class="k">가이드 발 돌출부</td><td>궤적 두께가 주변 추세의 <b>1.8배</b>로 튀는 한 군데(가이드 발·릴시트 잔여부)는 자동으로 최대 휨·기준선 계산에서 빠집니다. 화면에서는 회색 점선으로만 보입니다.</td></tr>
+      <tr><td class="k">초릿대(1~1.5mm) 인식</td><td>검출 해상도를 <b>640 → 1120px</b>로 올려 긴 낚싯대에서 1px당 mm를 절반으로 줄였습니다. 1px 폭의 가는 초릿대도 <b>축 방향으로 이어지는지</b> 확인해 4열까지 이어서 따라갑니다.</td></tr>
+      <tr><td class="k">인식 띠 표시</td><td>긴 낚싯대를 한 화면에 담을 때 <b>±58mm</b>까지 벌어지던 띠가 이제 <b>±8~11mm</b>로 표시됩니다(설정값에 가깝게).</td></tr>
+    </table>
+
+    <h4 id="h-v26">v2.6 — 화면 배율 (확대 / 축소)</h4>
     <table class="mtab">
       <tr><td class="k">배율 칩</td><td>LIVE 오른쪽 아래 <span class="kbd">− 1.0x ＋</span> — 누를 때마다 0.75x → 1.0x → 1.25x → 1.5x → 2x → 2.5x → 3x. 가운데 <b>1.0x 칩</b>을 누르면 기본으로 돌아옵니다. 두 손가락 <b>핀치</b>도 같은 동작입니다.</td></tr>
       <tr><td class="k">0.75x / 2x~3x</td><td><b>0.75x</b>는 여백까지 넣어 낚싯대 전체 배치를 한눈에 볼 때, <b>2~3x</b>는 화면 가운데를 확대해 휨 지점을 눈으로 확인할 때 씁니다. ⚙ 설정 → <b>🔍 화면 배율</b>에서 지금 배율 확인 · 초기화(배율은 폰에 저장).</td></tr>
@@ -175,6 +184,9 @@ details.sec table.mtab{margin-bottom:4px}
       <tr><td class="k">정렬 허용 오차 <b>2.0mm</b></td><td>타겟 자리에서 낚싯대 중심이 이 안에 있으면 <b>정렬 OK</b>.</td></tr>
       <tr><td class="k">검출 민감도 <b>55</b></td><td>배경보다 이만큼 어두운 픽셀을 낚싯대로 봅니다. 그림자가 잡히면 올리고, 낚싯대를 놓치면 내립니다. <b>숫자가 낮을수록 더 예민</b>합니다.</td></tr>
       <tr><td class="k">원튭 <span class="kbd">민감도 +10</span></td><td>‘대비 약함’이 1초 이으면 LIVE 상단에 뜨는 버튼. 누를 때마다 문턱이 10씩 내려가 더 예민해집니다(최대 15).</td></tr>
+      <tr class="grp"><td colspan="2">릴시트 · 돌출부 제외 (v2.7)</td></tr>
+      <tr><td class="k">릴시트(손잡이) 구간 제외 <b>ON</b></td><td>버트 끝 <b>22%</b>를 휨 계산에서 뺍니다. <b>손잡이가 실제로 두꺼울 때만</b> 동작하므로 민짜 블랭크는 값이 바뀌지 않습니다. 화면에 <b>회색 점선</b>으로 표시. 버트 방향은 설정의 <b>버트 / 팁</b>을 따릅니다.</td></tr>
+      <tr><td class="k">돌출부 자동 제외</td><td>두께가 주변 추세의 1.8배로 튀는 구간(가이드 발)은 항상 자동으로 빠집니다(끄는 설정 없음).</td></tr>
       <tr class="grp"><td colspan="2">🔍 화면 배율 (v2.6)</td></tr>
       <tr><td class="k">화면 배율 <b>1.0x</b></td><td>LIVE 배율 칩·핀치와 같은 값. <b>0.75x</b> 넓게 / <b>1.25~3x</b> 가운데 확대. <b>1.0x 로 초기화</b> 버튼으로 기본 복귀. 배율을 바꿔도 측정값(mm)과 공차선 눈금은 그대로입니다.</td></tr>
       <tr class="grp"><td colspan="2">📊 오늘 검사 카운터 (v2.5)</td></tr>
@@ -197,7 +209,8 @@ details.sec table.mtab{margin-bottom:4px}
       <tr><td class="k">“낚싯대 인식 중…”만 뜸</td><td>민감도가 너무 높거나(그림자를 낚싯대로 오인) 바닥이 어두움 → 민감도 <b>55 → 40</b>, 밝은 흰 바닥, 폰을 수직으로</td></tr>
       <tr><td class="k">상단에 “대비 약함”이 뜸 (v2.5)</td><td>바닥과 낚싯대 밝기가 비슷함 → 옆의 <span class="kbd">민감도 +10</span>을 한 번 → 그래도 안 되면 흰 종이 위로</td></tr>
       <tr><td class="k">상단에 “너무 굵어 제외됨”이 뜸 (v2.5)</td><td>띠를 채운 그림자·손·거치대를 낚싯대로 보고 있음 → 띠 <b>좁게 ±6</b> · <b>바닥저장</b> 다시</td></tr>
-      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸 (v2.5)</td><td>물건이 화면 20%보다 짧음 → 폰을 조금 멀리 두거나 물건을 길게 잡기</td></tr>
+      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸</td><td>물건이 화면 20%보다 짧거나 <b>초릿대가 안 잡힘</b> → 폰을 조금 멀리 / 물건을 길게 잡기. v2.7은 해상도 1120px·1px 선 보강으로 가는 초릿대를 더 잡습니다. 그래도면 <b>민감도</b>를 5~10 낮추고 <b>흰 바닥</b>에서.</td></tr>
+      <tr><td class="k">릴시트 쪽에서 값이 크게 튐</td><td>버트 방향이 반대이거나 릴시트 제외가 꺼짐 → ⚙ 설정 <b>버트 / 팁</b> 확인(기본: 왼쪽·아래가 버트) · <b>릴시트 구간 제외 ON</b></td></tr>
       <tr><td class="k">상단에 “휨이 띠 밖으로 벗어남” (v2.5)</td><td>휨이 ±8mm를 넘어 궤적이 끊김 → 설정 인식 띠 <b>넓게 ±14</b> (이전 버전은 이런 경우 작은 값으로 잘못 OK가 나올 수 있었습니다)</td></tr>
       <tr><td class="k">값이 몇 mm씩 흔들림</td><td>손으로 들고 있거나 정렬이 안 맞음 → 거치대 고정 · <b>정렬 OK</b> 확인 · 검출 주기 <b>300ms</b></td></tr>
       <tr><td class="k">5mm 경계(4.9 vs 5.1) 정밀 판정</td><td>1픽셀이 실제 몇 mm인지가 한계 → <span class="kbd">◉ 홀드</span> → <b>＋ 확대</b>로 판정 부위만 크게 → 필요하면 <b>기준 자 교정</b></td></tr>
@@ -245,7 +258,7 @@ details.sec table.mtab{margin-bottom:4px}
     <a class="pdfbtn" id="pdfBottom" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a><a class="pdfbtn alt" href="./">🎣 측정기 열기<span class="f">rod-checker</span></a>
     
   
-<div class="foot">v2.6 · 임시 사용 설명서 · 측정값은 폰 안에서만 계산되며 어디에도 전송되지 않습니다.</div>
+<div class="foot">v2.7 · 임시 사용 설명서 · 측정값은 폰 안에서만 계산되며 어디에도 전송되지 않습니다.</div>
 </main>
 <script>
 document.querySelectorAll('[data-jump]').forEach(function(b){

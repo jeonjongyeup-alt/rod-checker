@@ -615,6 +615,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <button data-h="14">넓게 ±14</button>
         </div>
         <p class="hintline">기준선 주변 <b>이 띠 안만</b> 봅니다(화면에 옅게 표시). 좁을수록 옆 물체에 덜 걸리고, 낚싯대가 띠 밖으로 나가면 못 잡으니 그때만 넓게 바꾸세요. 화면에 낚싯대가 작게 잡히면 해상도 때문에 표시되는 띠가 더 넓어집니다(화면에 mm로 표시).</p>
+        <div class="row between" style="margin-top:14px">
+          <span class="lab">릴시트(손잡이) 구간 제외 <span class="tagnew">v2.7</span></span>
+          <span class="val" id="seatTxt">ON</span>
+        </div>
+        <div class="seg2" id="segSeat">
+          <button data-r="1">제외 ON</button>
+          <button data-r="0">제외 OFF</button>
+        </div>
+        <p class="hintline">완제품은 버트 쪽에 <b>릴시트·그립</b>이 두꺼워 그 구간의 중심이 밀립니다. ON이면 <b>버트 끝 22%</b>가 실제로 두꺼울 때만 휨·중심선 계산에서 빼고 화면에 <b>회색 점선 ‘릴시트 제외’</b>로 표시합니다. 민짜 블랭크는 두께가 매끄러워 값이 바뀌지 않습니다. 가이드 발 같은 <b>돌출부</b>는 ON/OFF와 상관없이 자동으로 빠집니다.</p>
       </div>
     </details>
 
@@ -778,12 +787,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <button class="btn danger w100" id="btnWipe">저장된 설정 전부 지우기</button>
-    <div class="sheet-note">v2.6 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.7 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
 
 <div id="helpSheet" class="sheet hidden">
-  <div class="sheet-head"><b>📖 사용 설명서 <span class="ver">v2.6</span></b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
+  <div class="sheet-head"><b>📖 사용 설명서 <span class="ver">v2.7</span></b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
   <div class="sheet-body help">
 
     <a class="pdfbtn" id="pdfTop" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
@@ -795,13 +804,22 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <button data-jump="h-mode">② 모드</button>
       <button data-jump="h-conf">③ 설정</button>
       <button data-jump="h-fix">④ 문제해결</button>
-      <button data-jump="h-v26">✨ v2.6</button>
+      <button data-jump="h-v27">✨ v2.7</button>
+      <button data-jump="h-v26">v2.6</button>
       <button data-jump="h-v25">v2.5</button>
     </div>
 
     <div class="quick">🤖 <b>자동</b> + <b>바닥저장</b> → 낚싯대 올리기 → <b>0° 저장</b> → 90° 돌려 <b>90° 저장</b> → 상단 <b>최종 OK / NG</b></div>
 
-    <h4 id="h-v26">✨ v2.6 — 화면 배율 (확대 / 축소)</h4>
+    <h4 id="h-v27">✨ v2.7 — 완제품(릴시트·가이드 부착) 검사</h4>
+    <table class="mtab">
+      <tr><td class="k">릴시트 구간 제외 <b>ON</b></td><td>완제품은 버트 쪽에 <b>릴시트·그립</b>이 두껍게 붙어 그 구간의 중심이 기준선에서 밀립니다. ON이면 <b>버트 끝 22%</b>가 실제로 두꺼울 때만 휨·중심선 계산에서 빼고 화면에 <b>회색 점선 ‘릴시트 제외’</b>로 표시합니다. ⚙ 설정 → <b>주변 물체 무시 · 인식 띠</b>에서 끄고 켤 수 있습니다.</td></tr>
+      <tr><td class="k">가이드 발 돌출부</td><td>궤적 두께가 주변 추세의 <b>1.8배</b>로 튀는 한 군데(가이드 발·릴시트 잔여부)는 자동으로 최대 휨·기준선 계산에서 빠집니다. 화면에서는 회색 점선으로만 보입니다.</td></tr>
+      <tr><td class="k">초릿대(1~1.5mm) 인식</td><td>검출 해상도를 <b>640 → 1120px</b>로 올려 긴 낚싯대에서 1px당 mm를 절반으로 줄였습니다. 1px 폭의 가는 초릿대도 <b>축 방향으로 이어지는지</b> 확인해 4열까지 이어서 따라갑니다.</td></tr>
+      <tr><td class="k">인식 띠 표시</td><td>긴 낚싯대를 한 화면에 담을 때 <b>±58mm</b>까지 벌어지던 띠가 이제 <b>±8~11mm</b>로 표시됩니다(설정값에 가깝게).</td></tr>
+    </table>
+
+    <h4 id="h-v26">v2.6 — 화면 배율 (확대 / 축소)</h4>
     <table class="mtab">
       <tr><td class="k">배율 칩</td><td>LIVE 오른쪽 아래 <span class="kbd">− 1.0x ＋</span> — 누를 때마다 0.75x → 1.0x → 1.25x → 1.5x → 2x → 2.5x → 3x. 가운데 <b>1.0x 칩</b>을 누르면 기본으로 돌아옵니다. 두 손가락 <b>핀치</b>도 같은 동작입니다.</td></tr>
       <tr><td class="k">0.75x / 2x~3x</td><td><b>0.75x</b>는 여백까지 넣어 낚싯대 전체 배치를 한눈에 볼 때, <b>2~3x</b>는 화면 가운데를 확대해 휨 지점을 눈으로 확인할 때 씁니다. ⚙ 설정 → <b>🔍 화면 배율</b>에서 지금 배율 확인 · 초기화(배율은 폰에 저장).</td></tr>
@@ -883,6 +901,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <tr><td class="k">정렬 허용 오차 <b>2.0mm</b></td><td>타겟 자리에서 낚싯대 중심이 이 안에 있으면 <b>정렬 OK</b>.</td></tr>
       <tr><td class="k">검출 민감도 <b>55</b></td><td>배경보다 이만큼 어두운 픽셀을 낚싯대로 봅니다. 그림자가 잡히면 올리고, 낚싯대를 놓치면 내립니다. <b>숫자가 낮을수록 더 예민</b>합니다.</td></tr>
       <tr><td class="k">원튭 <span class="kbd">민감도 +10</span></td><td>‘대비 약함’이 1초 이으면 LIVE 상단에 뜨는 버튼. 누를 때마다 문턱이 10씩 내려가 더 예민해집니다(최대 15).</td></tr>
+      <tr class="grp"><td colspan="2">릴시트 · 돌출부 제외 (v2.7)</td></tr>
+      <tr><td class="k">릴시트(손잡이) 구간 제외 <b>ON</b></td><td>버트 끝 <b>22%</b>를 휨 계산에서 뺍니다. <b>손잡이가 실제로 두꺼울 때만</b> 동작하므로 민짜 블랭크는 값이 바뀌지 않습니다. 화면에 <b>회색 점선</b>으로 표시. 버트 방향은 설정의 <b>버트 / 팁</b>을 따릅니다.</td></tr>
+      <tr><td class="k">돌출부 자동 제외</td><td>두께가 주변 추세의 1.8배로 튀는 구간(가이드 발)은 항상 자동으로 빠집니다(끄는 설정 없음).</td></tr>
       <tr class="grp"><td colspan="2">🔍 화면 배율 (v2.6)</td></tr>
       <tr><td class="k">화면 배율 <b>1.0x</b></td><td>LIVE 배율 칩·핀치와 같은 값. <b>0.75x</b> 넓게 / <b>1.25~3x</b> 가운데 확대. <b>1.0x 로 초기화</b> 버튼으로 기본 복귀. 배율을 바꿔도 측정값(mm)과 공차선 눈금은 그대로입니다.</td></tr>
       <tr class="grp"><td colspan="2">📊 오늘 검사 카운터 (v2.5)</td></tr>
@@ -905,7 +926,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <tr><td class="k">“낚싯대 인식 중…”만 뜸</td><td>민감도가 너무 높거나(그림자를 낚싯대로 오인) 바닥이 어두움 → 민감도 <b>55 → 40</b>, 밝은 흰 바닥, 폰을 수직으로</td></tr>
       <tr><td class="k">상단에 “대비 약함”이 뜸 (v2.5)</td><td>바닥과 낚싯대 밝기가 비슷함 → 옆의 <span class="kbd">민감도 +10</span>을 한 번 → 그래도 안 되면 흰 종이 위로</td></tr>
       <tr><td class="k">상단에 “너무 굵어 제외됨”이 뜸 (v2.5)</td><td>띠를 채운 그림자·손·거치대를 낚싯대로 보고 있음 → 띠 <b>좁게 ±6</b> · <b>바닥저장</b> 다시</td></tr>
-      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸 (v2.5)</td><td>물건이 화면 20%보다 짧음 → 폰을 조금 멀리 두거나 물건을 길게 잡기</td></tr>
+      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸</td><td>물건이 화면 20%보다 짧거나 <b>초릿대가 안 잡힘</b> → 폰을 조금 멀리 / 물건을 길게 잡기. v2.7은 해상도 1120px·1px 선 보강으로 가는 초릿대를 더 잡습니다. 그래도면 <b>민감도</b>를 5~10 낮추고 <b>흰 바닥</b>에서.</td></tr>
+      <tr><td class="k">릴시트 쪽에서 값이 크게 튐</td><td>버트 방향이 반대이거나 릴시트 제외가 꺼짐 → ⚙ 설정 <b>버트 / 팁</b> 확인(기본: 왼쪽·아래가 버트) · <b>릴시트 구간 제외 ON</b></td></tr>
       <tr><td class="k">상단에 “휨이 띠 밖으로 벗어남” (v2.5)</td><td>휨이 ±8mm를 넘어 궤적이 끊김 → 설정 인식 띠 <b>넓게 ±14</b> (이전 버전은 이런 경우 작은 값으로 잘못 OK가 나올 수 있었습니다)</td></tr>
       <tr><td class="k">값이 몇 mm씩 흔들림</td><td>손으로 들고 있거나 정렬이 안 맞음 → 거치대 고정 · <b>정렬 OK</b> 확인 · 검출 주기 <b>300ms</b></td></tr>
       <tr><td class="k">5mm 경계(4.9 vs 5.1) 정밀 판정</td><td>1픽셀이 실제 몇 mm인지가 한계 → <span class="kbd">◉ 홀드</span> → <b>＋ 확대</b>로 판정 부위만 크게 → 필요하면 <b>기준 자 교정</b></td></tr>
@@ -951,9 +973,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <a class="pdfbtn" id="pdfBottom" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
-    <div class="sheet-note">v2.6 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.7 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
+
 
 <div id="modal" class="hidden">
   <div class="modal-card">
@@ -972,6 +995,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 /* ============================================================
    낚싯대 직진도 측정기 · 단일 HTML / 오프라인
+   v2.7 : 완제품(릴시트·가이드 부착) 검사 대응
+          + 검출 해상도 640px → 1120px (긴 낚싯대에서 1px당 mm를 절반으로) · 인식 띠 최소폭 정리(±58mm → ±8~11mm 표시)
+          + 1px 초릿대 보강 — 축 방향 연속성까지 확인해 1px 가는 선을 4열까지 이어서 따라간다
+          + ⚙ 설정 '릴시트(손잡이) 구간 제외'(기본 ON) — 버트 쪽 22%를 휨·중심선 계산에서 빼고 화면에 회색 점선으로 표시
+          + 돌출부(가이드 발·릴시트 잔여부) 이상치 자동 제외 — 국소 두께 추세의 1.8배 이상 튀는 구간은 최대 휨·기준선 피팅에서 뺀다
    v2.6 : 화면 배율(확대/축소) 조절
           + LIVE 오른쪽 아래 − 1.0x ＋ 칩 (칩을 누르면 1.0x 리셋) · 두 손가락 핀치
           + 0.75x ~ 3.0x · 0.75x는 여백까지 넣어 전체 배치 확인 · 1.25x~3.0x는 가운데 기준 확대
@@ -1033,7 +1061,15 @@ var COLORS = [
 var LS_KEY = 'rodStraightness.v1';
 var MAXPTS = 12;
 var GUESS_MM_W = 300;          /* 미교정 시 가정하는 화면 폭 */
-var DET_MAXDIM = 640;          /* 자동 검출용 다운스케일 최대 변 */
+var DET_MAXDIM = 1120;         /* 자동 검출용 다운스케일 최대 변 (v2.7: 640 → 1120, 1px당 mm 절반) */
+var DET_BAND_MIN_PX = 6;       /* v2.7: 인식 띠 반폭의 최소 픽셀수 — 예전 12px 고정은 긴 낚싯대에서 ±58mm가 됐다 */
+var DET_HALF_MIN_PX = 6;       /* v2.7: 검출 창 반폭 최소 — 굵은 손잡이(25mm)·휨이 창 안에 들어올 만큼 */
+var DET_WIDE_MIN_PX = 12;      /* v2.7: 한 번 넓혀 볼 때의 최소 창 (예전 고정값) — 손잡이·가이드까지 담는다 */
+var REEL_SEAT_FRAC = 0.22;     /* v2.7: 버트 끝 기준 릴시트(손잡이) 구간 비율 */
+var SEAT_STEP_PX = 1.0;        /* v2.7: 손잡이 판정 — 다음 구간보다 이만큼(px) 두꺼워야 */
+var SEAT_RATIO = 1.8;          /* v2.7: 손잡이 판정 — 다음 구간 두께의 1.8배 이상 */
+var PROTRUDE_RATIO = 1.8;      /* v2.7: 돌출부 판정 — 국소 두께 추세의 1.8배 */
+var PROTRUDE_SHIFT_PX = 0.8;   /* v2.7: 돌출부 판정 — 중심선이 국소 중앙값에서 이만큼(px) 밀리면 */
 var ROI_HALF_MM = 8;           /* v2.4: 기준선 좌우로 이만큼(mm) 띠 안만 측정 (기본 ±8) */
 var ROI_HALF_OPTS = [6, 8, 14];/* 좁게 / 보통 / 넓게 */
 var THR_MIN = 15, THR_MAX = 130;   /* v2.5: 검출 민감도(밝기 문턱) 범위 — 값이 작을수록 더 예민 */
@@ -1065,7 +1101,8 @@ var S = {
     auto:true, thr:55, alignTolMm:2.0, interval:180, mode:'auto', track:true, roiHalf:ROI_HALF_MM,
     mm:null, alignMm:null, alignOk:false, found:false,
     hist:[], histA:[], lastRun:0,
-    emaV:null, reason:null, lowSince:0          /* v2.5: 프레임 안정화 · 실패 이유 · 대비약함 시작시각 */
+    emaV:null, reason:null, lowSince:0,         /* v2.5: 프레임 안정화 · 실패 이유 · 대비약함 시작시각 */
+    reelSeat:true                               /* v2.7: 버트 끝 22% 릴시트(손잡이) 구간 제외 */
   },
   bg:{ lum:null, w:0, h:0, ts:0 },   /* v2.4: 빈 바닥 기억(배경 차분) */
   bgOn:false,
@@ -1107,6 +1144,7 @@ function loadSettings(){
       if(o.live.mode==='manual'||o.live.mode==='auto') S.live.mode=o.live.mode;
       if(typeof o.live.track==='boolean'){ S.live.track=o.live.track; S.roi.track=o.live.track; }
       if(o.live.roiHalf===6 || o.live.roiHalf===8 || o.live.roiHalf===14) S.live.roiHalf=o.live.roiHalf;
+      if(typeof o.live.reelSeat==='boolean') S.live.reelSeat=o.live.reelSeat;
     }
   }catch(e){}
 }
@@ -1118,7 +1156,7 @@ function saveSettings(){
       color:S.color, lineW:S.lineW, loupeX:S.loupeX, lotName:S.lotName, lastCalib:S.lastCalib,
       zoomRatio:S.zoomRatio,
       live:{ auto:S.live.auto, thr:S.live.thr, alignTolMm:S.live.alignTolMm, interval:S.live.interval,
-             mode:S.live.mode, track:S.roi.track, roiHalf:S.live.roiHalf }
+             mode:S.live.mode, track:S.roi.track, roiHalf:S.live.roiHalf, reelSeat:S.live.reelSeat }
     }));
   }catch(e){}
 }
@@ -1792,8 +1830,31 @@ function drawTrace(g, V, ui){
   var n = R.pts.length, i;
   var devMm = new Array(n);
   for(i=0;i<n;i++){
+    if(R.pts[i][3]){ devMm[i] = 0; continue; }   /* v2.7: 제외 구간은 판정색을 칠하지 않는다 */
     var sd = R.pts[i][2];
     devMm[i] = (sd==null ? 0 : Math.abs(sd)) * toMm;
+  }
+
+  /* ---- v2.7: 릴시트(손잡이) 제외 구간 — 옅은 회색 바탕 + 점선 ---- */
+  if(R.reelSeat && R.reelSeat.on && R.reelSeat.applied){
+    var aA = Math.min(R.reelSeat.a0, R.reelSeat.a1), aB = Math.max(R.reelSeat.a0, R.reelSeat.a1);
+    var cenD = isH ? R.dh/2 : R.dw/2;
+    var hwD = Math.max(6, (R.halfUsed||4)*1.25);
+    var q1 = scr(aA, cenD-hwD), q2 = scr(aB, cenD+hwD);
+    var rx = Math.min(q1.x,q2.x), ry = Math.min(q1.y,q2.y);
+    var rw = Math.abs(q2.x-q1.x), rh = Math.abs(q2.y-q1.y);
+    g.save();
+    g.fillStyle='rgba(148,160,180,.16)';
+    g.fillRect(rx,ry,rw,rh);
+    g.setLineDash([3,4]);
+    g.strokeStyle='rgba(196,206,222,.72)'; g.lineWidth=1.1;
+    g.strokeRect(rx+0.5, ry+0.5, Math.max(1,rw-1), Math.max(1,rh-1));
+    g.restore();
+    /* 라벨은 회색 띠 '바깥'에 두어 휨 마커·공차 라벨과 겹치지 않게 */
+    var mx = rx+rw/2, my = ry+rh/2;
+    if(isH) my = ry - Math.max(9, ui.font*0.9);
+    else    mx = rx - Math.max(9, ui.font*0.9);
+    pill(g, mx, my, '릴시트 제외', { color:'#dfe7f4', bg:'rgba(38,48,66,.9)', font:Math.max(8,ui.font-3), h:Math.max(12,ui.font), padX:4 });
   }
 
   g.save();
@@ -1826,6 +1887,15 @@ function drawTrace(g, V, ui){
     if(!st2) strokeRange(s1, q2, colOk, ui.lw*1.15);
     else     strokeRange(s1, q2, colNg, ui.lw*1.95);   /* 초과 = 굵은 빨간 선 */
   }
+  /* 5) v2.7: 제외 구간(릴시트·돌출부)은 회색 점선으로만 — 판정에 넣지 않았다는 표시 */
+  var exS = -1;
+  g.save(); g.setLineDash([4,4]);
+  for(i=0;i<n;i++){
+    if(R.pts[i][3]){ if(exS<0) exS=i; }
+    else if(exS>=0){ strokeRange(Math.max(0,exS-1), i, 'rgba(176,186,202,.55)', ui.lw*1.0); exS=-1; }
+  }
+  if(exS>=0) strokeRange(Math.max(0,exS-1), n-1, 'rgba(176,186,202,.55)', ui.lw*1.0);
+  g.restore();
   g.restore();
 
   /* 양끝 */
@@ -2002,10 +2072,28 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
      dbgSig = 굵기 필터를 통과한 후보 수, dbgThick = 굵거나 띠 끝에 걸려 버려진 덩어리 수 */
   var dbgSig = 0, dbgThick = 0, dbgClip = 0;
 
+  var thinTh = 0;     /* v2.7: 1px 초가늘 선을 인정하는 문턱 (축 방향 연속성 확인과 같이 쓴다) */
+  /* v2.7: 축 방향 이웃 열에서 같은 자리가 어두운지 — 1px 선은 이어져야 진짜 선이다 */
+  function axisCont(a, c){
+    var cc = Math.round(c);
+    for(var dd=-2;dd<=2;dd++){
+      if(dd===0) continue;
+      var aa = a+dd;
+      if(aa < a0 || aa > a1) continue;
+      if(sigAt(aa, cc) >= thinTh) return true;
+    }
+    return false;
+  }
   function runsAt(a, half, th){
     var c0 = Math.max(0, Math.round(cen-half)), c1 = Math.min(nCross-1, Math.round(cen+half));
-    var c;
-    for(c=c0;c<=c1;c++) F[c] = sigAt(a,c) > th ? 1 : 0;
+    var c, anyStrong = false;
+    for(c=c0;c<=c1;c++){ if(sigAt(a,c) > th){ F[c]=1; anyStrong=true; } else F[c]=0; }
+    /* v2.7: 이 열에 뚜렷한 후보가 없을 때만 문턱을 조금 낮춰 '약한 대비의 가는 선'을 한 번 더 본다
+       (긴 낚싯대의 1mm 초릿대는 반 픽셀이라 뚜렷한 후보로 안 잡힌다) */
+    var faint = false;
+    if(!anyStrong){
+      for(c=c0;c<=c1;c++){ if(sigAt(a,c) > thinTh){ F[c]=1; faint=true; } else F[c]=0; }
+    }
     for(c=c0+1;c<c1;c++){ if(!F[c] && F[c-1] && F[c+1]) F[c]=2; }   /* 1px 틈 메우기 */
     var out = [];
     var i = c0;
@@ -2013,33 +2101,56 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       if(F[i]){
         var j=i;
         while(j<=c1 && F[j]) j++;
-        if(j-i>=2){
+        /* v2.7: 1px 폭도 받는다 — 단, 대비가 thinTh 이상이고 축 방향으로 이어질 때만
+           (긴 낚싯대의 1~1.5mm 초릿대는 640px 검출에서 0.4px로 사라졌고, 2px 조건에도 걸렸다) */
+        if(j-i>=1){
           /* 가장 어두운 '심' 구간(연속)만으로 무게중심을 잡는다 →
              회색 V블록·고정 그림자·넓은 물체가 붙어 있어도 낚싯대 중심이 유지된다 */
           var smax=1, q;
           for(q=i;q<j;q++){ var s0=sigAt(a,q); if(s0>smax) smax=s0; }
           var cth = smax*0.58;
-          var bi=-1, bj=-1, ci=-1, cj=-1;
+          /* v2.7: 길이로 비교한다 — 예전 (cj-ci) > (bj-bi) 는 '1px 심'을 못 담았다(0 > 0 거짓).
+             그래서 1px 폭 초릿대는 coreW=0 으로 버려졌다. */
+          var bi=-1, bj=-2, ci=-1, cj=-2;
           for(q=i;q<j;q++){
             if(sigAt(a,q) >= cth){ if(ci<0) ci=q; cj=q; }
-            else { if(ci>=0 && (cj-ci) > (bj-bi)){ bi=ci; bj=cj; } ci=-1; }
+            else { if(ci>=0 && (cj-ci+1) > (bj-bi+1)){ bi=ci; bj=cj; } ci=-1; }
           }
-          if(ci>=0 && (cj-ci) > (bj-bi)){ bi=ci; bj=cj; }
+          if(ci>=0 && (cj-ci+1) > (bj-bi+1)){ bi=ci; bj=cj; }
           var coreW = (bi<0) ? 0 : (bj-bi+1);
           /* v2.4: 띠 끝에 걸친 덩어리는 띠 밖으로 이어지는 주변 물체 — 낚싯대가 아니다 */
           var clipped = (i<=c0) || (j-1>=c1);
           /* v2.4 굵기 필터: 핵심이 낚싯대보다 넓으면(그림자·테이블·손) 버린다 */
-          if(coreW > 0 && coreW <= wMax && !clipped){
-            dbgSig++;
+          /* v2.7: 낮춘 문턱으로 잡힌 후보는 '가는 선(3px 이하) + 축 방향 연속'일 때만 인정한다 */
+          var ccx = (bi<0 ? (i+j-1)/2 : (bi+bj)/2);
+          var thinOk = faint ? ((j-i) <= 3 && smax >= thinTh && axisCont(a, ccx))
+                             : ((j-i >= 2) || (smax >= thinTh && axisCont(a, ccx)));
+          /* v2.7: 기준선 한가운데를 덮는 '아주 굵은' 덩어리는 낚싯대 손잡이(릴시트)일 수 있다.
+             예전에는 wMax를 넘으면 무조건 버려서, 완제품은 손잡이에서 궤적이 끊겼다.
+             가운데에 붙어 있으면 두께만 크게 적고 후보로 남긴다(휨은 그 구간을 빼고 잰다). */
+          var midRun = (i+j-1)/2;
+          var centered = Math.abs(midRun - cen) <= Math.max(2, half*0.45);
+          var thickOk = (coreW > wMax) && centered &&
+                        (!clipped || ((i<=c0) && (j-1>=c1)));
+          if(coreW > 0 && ((coreW <= wMax && !clipped && thinOk) || thickOk)){
+            if(!(coreW <= wMax && !clipped && thinOk)) dbgThick++;   /* 굵은 후보 — 궤적을 '시작'할 수는 없다 */
+            else dbgSig++;
             var w2=0, sw2=0;
+            /* v2.7: 가는 선(3px 이하)은 어깨 픽셀까지 넣어 무게중심을 낸다 —
+               심(0.58)만 쓰면 1px 선의 중심이 정수 픽셀에 붙어 ±0.5px씩 튄다(휨이 작게 나오는 원인) */
+            var wth = ((j-i) <= 3) ? smax*0.25 : cth;
             for(q=i;q<j;q++){
               var sg2 = sigAt(a,q);
-              if(sg2 < cth) continue;
-              var ww = sg2 - cth; if(ww<1) ww=1;
+              if(sg2 < wth) continue;
+              var ww = sg2 - wth; if(ww<1) ww=1;
               w2 += ww; sw2 += q*ww;
             }
             var cc = w2>0 ? sw2/w2 : (i+j-1)/2;
-            out.push({ c:cc, w:smax, len:j-i, core:coreW });
+            /* t = 두께(px). v2.7: 릴시트·돌출부 판정에 쓴다 */
+            out.push({ c:cc, w:smax, len:j-i, core:coreW, t:coreW,
+                       thick:((coreW <= wMax && !clipped && thinOk) ? 0 : 1) });
+          } else if(!thinOk){
+            /* 1px 잡음 — 축 방향으로 이어지지 않는다 */
           } else if(coreW > wMax || ((i<=c0) && (j-1>=c1))){
             dbgThick++;             /* v2.5: 굵은 덩어리 / 띠를 꽉 채운 물체 */
           } else {
@@ -2065,9 +2176,12 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     var halfAuto = Math.round(nCross*0.18*halfMul);
     /* v2.4: 기준선 주변 얇은 띠 안만 본다 (기본 ±8mm, 설정에서 6/8/14) */
     var bandMm = roiHalfMm();
-    var bandPx = pmmD > 0 ? Math.max(12, bandMm*pmmD) : 0;
+    /* v2.7: 최소폭을 픽셀 고정 12px → 3px로. 12px는 초릿대를 잃지 않으려던 안전장치였지만,
+       2.1m 낚싯대를 한 화면에 담으면 1px≈2.8mm라 ±58mm 띠가 되어 옆 물체까지 다 보였다. */
+    var bandPx = pmmD > 0 ? Math.max(DET_BAND_MIN_PX, bandMm*pmmD) : 0;
     var half = bandPx ? Math.min(halfAuto, Math.round(bandPx*halfMul)) : halfAuto;
-    half = Math.max(10, half);
+    half = Math.max(DET_HALF_MIN_PX, half);
+    if(halfMul > 1) half = Math.max(DET_WIDE_MIN_PX, half);   /* 넓게 다시 볼 때는 굵은 구간까지 담는다 */
     var bg = frameBg();
     bgCur = bg;
     /* 굵기 상한: 띠의 대부분을 채우는 덩어리는 낚싯대가 아니다 */
@@ -2082,6 +2196,7 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       th = bg - thL;
     }
     dbgSig = 0; dbgThick = 0; dbgClip = 0;
+    thinTh = Math.max(10, Math.round(th*0.6));   /* v2.7: 1px 선 보강 문턱 */
     /* 궤적 끝 바로 바깥(1~2열)에 같은 물체가 이어지는지 — 띠 밖으로 나가는 중인지 판별 */
     function sigBeyond(a1x, a2x){
       var cols = [a1x-1, a1x-2, a2x+1, a2x+2];
@@ -2100,11 +2215,14 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     for(a=a0;a<=a1;a++) colRuns[a-a0] = runsAt(a, half, th);
     if(halfMul===1){ DET.runs = colRuns; DET.a0 = a0; DET.half = half; DET.th = th; DET.wmax = wMax; }   /* debug */
 
-    function pickBest(rs, prev, jump, centerBias){
+    function pickBest(rs, prev, jump, centerBias, allowThick){
       if(!rs || !rs.length) return null;
       var best=null, bs=0;
       for(var q=0;q<rs.length;q++){
         var r=rs[q];
+        /* v2.7: 굵은(손잡이 같은) 후보는 궤적이 이미 시작된 뒤에만 따라간다 —
+           화면을 가로지르는 굵은 판을 낚싯대로 오인해 시작하지 않게 */
+        if(r.thick && !allowThick) continue;
         var base = r.w*(1 + Math.min(r.len,8)*0.12);
         if(centerBias) base = base/(1 + Math.abs(r.c-cen)*0.06);   /* 중앙 우선 */
         if(prev!=null){
@@ -2119,33 +2237,38 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     /* 한 점에서 시작해 좌우로 이어지는 궤적 — 끊어지면 멈춘다 */
     function traceFrom(seedI){
       var t2 = new Float32Array(n); t2.fill(NaN);
-      if(seedI<0 || seedI>=n) return t2;
-      var b = pickBest(colRuns[seedI], null, 0, true);
-      if(!b) return t2;
-      t2[seedI] = b.c;
+      var t4 = new Float32Array(n);   /* v2.7: 열마다 고른 덩어리의 두께(px) */
+      t4.fill(0);
+      var out = { pos:t2, thk:t4, cnt:0 };
+      if(seedI<0 || seedI>=n) return out;
+      var b = pickBest(colRuns[seedI], null, 0, true, false);
+      if(!b) return out;
+      t2[seedI] = b.c; t4[seedI] = b.t || 0;
       var prev = b.c, q, rr, c1, miss = 0;
       for(q=seedI+1;q<n;q++){
         rr = colRuns[q];
-        c1 = pickBest(rr, prev, 4);
-        if(!c1) c1 = pickBest(rr, prev, 12);
-        if(!c1){ if(++miss <= 2) continue; break; }   /* 1~2열 틈은 건너뛴다(끊긴 잡음 무시) */
+        c1 = pickBest(rr, prev, 4, false, true);
+        if(!c1) c1 = pickBest(rr, prev, 12, false, true);
+        if(!c1){ if(++miss <= 4) continue; break; }   /* v2.7: 1~4열 틈은 건너뛴다 (초릿대가 한두 열 비는 경우) */
         miss = 0;
-        t2[q] = c1.c; prev = c1.c;
+        t2[q] = c1.c; t4[q] = c1.t || 0; prev = c1.c;
       }
       prev = b.c; miss = 0;
       for(q=seedI-1;q>=0;q--){
         rr = colRuns[q];
-        c1 = pickBest(rr, prev, 4);
-        if(!c1) c1 = pickBest(rr, prev, 12);
-        if(!c1){ if(++miss <= 2) continue; break; }
+        c1 = pickBest(rr, prev, 4, false, true);
+        if(!c1) c1 = pickBest(rr, prev, 12, false, true);
+        if(!c1){ if(++miss <= 4) continue; break; }
         miss = 0;
-        t2[q] = c1.c; prev = c1.c;
+        t2[q] = c1.c; t4[q] = c1.t || 0; prev = c1.c;
       }
-      return t2;
+      return out;
     }
     function countOf(t2){
       var k2=0;
-      for(var q=0;q<n;q++) if(!isNaN(t2[q])) k2++;
+      var P = (t2 && t2.pos) ? t2.pos : t2;
+      for(var q=0;q<n;q++) if(!isNaN(P[q])) k2++;
+      t2.cnt = k2;
       return k2;
     }
     /* v2.4 최장 연속 궤적: 중앙에서 먼저 따라가 보고, 크게 끊겼을 때만 다른 지점에서도 시도해
@@ -2173,22 +2296,33 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     }
 
     /* 1-2-1 스무딩 */
+    var trP = tr.pos, trT = tr.thk;
     var sm = new Float32Array(n); sm.fill(NaN);
     var first=null, last=null;
     for(a=a0;a<=a1;a++){
       i=a-a0;
-      if(isNaN(tr[i])) continue;
+      if(isNaN(trP[i])) continue;
       var acc=0, wsum=0;
       for(var d=-2;d<=2;d++){
         var j=i+d;
-        if(j<0||j>=n||isNaN(tr[j])) continue;
+        if(j<0||j>=n||isNaN(trP[j])) continue;
         var wt = (d===0)?3:(Math.abs(d)===1?2:1);
-        acc += tr[j]*wt; wsum += wt;
+        acc += trP[j]*wt; wsum += wt;
       }
       sm[i] = acc/wsum;
       if(first===null) first=a;
       last=a;
     }
+    /* v2.7: 3점 중앙값 — 한두 열짜리 튐(손잡이 경계·가이드 그림자)만 걷어낸다.
+       단조 구간과 매끄러운 휨은 그대로 두고, 뾰족한 스파이크만 사라진다. */
+    (function(){
+      var cp = sm.slice();
+      for(var i2=1;i2<n-1;i2++){
+        if(isNaN(cp[i2-1]) || isNaN(cp[i2]) || isNaN(cp[i2+1])) continue;
+        var a2=cp[i2-1], b2=cp[i2], c2=cp[i2+1];
+        sm[i2] = Math.max(Math.min(a2,b2), Math.min(Math.max(a2,b2), c2));
+      }
+    })();
     /* v2.5: 길이 기준 완화 35% → 20% (자·펜처럼 짧은 직선 물건도 잡는다).
        20~35% 구간은 연속성(bestCnt>=8)까지 만족해야 인정해 잡음 오인식을 막는다. */
     var spanPx = a1-a0;
@@ -2202,32 +2336,238 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     if((last-first) < spanPx*0.92 && sigBeyond(first, last)){ noteMiss('out'); return null; }
 
     var span = last-first+1;
-    var E = Math.max(6, Math.round(span*0.05));
-    /* 끝 구간에 최소자승 직선을 맞춰 '낚싯대 끝' 위치로 외삽한다
-       (끝에서 휨이 급격히 커지는 포물선에서 단순 평균은 휨을 과소평가한다) */
-    function fitAt(aFrom, aTo, edge){
-      var nn=0, sx=0, sy=0, sxx=0, sxy=0;
-      for(var q=aFrom;q<=aTo;q++){
-        var ix=q-a0;
-        if(ix<0 || ix>=n || isNaN(sm[ix])) continue;
-        var xv=q, yv=sm[ix];
-        nn++; sx+=xv; sy+=yv; sxx+=xv*xv; sxy+=xv*yv;
+
+    /* ============================================================
+       v2.7: 릴시트(손잡이) · 돌출부(가이드 발) 제외
+       완제품 낚싯대는 버트 쪽에 릴시트·그립이 두껍게 붙어 있어 그 구간의 중심이
+       기준선에서 밀리고 두께도 튄다. 그대로 휨에 넣으면 안 휘었는데 크게 휜 값이
+       나오거나 두께 상한에 걸려 끊긴다.
+       → 버트 끝 22%는 '손잡이가 실제로 두꺼울 때만' 빼고,
+         궤적 두께가 국소 추세의 1.8배로 튀는 돌출부도 최대 휨·기준선 피팅에서 뺀다.
+       (민짜 블랭크처럼 두께가 매끄럽게 가늘어지면 그대로 잰다)
+       ============================================================ */
+    var thk = trT;                        /* 열마다 고른 덩어리의 두께(px) */
+    var trendW = Math.max(9, Math.round(span*0.10));
+    var gridStep = Math.max(4, Math.round(span/64));
+    var gXs=[], gVs=[];
+    for(var gx=0; gx<n; gx+=gridStep){
+      var gw=[];
+      for(var qg=gx-trendW; qg<=gx+trendW; qg++){
+        if(qg<0||qg>=n) continue;
+        if(thk[qg]>0) gw.push(thk[qg]);
       }
-      if(!nn) return null;
-      var den = nn*sxx - sx*sx;
-      if(Math.abs(den)<1e-9) return sy/nn;
-      var bb = (nn*sxy - sx*sy)/den;
-      var aa = (sy - bb*sx)/nn;
-      return aa + bb*edge;
+      if(gw.length>=3){ gXs.push(gx); gVs.push(median(gw)); }
     }
-    var yaA = fitAt(first, Math.min(last, first+E-1), first);
-    var yaB = fitAt(Math.max(first, last-E+1), last, last);
+    function trendAt(ix){                 /* 국소 두께 추세 — 완만한 테이퍼는 그대로 따라간다 */
+      if(!gXs.length) return 0;
+      if(ix<=gXs[0]) return gVs[0];
+      var lastG = gXs.length-1;
+      if(ix>=gXs[lastG]) return gVs[lastG];
+      for(var g=0;g<lastG;g++){
+        if(ix>=gXs[g] && ix<=gXs[g+1]){
+          var fq=(ix-gXs[g])/((gXs[g+1]-gXs[g])||1);
+          return gVs[g]*(1-fq)+gVs[g+1]*fq;
+        }
+      }
+      return gVs[lastG];
+    }
+
+    var excl = new Uint8Array(n);         /* 1 = 휨·중심선 계산에서 제외 */
+    var seat = { on:!!cfg.reelSeat, applied:false, a0:0, a1:0, frac:REEL_SEAT_FRAC, step:0 };
+    var buttAt = cfg.btFlip ? last : first;
+    var sDir = cfg.btFlip ? -1 : 1;
+    var seatLen = Math.round(span*REEL_SEAT_FRAC);
+    seat.a0 = Math.min(buttAt, buttAt+sDir*seatLen);
+    seat.a1 = Math.max(buttAt, buttAt+sDir*seatLen);
+    if(cfg.reelSeat){
+      /* 손잡이 판정: 버트 22%의 두께를 '바로 다음 22%(민짜 구간)'와 비교한다.
+         국소 추세(주변 중앙값)로 보면 22%짜리 긴 손잡이는 창 안이 전부 손잡이라 비율이 1이 된다.
+         완만한 테이퍼는 22% 구간 두 구역의 차이가 1.2배 안쪽이고, 손잡이는 보통 2배 이상이다. */
+      var seatTh=[], nextTh=[];
+      var buttA2 = cfg.btFlip ? last : first, dirS = cfg.btFlip ? -1 : 1;
+      for(var qs=first; qs<=last; qs++){
+        var ixs=qs-a0;
+        if(ixs<0||ixs>=n) continue;
+        if(isNaN(sm[ixs]) || thk[ixs]<=0) continue;
+        var dFromButt = (qs-buttA2)*dirS;             /* 0 = 버트 끝, 커질수록 팁 쪽 */
+        if(dFromButt < 0) dFromButt = -dFromButt;
+        if(dFromButt <= seatLen) seatTh.push(thk[ixs]);
+        else if(dFromButt <= seatLen*2) nextTh.push(thk[ixs]);
+      }
+      if(seatTh.length>=8 && nextTh.length>=8){
+        var mSeat = median(seatTh), mNext = median(nextTh);
+        var ratio = mNext>0 ? (mSeat/mNext) : 1;
+        seat.step = Math.round((mSeat-mNext)*100)/100;
+        seat.ratio = Math.round(ratio*100)/100;
+        if(ratio >= SEAT_RATIO && (mSeat-mNext) >= SEAT_STEP_PX){
+          seat.applied = true;
+          for(var qe=seat.a0; qe<=seat.a1; qe++){ var ixe=qe-a0; if(ixe>=0&&ixe<n) excl[ixe]=1; }
+        }
+      }
+    }
+    /* ---- 돌출부(가이드 발·릴시트 트리거) 이상치 ----
+       두 가지를 본다: ① 두께가 국소 추세의 1.8배로 튐 ② 중심선이 국소 중앙값에서 옆으로 밀림
+       (가이드 발·릴시트 트리거는 한쪽으로만 붙어 있어 두께보다 '중심이 밀리는' 쪽이 잘 잡힌다) */
+    var protN = 0, protAdd = [];
+    var cMedW = Math.max(9, Math.round(span*0.05));
+    var cGX=[], cGV=[];
+    for(var gx2=0; gx2<n; gx2+=gridStep){
+      var cw=[];
+      for(var qc=gx2-cMedW; qc<=gx2+cMedW; qc++){
+        if(qc<0||qc>=n) continue;
+        if(!isNaN(sm[qc])) cw.push(sm[qc]);
+      }
+      if(cw.length>=3){ cGX.push(gx2); cGV.push(median(cw)); }
+    }
+    function cTrendAt(ix){
+      if(!cGX.length) return null;
+      if(ix<=cGX[0]) return cGV[0];
+      var lastC = cGX.length-1;
+      if(ix>=cGX[lastC]) return cGV[lastC];
+      for(var gc=0;gc<lastC;gc++){
+        if(ix>=cGX[gc] && ix<=cGX[gc+1]){
+          var fc=(ix-cGX[gc])/((cGX[gc+1]-cGX[gc])||1);
+          return cGV[gc]*(1-fc)+cGV[gc+1]*fc;
+        }
+      }
+      return cGV[lastC];
+    }
+    (function(){
+      var runs=[], cur=[];
+      for(var q=first; q<=last+2; q++){
+        var ix=q-a0, flag=false;
+        if(q<=last && ix>=0 && ix<n && !excl[ix] && !isNaN(sm[ix]) && thk[ix]>0){
+          var tr0 = trendAt(ix);
+          var cT0 = cTrendAt(ix);
+          var thickHit = (tr0>0) && (thk[ix] >= PROTRUDE_RATIO*tr0) && ((thk[ix]-tr0) >= 1.0);
+          var shiftHit = (cT0!=null) && (Math.abs(sm[ix]-cT0) >= PROTRUDE_SHIFT_PX);
+          flag = thickHit || shiftHit;
+        }
+        if(flag) cur.push(q);
+        else { if(cur.length){ runs.push(cur); cur=[]; } }
+      }
+      var maxRun = Math.max(3, Math.round(span*0.15));
+      for(var r=0;r<runs.length;r++){
+        var L2 = runs[r].length;
+        if(L2>=3 && L2<=maxRun){
+          for(var z=0;z<L2;z++) protAdd.push(runs[r][z]-a0);
+        }
+      }
+    })();
+    for(var z2=0;z2<protAdd.length;z2++){
+      var ix2 = protAdd[z2];
+      if(ix2>=0 && ix2<n && !excl[ix2]){ excl[ix2]=1; protN++; }
+    }
+    /* 제외가 과하면(전체의 45% 초과) 돌출부 판정을 버린다 — 테이퍼를 돌출로 본 경우 */
+    var exclN = 0;
+    for(var i3=0;i3<n;i3++) if(excl[i3] && !isNaN(sm[i3])) exclN++;
+    if(exclN > (last-first+1)*0.45){
+      for(var i4=0;i4<n;i4++) excl[i4]=0;
+      if(seat.applied){ for(var q4=seat.a0; q4<=seat.a1; q4++){ var ix4=q4-a0; if(ix4>=0&&ix4<n) excl[ix4]=1; } }
+      protN = 0;
+    }
+    var kFirst=null, kLast=null;
+    for(a=first;a<=last;a++){
+      i=a-a0;
+      if(isNaN(sm[i]) || excl[i]) continue;
+      if(kFirst===null) kFirst=a;
+      kLast=a;
+    }
+    if(kFirst===null || (kLast-kFirst) < span*0.25){
+      for(var i5=0;i5<n;i5++) excl[i5]=0;
+      seat.applied=false; protN=0; kFirst=first; kLast=last;
+    }
+    var spanK = last-first+1;
+    var E = Math.max(6, Math.round(spanK*0.05));
+    /* 끝 구간에 최소자승 직선을 맞춰 '낚싯대 끝' 위치로 외삽한다
+       (끝에서 휨이 급격히 커지는 포물선에서 단순 평균은 휨을 과소평가한다)
+       v2.7: 기준선(양끝 직선)은 낚싯대 전체 양끝으로 잡는다 — 릴시트 구간도 '버트 끝의 방향'은
+       알려 주므로 기준선에는 남기고, 최대 휨·중심선 표시에서만 빼야 휨이 40%쯤 작게 나오는
+       과소평가(거짓 OK)를 피할 수 있다. */
+    function fitAt(startA, dir, edge){
+      /* 버트 끝이 릴시트 구간이면 그 구간 전체를 써서 맞춘다 — 손잡이는 강체라 직선으로 보는 게 맞고,
+         구간이 길어야 트리거(한쪽 돌출) 같은 국소 오프셋을 두 번째 패스에서 걸러낼 수 있다 */
+      var buttIsFirst = !cfg.btFlip;
+      var Euse = (seat.applied && ((dir>0) === buttIsFirst)) ? Math.max(E, Math.round(span*REEL_SEAT_FRAC)) : E;
+      var xs=[], ys=[], q=startA, guard=0;
+      while(q>=first && q<=last && xs.length<Euse && guard < 4*Euse+8){
+        var ix=q-a0;
+        guard++;
+        if(!isNaN(sm[ix])){ xs.push(q); ys.push(sm[ix]); }
+        q += dir;
+      }
+      if(!xs.length) return null;
+      function ls(keep){
+        var nn=0, sx=0, sy=0, sxx=0, sxy=0;
+        for(var k=0;k<xs.length;k++){
+          if(keep && !keep[k]) continue;
+          nn++; sx+=xs[k]; sy+=ys[k]; sxx+=xs[k]*xs[k]; sxy+=xs[k]*ys[k];
+        }
+        if(!nn) return null;
+        var den = nn*sxx - sx*sx;
+        if(Math.abs(den)<1e-9) return { a:sy/nn, b:0 };
+        var bb = (nn*sxy - sx*sy)/den;
+        return { a:(sy - bb*sx)/nn, b:bb };
+      }
+      var f1 = ls(null);
+      if(!f1) return null;
+      /* v2.7: 릴시트처럼 긴 구간은 10칸으로 나눠 칸마다 중앙값을 잡고 그 점들로 직선을 맞춘다.
+         트리거(한쪽 돌출)는 두 칸만 밀어 올리므로 중앙값이 흡수한다. */
+      if(Euse > E && xs.length >= 20){
+        var NB = 10, bx=[], by=[];
+        for(var b2=0;b2<NB;b2++){
+          var s0 = Math.floor(xs.length*b2/NB), s1 = Math.floor(xs.length*(b2+1)/NB);
+          if(s1<=s0) continue;
+          var vy=[];
+          for(var k2=s0;k2<s1;k2++) vy.push(ys[k2]);
+          bx.push((xs[s0]+xs[s1-1])/2); by.push(median(vy));
+        }
+        if(bx.length>=4){
+          function lsPts(ids){
+            var n2=0,sx2=0,sy2=0,sxx2=0,sxy2=0;
+            for(var k3=0;k3<ids.length;k3++){
+              var j3=ids[k3]; n2++; sx2+=bx[j3]; sy2+=by[j3]; sxx2+=bx[j3]*bx[j3]; sxy2+=bx[j3]*by[j3];
+            }
+            var den2 = n2*sxx2 - sx2*sx2;
+            if(Math.abs(den2) < 1e-9) return null;
+            var b3 = (n2*sxy2 - sx2*sy2)/den2;
+            return { a:(sy2 - b3*sx2)/n2, b:b3 };
+          }
+          var ids=[]; for(var k4=0;k4<bx.length;k4++) ids.push(k4);
+          var f4 = lsPts(ids);
+          if(f4){
+            /* 칸 중앙값들에서 크게 벗어난 칸(트리거가 걸친 칸)은 빼고 다시 맞춘다 */
+            var rr=[];
+            for(var k5=0;k5<bx.length;k5++) rr.push(Math.abs(by[k5] - (f4.a + f4.b*bx[k5])));
+            var md = median(rr) || 0, lmL = Math.max(0.35, md*2.5);
+            var ids2=[];
+            for(var k6=0;k6<bx.length;k6++) if(rr[k6] <= lmL) ids2.push(k6);
+            if(ids2.length >= 3 && ids2.length < bx.length){ var f5 = lsPts(ids2); if(f5) f4 = f5; }
+            return f4.a + f4.b*edge;
+          }
+        }
+      }
+      /* v2.7: 두 번째 패스 — 한쪽으로 튀어나온 짧은 구간은 끝 구간을 옆으로 밀어
+         기준선(양끝 직선)을 기울게 만든다. 잔차가 큰 열은 빼고 다시 맞춘다. */
+      if(xs.length >= 8){
+        var res=[], i5;
+        for(i5=0;i5<xs.length;i5++) res.push(ys[i5] - (f1.a + f1.b*xs[i5]));
+        var mad = median(res.map(function(v){ return Math.abs(v); })) || 0;
+        var lim = Math.max(0.5, mad*3);
+        var keep = res.map(function(v){ return Math.abs(v) <= lim; });
+        var kn = keep.filter(function(v){ return v; }).length;
+        if(kn >= 6 && kn < xs.length){ var f2 = ls(keep); if(f2) f1 = f2; }
+      }
+      return f1.a + f1.b*edge;
+    }
+    var yaA = fitAt(first, +1, first);
+    var yaB = fitAt(last, -1, last);
     if(yaA===null || yaB===null) return null;
     var axA = first, axB = last;
     var slope = (yaB-yaA)/((axB-axA)||1);
     var norm = Math.sqrt(1+slope*slope);
 
-    var maxDev=0, maxA=first, maxC=yaA, maxI=-1, pts=[];
+    var maxDev=0, maxA=kFirst, maxC=yaA, maxI=-1, pts=[];
     var sat=0;                                   /* 띠 끝에 붙은 점 수 — 띠 밖으로 나가는 중 */
     var hiP=null, hiI=-1, loP=null, loI=-1;      /* 부호 있는 양/음 최대 편차 */
     for(a=first;a<=last;a++){
@@ -2236,20 +2576,24 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       var yl = yaA + (a-axA)*slope;
       var sd = (sm[i]-yl)/norm;                  /* 부호 있는 편차(px): + = 법선 +방향 */
       var dev = Math.abs(sd);
-      if(dev > half*0.85) sat++;
-      pts.push([a, sm[i], sd]);
+      var isEx = excl[i] ? 1 : 0;
+      if(!isEx && dev > half*0.6) sat++;   /* v2.7: 창 끝에 가까워지면 넓게 다시 잰다(휨이 깎여 작게 나오는 것 방지) */
+      pts.push([a, sm[i], sd, isEx]);
       var pi = pts.length-1;
+      if(isEx) continue;                         /* v2.7: 릴시트·돌출부는 최대 휨에서 뺀다 */
       if(dev>maxDev){ maxDev=dev; maxA=a; maxC=sm[i]; maxI=pi; }
       if(hiP===null || sd>hiP){ hiP=sd; hiI=pi; }
       if(loP===null || sd<loP){ loP=sd; loI=pi; }
     }
-    if(!pts.length) return null;
-    /* 꺾인 곳(조합곡·연결부)은 스무딩이 피크를 깎으므로 원본 궤적에서 살짝 다듬는다 */
+    if(!pts.length || hiI<0 || loI<0) return null;
+    /* 꺾인 곳(조합곡·연결부)은 스무딩이 피크를 깎으므로 원본 궤적에서 살짝 다듬는다
+       (v2.7: 제외 구간은 피크 후보에서 뺀다) */
     function sharpen(pi){
       if(pi<0) return pi;
       var best=pi, bd=Math.abs(pts[pi][2]);
       for(var q=pi-4;q<=pi+4;q++){
         if(q<0||q>=pts.length||q===pi) continue;
+        if(pts[q][3]) continue;
         var dd=Math.abs(pts[q][2]);
         if(dd>bd){ bd=dd; best=q; }
       }
@@ -2282,6 +2626,8 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       alignMm: Math.abs(devA)>Math.abs(devB) ? devA*toMm : devB*toMm,
       coverage: (last-first)/(a1-a0),
       sat: sat,
+      /* v2.7: 릴시트·돌출부 제외 정보 */
+      reelSeat: seat, protN: protN, kFirst: kFirst, kLast: kLast,
       pmmD: pmmD
     };
   }
@@ -2378,9 +2724,32 @@ function effectiveBandMm(){
   var k = Math.min(1, DET_MAXDIM/Math.max(S.srcW,S.srcH));
   var pmmD = pmm*k;
   if(!(pmmD>0)) return roiHalfMm();
-  return Math.max(roiHalfMm(), 12/pmmD);
+  /* v2.7: 예전 12px 바닥은 긴 낚싯대에서 ±58mm까지 벌어졌다 → 지금 검출 창과 같은 바닥(4px)을 쓴다 */
+  return Math.max(roiHalfMm(), DET_HALF_MIN_PX/pmmD);
 }
 function roiHalfLabel(){ var v=roiHalfMm(); return (v===6?'좁게':(v===14?'넓게':'보통'))+' ±'+v+'mm'; }
+/* ---------- v2.7: 릴시트(손잡이) 구간 제외 설정 ---------- */
+function setReelSeat(v, opt){
+  opt = opt||{};
+  var on = !!v;
+  if(S.live.reelSeat===on && !opt.force){ syncSeatUI(); return on; }
+  S.live.reelSeat = on;
+  saveSettings();
+  S.live.hist.length=0; S.live.histA.length=0; S.live.emaV=null;
+  syncSeatUI();
+  if(S.video && S.mode==='live'){ S.live.lastRun=0; runDetect(S.video, S.video.videoWidth, S.video.videoHeight); }
+  render(); updateLiveHud();
+  if(!opt.silent) toast(on ? '릴시트 구간 제외 ON · 버트 쪽 22%를 빼고 잽니다'
+                           : '릴시트 구간 제외 OFF · 낚싯대 전체를 그대로 잽니다');
+  return on;
+}
+function syncSeatUI(){
+  var st = $('#seatTxt');
+  if(st) st.textContent = S.live.reelSeat ? 'ON' : 'OFF';
+  $$('#segSeat button').forEach(function(b){
+    b.classList.toggle('on', (b.getAttribute('data-r')==='1') === !!S.live.reelSeat);
+  });
+}
 function setRoiHalf(v, opt){
   opt = opt||{};
   v = parseInt(v,10);
@@ -2404,6 +2773,7 @@ function runDetect(src, w, h){
   var R = analyzeFrame(src, w, h, {
     orient:S.orient, thr:S.live.thr, pmm:pmmNow(), alignTol:S.live.alignTolMm,
     tgt:axisTargets(),
+    reelSeat:!!S.live.reelSeat, btFlip:!!S.btFlip,
     getBg:function(dw,dh){ return bgGet(dw,dh); }
   });
   if(!R || !R.ok){
@@ -3831,7 +4201,8 @@ function holdFrame(calOnly){
   S.roiVideo = manual ? keepRoi : null;
   var cal = (calOnly || manual)? null : (S.live.auto ? analyzeFrame(c, c.width, c.height, {
     orient:S.orient, thr:S.live.thr, pmm:pmmNow(), alignTol:S.live.alignTolMm,
-    tgt:axisTargets(), getBg:function(dw,dh){ return bgGet(dw,dh); }
+    tgt:axisTargets(), reelSeat:!!S.live.reelSeat, btFlip:!!S.btFlip,
+    getBg:function(dw,dh){ return bgGet(dw,dh); }
   }) : null);
   setImage(n.src,n.w,n.h,{ keepCalib: !!(S.calib || S.rodCal) });
   S.heldFromLive = true;
@@ -4073,6 +4444,9 @@ function bindUI(){
   $('#btnBgClear').addEventListener('click', function(){ if(S.bgOn) bgClear(false); });
   $$('#segRoiHalf button').forEach(function(b){
     b.addEventListener('click', function(){ setRoiHalf(b.getAttribute('data-h')); });
+  });
+  $$('#segSeat button').forEach(function(b){
+    b.addEventListener('click', function(){ setReelSeat(b.getAttribute('data-r')==='1'); });
   });
   $('#lbSave0').addEventListener('click', function(){ saveDir(0); });
   $('#lbSave90').addEventListener('click', function(){ saveDir(90); });
@@ -4467,6 +4841,7 @@ function syncSettingsUI(){
   $('#calibStoreTxt').textContent = scaleLabel();
   syncLiveUI();
   syncZoomUI();
+  syncSeatUI();
   syncSub();
   syncBtUI();
 }
@@ -4543,7 +4918,8 @@ function init(){
       analyze:function(src, cfg){
         var o = cfg||{};
         return analyzeFrame(src, src.width, src.height, {
-          orient:o.orient||S.orient, thr:o.thr||S.live.thr, pmm:o.pmm||pmmNow(), alignTol:o.alignTol||S.live.alignTolMm
+          orient:o.orient||S.orient, thr:o.thr||S.live.thr, pmm:o.pmm||pmmNow(), alignTol:o.alignTol||S.live.alignTolMm,
+          reelSeat:(o.reelSeat==null?!!S.live.reelSeat:!!o.reelSeat), btFlip:(o.btFlip==null?!!S.btFlip:!!o.btFlip)
         });
       },
       live:function(){ return { found:!!(S.liveRes&&S.liveRes.ok), mm:S.live.mm, alignMm:S.live.alignMm,
@@ -4553,6 +4929,13 @@ function init(){
         why:(function(){ var i=whyActive(); return i?i.cls:null; })(),
         whyTxt:$('#whyTxt')?$('#whyTxt').textContent:null,
         whyShown:$('#whyBar')?!$('#whyBar').classList.contains('hidden'):false,
+        seat: S.liveRes&&S.liveRes.reelSeat ? { on:!!S.liveRes.reelSeat.on, applied:!!S.liveRes.reelSeat.applied,
+              a0:S.liveRes.reelSeat.a0, a1:S.liveRes.reelSeat.a1, step:S.liveRes.reelSeat.step } : null,
+        protN: S.liveRes ? S.liveRes.protN : null,
+        kFirst: S.liveRes ? S.liveRes.kFirst : null, kLast: S.liveRes ? S.liveRes.kLast : null,
+        first: S.liveRes ? S.liveRes.first : null, last: S.liveRes ? S.liveRes.last : null,
+        det:{ maxdim:DET_MAXDIM, dw:S.liveRes?S.liveRes.dw:0, dh:S.liveRes?S.liveRes.dh:0,
+              pmmD:S.liveRes?S.liveRes.pmmD:null, half:S.liveRes?S.liveRes.halfUsed:null },
         quickOn:!!(quickThrOn()) } },
       bumpThr:function(d){ return bumpThr(d==null?10:d); },
       daily:function(){ return dailyLoad(); },
@@ -4567,6 +4950,7 @@ function init(){
         btn: $('#lbBgSave') ? $('#lbBgSave').textContent.trim() : null,
         chip: $('#bgChip') ? !$('#bgChip').classList.contains('hidden') : false }; },
       roiHalf:function(v){ return (v==null) ? roiHalfMm() : setRoiHalf(v, {silent:true}); },
+      reelSeat:function(v){ return (v==null) ? !!S.live.reelSeat : setReelSeat(v, {silent:true}); },
       runs:function(a){ var R=DET.runs; if(!R) return null; var i=(a==null?Math.round((DET.a0||0)+R.length/2):a)-(DET.a0||0);
         return { a:DET.a0+i, half:DET.half, th:DET.th, runs:R[i] }; },
       snap:function(){

@@ -87,14 +87,24 @@ details.sec table.mtab{margin-bottom:4px}
       <button data-jump="h-mode">② 모드</button>
       <button data-jump="h-conf">③ 설정</button>
       <button data-jump="h-fix">④ 문제해결</button>
-      <button data-jump="h-v27">✨ v2.7</button>
+      <button data-jump="h-v28">✨ v2.8</button>
+      <button data-jump="h-v27">v2.7</button>
       <button data-jump="h-v26">v2.6</button>
       <button data-jump="h-v25">v2.5</button>
     </div>
 
     <div class="quick">🤖 <b>자동</b> + <b>바닥저장</b> → 낚싯대 올리기 → <b>0° 저장</b> → 90° 돌려 <b>90° 저장</b> → 상단 <b>최종 OK / NG</b></div>
 
-    <h4 id="h-v27">✨ v2.7 — 완제품(릴시트·가이드 부착) 검사</h4>
+    <h4 id="h-v28">✨ v2.8 — 어두운·복잡한 배경(검은 기계) 대응</h4>
+    <table class="mtab">
+      <tr><td class="k">배경저장이 <b>양방향</b>으로</td><td>기억한 바닥과 <b>달라진 것</b>을 양쪽으로 봅니다. 어두워진 실루엣뿐 아니라 <b>조명 반사로 밝아진 부분(하이라이트)</b>도 낚싯대로 잡고, 밝기 차가 작아도 <b>색 차이</b>까지 함께 봅니다(검은 기계 앞 검은 낚싯대).</td></tr>
+      <tr><td class="k">어두운 구간 <b>국소 대비</b> 보조</td><td>화면의 상당 부분이 검은 기계처럼 어두우면 ‘주변 밝기’ 기준이 무너집니다. v2.8은 그런 <b>어두운 구간 안에서만</b> 좌우 3~5px 옆 밝기와 비교한 <b>국소 대비</b>(반사광 능선 · 실루엣 골)를 보조로 써서 기계 앞 구간도 이어 따라갑니다.</td></tr>
+      <tr><td class="k">기준 밝기 자동 보정</td><td>프레임 절반 이상이 어두운 물체면 기준 밝기를 <b>밝은 쪽(흰 벽) 기준</b>으로 자동 전환합니다. v2.7은 이때 문턱이 0 이하가 되어 아무것도 못 잡았습니다.</td></tr>
+      <tr><td class="k">긴 틈 메우기 <b>5~18열</b></td><td>기계 모서리 · 가이드 발처럼 낚싯대를 몇 열 가리는 구간은 <b>앞뒤 궤적의 기울기와 두께가 맞을 때만</b> 이어 붙입니다. 맞지 않으면 잇지 않으므로 <b>큰 휨을 작은 값으로 OK 내지 않습니다</b>. v2.7은 1~4열만 이었습니다.</td></tr>
+      <tr><td class="k">현장 권장</td><td>어두운 기계 앞에서도 검사하려면 <b>바닥저장(배경 기억)</b>을 켜고, 폰을 <b>낚싯대에 조금 더 가까이</b>(1px ≈ 0.7mm 이하) 대세요. 기계 앞 낚싯대의 밝기 차이는 가까이 볼수록 커집니다.</td></tr>
+    </table>
+
+    <h4 id="h-v27">v2.7 — 완제품(릴시트·가이드 부착) 검사</h4>
     <table class="mtab">
       <tr><td class="k">릴시트 구간 제외 <b>ON</b></td><td>완제품은 버트 쪽에 <b>릴시트·그립</b>이 두껍게 붙어 그 구간의 중심이 기준선에서 밀립니다. ON이면 <b>버트 끝 22%</b>가 실제로 두꺼울 때만 휨·중심선 계산에서 빼고 화면에 <b>회색 점선 ‘릴시트 제외’</b>로 표시합니다. ⚙ 설정 → <b>주변 물체 무시 · 인식 띠</b>에서 끄고 켤 수 있습니다.</td></tr>
       <tr><td class="k">가이드 발 돌출부</td><td>궤적 두께가 주변 추세의 <b>1.8배</b>로 튀는 한 군데(가이드 발·릴시트 잔여부)는 자동으로 최대 휨·기준선 계산에서 빠집니다. 화면에서는 회색 점선으로만 보입니다.</td></tr>
@@ -177,7 +187,7 @@ details.sec table.mtab{margin-bottom:4px}
     <table class="mtab">
       <tr><th style="width:38%">항목 (기본값)</th><th>설명</th></tr>
       <tr class="grp"><td colspan="2">🎯 주변 물체 무시 (v2.4)</td></tr>
-      <tr><td class="k">배경 기억 (빈 바닥)</td><td>지금 화면을 배경으로 저장/해제. 저장 중에는 <b>기억한 바닥과 달라진 어두운 것</b>만 낚싯대로 봅니다.</td></tr>
+      <tr><td class="k">배경 기억 (빈 바닥)</td><td>지금 화면을 배경으로 저장/해제. 저장 중에는 <b>기억한 바닥과 달라진 것</b>만 낚싯대로 봅니다. <b>v2.8</b>은 어두워진 것 + <b>밝아진 반사광</b> + <b>색 변화</b>를 함께 봅니다.</td></tr>
       <tr><td class="k">인식 띠 폭 <b>보통 ±8mm</b></td><td>좁게 ±6 / 보통 ±8 / 넓게 ±14. 기준선 주변 <b>이 띠 안만</b> 측정합니다. 낚싯대가 띠를 벗어날 때만 넓게.</td></tr>
       <tr class="grp"><td colspan="2">실시간 자동 검출</td></tr>
       <tr><td class="k">자동 검출 <b>ON</b> · 주기 <b>180ms</b></td><td>끄면 가이드만 표시. 값이 흔들리면 주기를 200~300ms로 올립니다.</td></tr>
@@ -209,7 +219,8 @@ details.sec table.mtab{margin-bottom:4px}
       <tr><td class="k">“낚싯대 인식 중…”만 뜸</td><td>민감도가 너무 높거나(그림자를 낚싯대로 오인) 바닥이 어두움 → 민감도 <b>55 → 40</b>, 밝은 흰 바닥, 폰을 수직으로</td></tr>
       <tr><td class="k">상단에 “대비 약함”이 뜸 (v2.5)</td><td>바닥과 낚싯대 밝기가 비슷함 → 옆의 <span class="kbd">민감도 +10</span>을 한 번 → 그래도 안 되면 흰 종이 위로</td></tr>
       <tr><td class="k">상단에 “너무 굵어 제외됨”이 뜸 (v2.5)</td><td>띠를 채운 그림자·손·거치대를 낚싯대로 보고 있음 → 띠 <b>좁게 ±6</b> · <b>바닥저장</b> 다시</td></tr>
-      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸</td><td>물건이 화면 20%보다 짧거나 <b>초릿대가 안 잡힘</b> → 폰을 조금 멀리 / 물건을 길게 잡기. v2.7은 해상도 1120px·1px 선 보강으로 가는 초릿대를 더 잡습니다. 그래도면 <b>민감도</b>를 5~10 낮추고 <b>흰 바닥</b>에서.</td></tr>
+      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸</td><td>물건이 화면 20%보다 짧거나 <b>초릿대가 안 잡힘</b> → 폰을 조금 멀리 / 물건을 길게 잡기. v2.7은 해상도 1120px·1px 선 보강으로 가는 초릿대를 더 잡고, <b>v2.8</b>은 어두운 기계 앞 구간도 국소 대비로 이어 잡습니다. 그래도면 <b>민감도</b>를 5~10 낮추고 <b>바닥저장</b>을 켜세요.</td></tr>
+      <tr><td class="k">검은 기계 앞에서 궤적이 끊김 (v2.8)</td><td>낚싯대와 기계의 밝기 차가 10 수준이라 사진 해상도로는 안 보임 → ① <span class="kbd">바닥저장</span>을 켜기 ② 폰을 <b>더 가까이</b>(1px ≈ 0.7mm 이하) ③ 그래도 끊기면 그 구간은 재지 않고 <b>작은 값으로 OK 내지 않습니다</b>(안전). 기계를 피해 바닥 쪽으로 옮겨 재세요.</td></tr>
       <tr><td class="k">릴시트 쪽에서 값이 크게 튐</td><td>버트 방향이 반대이거나 릴시트 제외가 꺼짐 → ⚙ 설정 <b>버트 / 팁</b> 확인(기본: 왼쪽·아래가 버트) · <b>릴시트 구간 제외 ON</b></td></tr>
       <tr><td class="k">상단에 “휨이 띠 밖으로 벗어남” (v2.5)</td><td>휨이 ±8mm를 넘어 궤적이 끊김 → 설정 인식 띠 <b>넓게 ±14</b> (이전 버전은 이런 경우 작은 값으로 잘못 OK가 나올 수 있었습니다)</td></tr>
       <tr><td class="k">값이 몇 mm씩 흔들림</td><td>손으로 들고 있거나 정렬이 안 맞음 → 거치대 고정 · <b>정렬 OK</b> 확인 · 검출 주기 <b>300ms</b></td></tr>
@@ -256,7 +267,7 @@ details.sec table.mtab{margin-bottom:4px}
     </details>
 
     <a class="pdfbtn" id="pdfBottom" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a><a class="pdfbtn alt" href="./">🎣 측정기 열기<span class="f">rod-checker</span></a>
-    <div class="sheet-note">v2.7 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    
   
 <div class="foot">v2.8 · 임시 사용 설명서 · 측정값은 폰 안에서만 계산되며 어디에도 전송되지 않습니다.</div>
 </main>

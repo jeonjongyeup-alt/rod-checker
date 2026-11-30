@@ -787,12 +787,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <button class="btn danger w100" id="btnWipe">저장된 설정 전부 지우기</button>
-    <div class="sheet-note">v2.7 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.8 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
 
 <div id="helpSheet" class="sheet hidden">
-  <div class="sheet-head"><b>📖 사용 설명서 <span class="ver">v2.7</span></b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
+  <div class="sheet-head"><b>📖 사용 설명서 <span class="ver">v2.8</span></b><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></div>
   <div class="sheet-body help">
 
     <a class="pdfbtn" id="pdfTop" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
@@ -804,14 +804,24 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <button data-jump="h-mode">② 모드</button>
       <button data-jump="h-conf">③ 설정</button>
       <button data-jump="h-fix">④ 문제해결</button>
-      <button data-jump="h-v27">✨ v2.7</button>
+      <button data-jump="h-v28">✨ v2.8</button>
+      <button data-jump="h-v27">v2.7</button>
       <button data-jump="h-v26">v2.6</button>
       <button data-jump="h-v25">v2.5</button>
     </div>
 
     <div class="quick">🤖 <b>자동</b> + <b>바닥저장</b> → 낚싯대 올리기 → <b>0° 저장</b> → 90° 돌려 <b>90° 저장</b> → 상단 <b>최종 OK / NG</b></div>
 
-    <h4 id="h-v27">✨ v2.7 — 완제품(릴시트·가이드 부착) 검사</h4>
+    <h4 id="h-v28">✨ v2.8 — 어두운·복잡한 배경(검은 기계) 대응</h4>
+    <table class="mtab">
+      <tr><td class="k">배경저장이 <b>양방향</b>으로</td><td>기억한 바닥과 <b>달라진 것</b>을 양쪽으로 봅니다. 어두워진 실루엣뿐 아니라 <b>조명 반사로 밝아진 부분(하이라이트)</b>도 낚싯대로 잡고, 밝기 차가 작아도 <b>색 차이</b>까지 함께 봅니다(검은 기계 앞 검은 낚싯대).</td></tr>
+      <tr><td class="k">어두운 구간 <b>국소 대비</b> 보조</td><td>화면의 상당 부분이 검은 기계처럼 어두우면 ‘주변 밝기’ 기준이 무너집니다. v2.8은 그런 <b>어두운 구간 안에서만</b> 좌우 3~5px 옆 밝기와 비교한 <b>국소 대비</b>(반사광 능선 · 실루엣 골)를 보조로 써서 기계 앞 구간도 이어 따라갑니다.</td></tr>
+      <tr><td class="k">기준 밝기 자동 보정</td><td>프레임 절반 이상이 어두운 물체면 기준 밝기를 <b>밝은 쪽(흰 벽) 기준</b>으로 자동 전환합니다. v2.7은 이때 문턱이 0 이하가 되어 아무것도 못 잡았습니다.</td></tr>
+      <tr><td class="k">긴 틈 메우기 <b>5~18열</b></td><td>기계 모서리 · 가이드 발처럼 낚싯대를 몇 열 가리는 구간은 <b>앞뒤 궤적의 기울기와 두께가 맞을 때만</b> 이어 붙입니다. 맞지 않으면 잇지 않으므로 <b>큰 휨을 작은 값으로 OK 내지 않습니다</b>. v2.7은 1~4열만 이었습니다.</td></tr>
+      <tr><td class="k">현장 권장</td><td>어두운 기계 앞에서도 검사하려면 <b>바닥저장(배경 기억)</b>을 켜고, 폰을 <b>낚싯대에 조금 더 가까이</b>(1px ≈ 0.7mm 이하) 대세요. 기계 앞 낚싯대의 밝기 차이는 가까이 볼수록 커집니다.</td></tr>
+    </table>
+
+    <h4 id="h-v27">v2.7 — 완제품(릴시트·가이드 부착) 검사</h4>
     <table class="mtab">
       <tr><td class="k">릴시트 구간 제외 <b>ON</b></td><td>완제품은 버트 쪽에 <b>릴시트·그립</b>이 두껍게 붙어 그 구간의 중심이 기준선에서 밀립니다. ON이면 <b>버트 끝 22%</b>가 실제로 두꺼울 때만 휨·중심선 계산에서 빼고 화면에 <b>회색 점선 ‘릴시트 제외’</b>로 표시합니다. ⚙ 설정 → <b>주변 물체 무시 · 인식 띠</b>에서 끄고 켤 수 있습니다.</td></tr>
       <tr><td class="k">가이드 발 돌출부</td><td>궤적 두께가 주변 추세의 <b>1.8배</b>로 튀는 한 군데(가이드 발·릴시트 잔여부)는 자동으로 최대 휨·기준선 계산에서 빠집니다. 화면에서는 회색 점선으로만 보입니다.</td></tr>
@@ -894,7 +904,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <table class="mtab">
       <tr><th style="width:38%">항목 (기본값)</th><th>설명</th></tr>
       <tr class="grp"><td colspan="2">🎯 주변 물체 무시 (v2.4)</td></tr>
-      <tr><td class="k">배경 기억 (빈 바닥)</td><td>지금 화면을 배경으로 저장/해제. 저장 중에는 <b>기억한 바닥과 달라진 어두운 것</b>만 낚싯대로 봅니다.</td></tr>
+      <tr><td class="k">배경 기억 (빈 바닥)</td><td>지금 화면을 배경으로 저장/해제. 저장 중에는 <b>기억한 바닥과 달라진 것</b>만 낚싯대로 봅니다. <b>v2.8</b>은 어두워진 것 + <b>밝아진 반사광</b> + <b>색 변화</b>를 함께 봅니다.</td></tr>
       <tr><td class="k">인식 띠 폭 <b>보통 ±8mm</b></td><td>좁게 ±6 / 보통 ±8 / 넓게 ±14. 기준선 주변 <b>이 띠 안만</b> 측정합니다. 낚싯대가 띠를 벗어날 때만 넓게.</td></tr>
       <tr class="grp"><td colspan="2">실시간 자동 검출</td></tr>
       <tr><td class="k">자동 검출 <b>ON</b> · 주기 <b>180ms</b></td><td>끄면 가이드만 표시. 값이 흔들리면 주기를 200~300ms로 올립니다.</td></tr>
@@ -926,7 +936,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <tr><td class="k">“낚싯대 인식 중…”만 뜸</td><td>민감도가 너무 높거나(그림자를 낚싯대로 오인) 바닥이 어두움 → 민감도 <b>55 → 40</b>, 밝은 흰 바닥, 폰을 수직으로</td></tr>
       <tr><td class="k">상단에 “대비 약함”이 뜸 (v2.5)</td><td>바닥과 낚싯대 밝기가 비슷함 → 옆의 <span class="kbd">민감도 +10</span>을 한 번 → 그래도 안 되면 흰 종이 위로</td></tr>
       <tr><td class="k">상단에 “너무 굵어 제외됨”이 뜸 (v2.5)</td><td>띠를 채운 그림자·손·거치대를 낚싯대로 보고 있음 → 띠 <b>좁게 ±6</b> · <b>바닥저장</b> 다시</td></tr>
-      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸</td><td>물건이 화면 20%보다 짧거나 <b>초릿대가 안 잡힘</b> → 폰을 조금 멀리 / 물건을 길게 잡기. v2.7은 해상도 1120px·1px 선 보강으로 가는 초릿대를 더 잡습니다. 그래도면 <b>민감도</b>를 5~10 낮추고 <b>흰 바닥</b>에서.</td></tr>
+      <tr><td class="k">상단에 “더 길게 대주세요”가 뜸</td><td>물건이 화면 20%보다 짧거나 <b>초릿대가 안 잡힘</b> → 폰을 조금 멀리 / 물건을 길게 잡기. v2.7은 해상도 1120px·1px 선 보강으로 가는 초릿대를 더 잡고, <b>v2.8</b>은 어두운 기계 앞 구간도 국소 대비로 이어 잡습니다. 그래도면 <b>민감도</b>를 5~10 낮추고 <b>바닥저장</b>을 켜세요.</td></tr>
+      <tr><td class="k">검은 기계 앞에서 궤적이 끊김 (v2.8)</td><td>낚싯대와 기계의 밝기 차가 10 수준이라 사진 해상도로는 안 보임 → ① <span class="kbd">바닥저장</span>을 켜기 ② 폰을 <b>더 가까이</b>(1px ≈ 0.7mm 이하) ③ 그래도 끊기면 그 구간은 재지 않고 <b>작은 값으로 OK 내지 않습니다</b>(안전). 기계를 피해 바닥 쪽으로 옮겨 재세요.</td></tr>
       <tr><td class="k">릴시트 쪽에서 값이 크게 튐</td><td>버트 방향이 반대이거나 릴시트 제외가 꺼짐 → ⚙ 설정 <b>버트 / 팁</b> 확인(기본: 왼쪽·아래가 버트) · <b>릴시트 구간 제외 ON</b></td></tr>
       <tr><td class="k">상단에 “휨이 띠 밖으로 벗어남” (v2.5)</td><td>휨이 ±8mm를 넘어 궤적이 끊김 → 설정 인식 띠 <b>넓게 ±14</b> (이전 버전은 이런 경우 작은 값으로 잘못 OK가 나올 수 있었습니다)</td></tr>
       <tr><td class="k">값이 몇 mm씩 흔들림</td><td>손으로 들고 있거나 정렬이 안 맞음 → 거치대 고정 · <b>정렬 OK</b> 확인 · 검출 주기 <b>300ms</b></td></tr>
@@ -973,7 +984,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </details>
 
     <a class="pdfbtn" id="pdfBottom" href="manual.pdf" target="_blank" rel="noopener">📄 PDF 원본 열기 / 저장<span class="f">manual.pdf</span></a>
-    <div class="sheet-note">v2.7 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
+    <div class="sheet-note">v2.8 · 오프라인 단일 파일 · 측정값은 폰 안에서만 계산됩니다.</div>
   </div>
 </div>
 
@@ -995,6 +1006,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 /* ============================================================
    낚싯대 직진도 측정기 · 단일 HTML / 오프라인
+   v2.8 : 어두운·복잡한 배경(검은 기계) 대응
+          + 배경저장 양방향 차이 검출 — 어두워짐뿐 아니라 조명 반사로 밝아진 부분·색 변화까지 후보로
+          + 어두운 구간 국소 대비(반사광 능선·실루엣 골) 보조 검출 — 검은 기계 앞에서 끊기지 않는다
+          + 기준 밝기 자동 보정 — 화면 절반 이상이 어두운 물체일 때 밝은 쪽(흰 벽) 기준으로 (문턱 0 이하 방지)
+          + 긴 틈 메우기 1~4열 → 5~18열 (앞뒤 기울기·두께가 맞을 때만 · 큰 휨 거짓 OK 방지 유지)
    v2.7 : 완제품(릴시트·가이드 부착) 검사 대응
           + 검출 해상도 640px → 1120px (긴 낚싯대에서 1px당 mm를 절반으로) · 인식 띠 최소폭 정리(±58mm → ±8~11mm 표시)
           + 1px 초릿대 보강 — 축 방향 연속성까지 확인해 1px 가는 선을 4열까지 이어서 따라간다
@@ -1104,7 +1120,7 @@ var S = {
     emaV:null, reason:null, lowSince:0,         /* v2.5: 프레임 안정화 · 실패 이유 · 대비약함 시작시각 */
     reelSeat:true                               /* v2.7: 버트 끝 22% 릴시트(손잡이) 구간 제외 */
   },
-  bg:{ lum:null, w:0, h:0, ts:0 },   /* v2.4: 빈 바닥 기억(배경 차분) */
+  bg:{ lum:null, rgb:null, w:0, h:0, ts:0 },   /* v2.4: 빈 바닥 기억(배경 차분) · v2.8: rgb 추가 */
   bgOn:false,
   roi:{ p1:null, p2:null, pts:[], mm:null, res:null, base:null, hist:[], track:true, snapped:false },
   liveRes:null
@@ -1997,6 +2013,7 @@ function analyzeFrame(src, srcW, srcH, cfg){
   for(var i=0,p=0;i<dw*dh;i++,p+=4){
     L[i] = (data[p]*77 + data[p+1]*151 + data[p+2]*28) >> 8;
   }
+  DET.rgb = data;          /* v2.8: 배경 기억과 색 차이를 볼 때 쓴다 */
   var kAxis = cfg.orient==='v' ? (dh/srcH) : (dw/srcW);
   return analyzeLum(L, dw, dh, kAxis, cfg, dw, dh);
 }
@@ -2033,16 +2050,32 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       for(var xx=0; xx<dw; xx+=stp){ hist[L[yy*dw+xx]]++; tot++; }
     }
     var want = tot*0.85, acc = 0;
+    var wantHi = tot*0.15, accHi = 0, hi = 255, hiSet = false;
     frameBgCache = 180;
-    for(var v=255;v>=0;v--){ acc += hist[v]; if(acc>=want){ frameBgCache = v; break; } }
+    for(var v=255;v>=0;v--){
+      acc += hist[v]; accHi += hist[v];
+      if(!hiSet && accHi >= wantHi){ hi = v; hiSet = true; }
+      if(acc>=want){ frameBgCache = v; break; }
+    }
+    /* v2.8: 화면의 상당 부분이 검은 기계처럼 어두운 물체면 아래쪽 기준(위에서 85%)이
+       믿을 수 없이 낮아져(예: 21) 문턱이 0 이하가 되고 아무것도 못 잡는다.
+       그럴 때는 밝은 쪽 기준(위에서 15% 지점, 곧 흰 벽)을 쓴다. */
+    if(frameBgCache < hi*0.6) frameBgCache = hi;
     return frameBgCache;
   }
 
   var bgCur = 200;
   /* ---------- v2.4: 배경 기억(배경 차분) ---------- */
-  var bgL = null, bgBias = 0;
-  if(cfg.getBg){ try{ bgL = cfg.getBg(dw, dh) || null; }catch(e){ bgL = null; } }
-  if(bgL && bgL.length !== dw*dh) bgL = null;
+  var bgL = null, bgBias = 0, bgRGB = null;
+  if(cfg.getBg){
+    try{
+      var gb = cfg.getBg(dw, dh);
+      /* v2.8: 예전엔 밝기 배열만 받았다 — 이제 색까지 받아 색 차이도 쓴다 */
+      if(gb){ bgL = gb.lum || gb; bgRGB = gb.rgb || null; }
+    }catch(e){ bgL = null; bgRGB = null; }
+  }
+  if(bgL && bgL.length !== dw*dh){ bgL = null; bgRGB = null; }
+  if(bgRGB && bgRGB.length !== dw*dh*3) bgRGB = null;
   if(bgL){
     /* 자동노출·색온도 드리프트 보정: 프레임 전체 밝기 중앙값 차이 */
     var hc = DET.histC || (DET.histC = new Uint32Array(256));
@@ -2061,11 +2094,28 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     bgBias = medOf(hc) - medOf(hb);
     if(bgBias < -70) bgBias = -70; else if(bgBias > 70) bgBias = 70;
   }
-  /* 신호값: '기준보다 얼마나 어두운가'(0~255). 배경 기억이 있으면 기억한 프레임 대비 */
+  /* v2.8: 배경 기억이 있으면 '달라진 정도'를 양방향으로 본다 —
+     어두워진 실루엣(낚싯대 본체)뿐 아니라 조명 반사로 밝아진 부분(하이라이트)도 후보가 된다.
+     밝기 차가 작아도 색이 다르면(검은 기계 앞 검은 낚싯대) 색 차이를 함께 쓴다.
+     배경 기억이 없으면 예전처럼 '주변 밝기보다 얼마나 어두운가'(0~255). */
   function sigAt(a,c){
-    var v = at(a,c);
+    var idx = isH ? c*dw+a : a*dw+c;
+    var v = L[idx];
     if(!bgL) return bgCur - v;
-    return (bgL[isH ? c*dw+a : a*dw+c] + bgBias) - v;
+    var ref = bgL[idx] + bgBias;
+    var d = ref - v;
+    if(d < 0) d = -d;
+    if(bgRGB && DET.rgb){
+      var p4 = idx*4, p3 = idx*3;
+      var dr = DET.rgb[p4]   - bgRGB[p3];
+      var dg = DET.rgb[p4+1] - bgRGB[p3+1];
+      var db = DET.rgb[p4+2] - bgRGB[p3+2];
+      if(dr<0) dr=-dr; if(dg<0) dg=-dg; if(db<0) db=-db;
+      var mx = dr>dg ? (dr>db?dr:db) : (dg>db?dg:db);
+      var cd = mx + (dr+dg+db-mx)*0.35;
+      if(cd*0.85 > d) d = cd*0.85;
+    }
+    return d;
   }
   var wMax = 14;      /* 핵심 폭 상한(px) — 낚싯대가 아니라 넓은 덩어리면 버린다 */
   /* v2.5: 왜 못 잡았는지 세는 카운터 — 스캔마다 0으로 되돌린다
@@ -2073,6 +2123,8 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
   var dbgSig = 0, dbgThick = 0, dbgClip = 0;
 
   var thinTh = 0;     /* v2.7: 1px 초가늘 선을 인정하는 문턱 (축 방향 연속성 확인과 같이 쓴다) */
+  var thLoc = 12;     /* v2.8: 국소 대비(능선·골) 문턱 */
+  var thLocCtx = 40;  /* v2.8: 국소 대비를 쓰는 '어두운 구간' 판정 폭 */
   /* v2.7: 축 방향 이웃 열에서 같은 자리가 어두운지 — 1px 선은 이어져야 진짜 선이다 */
   function axisCont(a, c){
     var cc = Math.round(c);
@@ -2084,77 +2136,112 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     }
     return false;
   }
-  function runsAt(a, half, th){
+  /* v2.8: 축 방향 연속성 — 국소 대비용 */
+  function axisContLoc(a, c){
+    var cc = Math.round(c);
+    for(var dd=-2;dd<=2;dd++){
+      if(dd===0) continue;
+      var aa = a+dd;
+      if(aa < a0 || aa > a1) continue;
+      if(locSig(aa, cc) >= thLoc) return true;
+    }
+    return false;
+  }
+  /* ---------- v2.8: 국소 대비(능선·골) 신호 ----------
+     흰 벽 앞에서는 전역 기준(주변 밝기 - 픽셀)으로 낚싯대가 잘 잡히지만,
+     검은 기계 앞에서는 기계 전체가 '하나의 어두운 덩어리'가 되어 낚싯대의 작은 변화가 묻힌다.
+     그런 어두운 구간에서만, 좌우 3~5px 옆의 밝기를 바탕으로 본 상대 대비를 보조로 쓴다.
+     · 어두운 골(dip)  : 낚싯대 실루엣이 주변 기계보다 어두운 경우
+     · 밝은 능선(ridge): 조명 반사로 낚싯대 한쪽 면이 주변 기계보다 밝은 경우 */
+  function sideMed(a, c, dir){
+    var s3 = [], k, cc;
+    for(k=3;k<=5;k++){ cc = c + dir*k; if(cc<0 || cc>=nCross) continue; s3.push(at(a,cc)); }
+    if(!s3.length) return at(a,c);
+    s3.sort(function(x,y){ return x-y; });
+    return s3[s3.length>>1];
+  }
+  function locSig(a, c){
+    var v = at(a,c);
+    var l1 = sideMed(a,c,-1), l2 = sideMed(a,c,1);
+    var base = (l1+l2)*0.5;
+    /* 바탕이 밝은 곳(흰 벽·회색 바닥)에서는 쓰지 않는다 — 거긴 전역 검출로 충분하고,
+       국소 대비를 허용하면 바닥 무늬·그림자 경계가 후보로 늘어난다 */
+    if(base > bgCur - thLocCtx) return 0;
+    var dip = base - v;
+    var rid = v - (l1<l2 ? l1 : l2);
+    var s = dip > rid ? dip : rid;
+    return s > 0 ? s : 0;
+  }
+  /* ---------- 후보 덩어리 뽑기 (전역 · 국소 공용) ----------
+     sg(c) = 그 자리의 신호, axf(a,c) = 축 방향 연속성 확인, maxWid = 허용 폭(px) */
+  function runsGen(a, half, th, sg, axf, faintTh, maxWid, cntDbg){
     var c0 = Math.max(0, Math.round(cen-half)), c1 = Math.min(nCross-1, Math.round(cen+half));
     var c, anyStrong = false;
-    for(c=c0;c<=c1;c++){ if(sigAt(a,c) > th){ F[c]=1; anyStrong=true; } else F[c]=0; }
+    for(c=c0;c<=c1;c++){ if(sg(c) > th){ F[c]=1; anyStrong=true; } else F[c]=0; }
     /* v2.7: 이 열에 뚜렷한 후보가 없을 때만 문턱을 조금 낮춰 '약한 대비의 가는 선'을 한 번 더 본다
        (긴 낚싯대의 1mm 초릿대는 반 픽셀이라 뚜렷한 후보로 안 잡힌다) */
     var faint = false;
-    if(!anyStrong){
-      for(c=c0;c<=c1;c++){ if(sigAt(a,c) > thinTh){ F[c]=1; faint=true; } else F[c]=0; }
+    if(!anyStrong && faintTh > 0){
+      for(c=c0;c<=c1;c++){ if(sg(c) > faintTh){ F[c]=1; faint=true; } else F[c]=0; }
     }
     for(c=c0+1;c<c1;c++){ if(!F[c] && F[c-1] && F[c+1]) F[c]=2; }   /* 1px 틈 메우기 */
+    var wLim = Math.min(wMax, maxWid > 0 ? maxWid : 999);
     var out = [];
     var i = c0;
     while(i<=c1){
       if(F[i]){
         var j=i;
         while(j<=c1 && F[j]) j++;
-        /* v2.7: 1px 폭도 받는다 — 단, 대비가 thinTh 이상이고 축 방향으로 이어질 때만
-           (긴 낚싯대의 1~1.5mm 초릿대는 640px 검출에서 0.4px로 사라졌고, 2px 조건에도 걸렸다) */
         if(j-i>=1){
-          /* 가장 어두운 '심' 구간(연속)만으로 무게중심을 잡는다 →
+          /* 가장 강한 '심' 구간(연속)만으로 무게중심을 잡는다 →
              회색 V블록·고정 그림자·넓은 물체가 붙어 있어도 낚싯대 중심이 유지된다 */
           var smax=1, q;
-          for(q=i;q<j;q++){ var s0=sigAt(a,q); if(s0>smax) smax=s0; }
+          for(q=i;q<j;q++){ var s0=sg(q); if(s0>smax) smax=s0; }
           var cth = smax*0.58;
-          /* v2.7: 길이로 비교한다 — 예전 (cj-ci) > (bj-bi) 는 '1px 심'을 못 담았다(0 > 0 거짓).
-             그래서 1px 폭 초릿대는 coreW=0 으로 버려졌다. */
           var bi=-1, bj=-2, ci=-1, cj=-2;
           for(q=i;q<j;q++){
-            if(sigAt(a,q) >= cth){ if(ci<0) ci=q; cj=q; }
+            if(sg(q) >= cth){ if(ci<0) ci=q; cj=q; }
             else { if(ci>=0 && (cj-ci+1) > (bj-bi+1)){ bi=ci; bj=cj; } ci=-1; }
           }
           if(ci>=0 && (cj-ci+1) > (bj-bi+1)){ bi=ci; bj=cj; }
           var coreW = (bi<0) ? 0 : (bj-bi+1);
           /* v2.4: 띠 끝에 걸친 덩어리는 띠 밖으로 이어지는 주변 물체 — 낚싯대가 아니다 */
           var clipped = (i<=c0) || (j-1>=c1);
-          /* v2.4 굵기 필터: 핵심이 낚싯대보다 넓으면(그림자·테이블·손) 버린다 */
           /* v2.7: 낮춘 문턱으로 잡힌 후보는 '가는 선(3px 이하) + 축 방향 연속'일 때만 인정한다 */
           var ccx = (bi<0 ? (i+j-1)/2 : (bi+bj)/2);
-          var thinOk = faint ? ((j-i) <= 3 && smax >= thinTh && axisCont(a, ccx))
-                             : ((j-i >= 2) || (smax >= thinTh && axisCont(a, ccx)));
+          var fth = faintTh > 0 ? faintTh : thinTh;
+          var thinOk = faint ? ((j-i) <= 3 && smax >= fth && axf(a, ccx))
+                             : ((j-i >= 2) || (smax >= fth && axf(a, ccx)));
           /* v2.7: 기준선 한가운데를 덮는 '아주 굵은' 덩어리는 낚싯대 손잡이(릴시트)일 수 있다.
-             예전에는 wMax를 넘으면 무조건 버려서, 완제품은 손잡이에서 궤적이 끊겼다.
              가운데에 붙어 있으면 두께만 크게 적고 후보로 남긴다(휨은 그 구간을 빼고 잰다). */
           var midRun = (i+j-1)/2;
           var centered = Math.abs(midRun - cen) <= Math.max(2, half*0.45);
-          var thickOk = (coreW > wMax) && centered &&
+          var thickOk = (coreW > wLim) && centered &&
                         (!clipped || ((i<=c0) && (j-1>=c1)));
-          if(coreW > 0 && ((coreW <= wMax && !clipped && thinOk) || thickOk)){
-            if(!(coreW <= wMax && !clipped && thinOk)) dbgThick++;   /* 굵은 후보 — 궤적을 '시작'할 수는 없다 */
-            else dbgSig++;
+          if(coreW > 0 && ((coreW <= wLim && !clipped && thinOk) || thickOk)){
+            if(cntDbg){
+              if(!(coreW <= wLim && !clipped && thinOk)) dbgThick++;   /* 굵은 후보 — 궤적을 '시작'할 수는 없다 */
+              else dbgSig++;
+            }
             var w2=0, sw2=0;
-            /* v2.7: 가는 선(3px 이하)은 어깨 픽셀까지 넣어 무게중심을 낸다 —
-               심(0.58)만 쓰면 1px 선의 중심이 정수 픽셀에 붙어 ±0.5px씩 튄다(휨이 작게 나오는 원인) */
+            /* v2.7: 가는 선(3px 이하)은 어깨 픽셀까지 넣어 무게중심을 낸다 — 심(0.58)만 쓰면
+               1px 선의 중심이 정수 픽셀에 붙어 ±0.5px씩 튄다(휨이 작게 나오는 원인) */
             var wth = ((j-i) <= 3) ? smax*0.25 : cth;
             for(q=i;q<j;q++){
-              var sg2 = sigAt(a,q);
+              var sg2 = sg(q);
               if(sg2 < wth) continue;
               var ww = sg2 - wth; if(ww<1) ww=1;
               w2 += ww; sw2 += q*ww;
             }
-            var cc = w2>0 ? sw2/w2 : (i+j-1)/2;
+            var cc = ((j-i) <= 4) ? (i+j-1)/2 : (w2>0 ? sw2/w2 : (i+j-1)/2);
             /* t = 두께(px). v2.7: 릴시트·돌출부 판정에 쓴다 */
             out.push({ c:cc, w:smax, len:j-i, core:coreW, t:coreW,
-                       thick:((coreW <= wMax && !clipped && thinOk) ? 0 : 1) });
+                       thick:((coreW <= wLim && !clipped && thinOk) ? 0 : 1) });
           } else if(!thinOk){
             /* 1px 잡음 — 축 방향으로 이어지지 않는다 */
-          } else if(coreW > wMax || ((i<=c0) && (j-1>=c1))){
-            dbgThick++;             /* v2.5: 굵은 덩어리 / 띠를 꽉 채운 물체 */
-          } else {
-            dbgClip++;              /* v2.5: 띠 한쪽 끝에 걸친 가느다란 것 — 띠 밖으로 나가는 중일 수 있다 */
+          } else if(cntDbg){
+            if(coreW > wLim || ((i<=c0) && (j-1>=c1))) dbgThick++;  /* v2.5: 굵은 덩어리 / 띠를 꽉 채운 물체 */
+            else dbgClip++;                                         /* v2.5: 띠 끝에 걸친 가느다란 것 */
           }
         }
         i=j;
@@ -2162,7 +2249,14 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     }
     return out;
   }
-
+  function runsAt(a, half, th){
+    return runsGen(a, half, th, function(c){ return sigAt(a,c); }, axisCont, thinTh, 0, true);
+  }
+  /* v2.8: 국소 대비 후보 — 가는 선(3px 이하)만, 어두운 구간에서만 */
+  function locRunsAt(a, half, th){
+    return runsGen(a, half, th, function(c){ return locSig(a,c); }, axisContLoc,
+                   Math.max(6, Math.round(th*0.7)), 5, false);
+  }
   /* v2.5: 인식 실패 이유 누적 — 좁게/넓게 두 번 시도해도 더 많은 정보를 주는 이유를 남긴다
      우선순위: short > thick > low_contrast  (잡힌 픽셀이 있으면 '짧음'이 가장 구체적) */
   var missCode = null;
@@ -2188,7 +2282,7 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     wMax = Math.max(10, Math.round(Math.min(half*0.85, 10*Math.max(pmmD,0.6))));
     var th;
     if(bgL){
-      /* 배경 기억: '기억한 바닥보다 이만큼 어두워진' 픽셀만 새 물체 */
+      /* 배경 기억: '기억한 바닥과 달라진 정도'(양방향)가 이만큼이면 새 물체 */
       th = Math.max(10, Math.round(thr*0.5));
     } else {
       /* 주변 밝기 기준: 신호(어두움) = bg - v,  휘도 문턱은 v2.3과 동일하게 v < max(24, bg-thr) */
@@ -2197,6 +2291,9 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
     }
     dbgSig = 0; dbgThick = 0; dbgClip = 0;
     thinTh = Math.max(10, Math.round(th*0.6));   /* v2.7: 1px 선 보강 문턱 */
+    /* v2.8: 국소 대비(검은 기계 앞 반사광·실루엣) 문턱 — 어두운 구간에서만 쓴다 */
+    thLoc = Math.max(7, Math.round(th*0.16));
+    thLocCtx = Math.max(16, th);      /* 국소 검출은 '전역 기준으로도 어두운 덩어리 안'에서만 */
     /* 궤적 끝 바로 바깥(1~2열)에 같은 물체가 이어지는지 — 띠 밖으로 나가는 중인지 판별 */
     function sigBeyond(a1x, a2x){
       var cols = [a1x-1, a1x-2, a2x+1, a2x+2];
@@ -2234,34 +2331,131 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       }
       return best;
     }
-    /* 한 점에서 시작해 좌우로 이어지는 궤적 — 끊어지면 멈춘다 */
+    /* 한 점에서 시작해 좌우로 이어지는 궤적 — 끊어지면 멈춘다.
+       v2.8: ① 어두운 구간(검은 기계 앞)은 국소 대비 보조 채널(반사광 능선·실루엣 골)로 이어 본다
+             ② 앞뒤 궤적의 기울기·두께가 맞으면 5~18열짜리 긴 끊김도 이어 붙인다(기계 모서리·가이드 발) */
+    var BRIDGE_MAX = 18;
     function traceFrom(seedI){
       var t2 = new Float32Array(n); t2.fill(NaN);
       var t4 = new Float32Array(n);   /* v2.7: 열마다 고른 덩어리의 두께(px) */
       t4.fill(0);
-      var out = { pos:t2, thk:t4, cnt:0 };
+      var tb = new Uint8Array(n);     /* v2.8: 1 = 틈 메우기로 그은 열(실제로 재지 않은 자리) */
+      var out = { pos:t2, thk:t4, brg:tb, cnt:0, bridgeN:0 };
       if(seedI<0 || seedI>=n) return out;
       var b = pickBest(colRuns[seedI], null, 0, true, false);
       if(!b) return out;
       t2[seedI] = b.c; t4[seedI] = b.t || 0;
-      var prev = b.c, q, rr, c1, miss = 0;
-      for(q=seedI+1;q<n;q++){
-        rr = colRuns[q];
-        c1 = pickBest(rr, prev, 4, false, true);
-        if(!c1) c1 = pickBest(rr, prev, 12, false, true);
-        if(!c1){ if(++miss <= 4) continue; break; }   /* v2.7: 1~4열 틈은 건너뛴다 (초릿대가 한두 열 비는 경우) */
-        miss = 0;
-        t2[q] = c1.c; t4[q] = c1.t || 0; prev = c1.c;
+      var got = 1, bridgeBudget = Math.max(24, Math.round(n*0.30));
+      var locCache = new Array(n);
+      function locRuns(q){
+        var v = locCache[q];
+        if(v === undefined){ v = locRunsAt(q+a0, half, thLoc); locCache[q] = v; }
+        return v;
       }
-      prev = b.c; miss = 0;
-      for(q=seedI-1;q>=0;q--){
-        rr = colRuns[q];
-        c1 = pickBest(rr, prev, 4, false, true);
-        if(!c1) c1 = pickBest(rr, prev, 12, false, true);
-        if(!c1){ if(++miss <= 4) continue; break; }
-        miss = 0;
-        t2[q] = c1.c; t4[q] = c1.t || 0; prev = c1.c;
+      function pickNear(rs, pred, tol){
+        if(!rs || !rs.length) return null;
+        var best=null, bd=tol;
+        for(var q2=0;q2<rs.length;q2++){
+          var r=rs[q2];
+          if(r.thick) continue;                     /* 굵은 덩어리로는 잇지 않는다 */
+          var d=Math.abs(r.c-pred);
+          if(d<=bd){ bd=d; best=r; }
+        }
+        return best;
       }
+      /* 최근 10점으로 본 국소 기울기(px/열) — 기울기가 크면 낚싯대가 비스듬한 것이므로 잇지 않는다 */
+      function slopeNear(q, dir){
+        var xs=[], ys=[], j, c=0;
+        for(j=1;j<=30 && c<10;j++){
+          var ix = q + dir*j;
+          if(ix<0 || ix>=n) break;
+          if(!isNaN(t2[ix])){ xs.push(ix); ys.push(t2[ix]); c++; }
+        }
+        if(xs.length < 3) return 0;
+        var nn=xs.length, sx=0, sy=0, sxx=0, sxy=0;
+        for(var k=0;k<nn;k++){ sx+=xs[k]; sy+=ys[k]; sxx+=xs[k]*xs[k]; sxy+=xs[k]*ys[k]; }
+        var den = nn*sxx - sx*sx;
+        if(Math.abs(den) < 1e-9) return 0;
+        var bb = (nn*sxy - sx*sy)/den;
+        return Math.abs(bb) > 0.55 ? (bb>0?0.55:-0.55) : bb;
+      }
+      function thickNear(q, dir){
+        var s=[], j;
+        for(j=1;j<=30 && s.length<8;j++){
+          var ix=q+dir*j;
+          if(ix<0||ix>=n) break;
+          if(t4[ix] > 0) s.push(t4[ix]);
+        }
+        return s.length ? (median(s) || 0) : 0;
+      }
+      /* 긴 끊김 하나를 이어 붙일 수 있으면 {q,c,t,gap} 를 돌려준다 */
+      function tryBridge(q, dir){
+        if(out.bridgeN > bridgeBudget) return null;
+        var L2 = q - dir;
+        while(L2>=0 && L2<n && isNaN(t2[L2])) L2 -= dir;
+        if(L2<0 || L2>=n) return null;
+        var prevC = t2[L2];
+        var sl = slopeNear(L2, dir);
+        var tk = thickNear(L2, dir) || t4[L2] || 0;
+        for(var g=5; g<=BRIDGE_MAX; g++){
+          var q2 = L2 + dir*g;
+          if(q2<0 || q2>=n) break;
+          var pred = prevC + sl*g;
+          var cand = pickNear(colRuns[q2], pred, 1.1 + g*0.22);
+          if(!cand) cand = pickNear(locRuns(q2), pred, 1.1 + g*0.22);
+          if(!cand) continue;
+          /* 두께가 앞뒤로 맞아야 한다 — 릴시트·넓은 판을 끌어오지 않게 */
+          if(tk > 0 && cand.t > 0 && Math.abs(cand.t-tk) > Math.max(1.8, tk*0.9)) continue;
+          /* 건너뛴 뒤에도 이어지는지 2~3열 더 확인 — 한 점만 맞는 덩어리는 잇지 않는다 */
+          var avail = dir>0 ? (n-1-q2) : q2;
+          var need = Math.min(3, avail), ok2 = 0;
+          for(var j=1;j<=need;j++){
+            var q3 = q2 + dir*j;
+            var c3 = pickNear(colRuns[q3], pred + sl*j, 2.2);
+            if(!c3) c3 = pickNear(locRuns(q3), pred + sl*j, 2.2);
+            if(c3) ok2++;
+          }
+          if(need >= 2 && ok2 < 2) continue;
+          return { q:q2, c:cand.c, t:cand.t||0, gap:g };
+        }
+        return null;
+      }
+      function walk(q0, dir){
+        var prev = t2[q0], miss = 0, q, rr, c1;
+        for(q=q0+dir; q>=0 && q<n; q+=dir){
+          rr = colRuns[q];
+          c1 = pickBest(rr, prev, 4, false, true);
+          if(!c1) c1 = pickBest(rr, prev, 12, false, true);
+          if(!c1){
+            c1 = pickBest(locRuns(q), prev, 4, false, true);
+          } else if(c1.thick){
+            /* 굵은 덩어리(기계 그림자·판)보다 바로 옆의 가는 선이 가까우면 그쪽을 따른다 */
+            var alt = pickBest(locRuns(q), prev, 4, false, true);
+            if(alt && Math.abs(alt.c-prev) < Math.abs(c1.c-prev) - 0.5) c1 = alt;
+          }
+          if(c1){
+            t2[q] = c1.c; t4[q] = c1.t || 0; prev = c1.c; got++; miss = 0;
+            continue;
+          }
+          if(miss === 0 && got >= 6){
+            var br = tryBridge(q, dir);
+            if(br){
+              for(var k=1;k<br.gap;k++){
+                var qq = q + dir*(k-1);
+                if(qq>=0 && qq<n){ t2[qq] = prev + (br.c-prev)*k/br.gap; tb[qq]=1; got++; }
+              }
+              t2[br.q] = br.c; t4[br.q] = br.t||0; prev = br.c;
+              out.bridgeN += br.gap; miss = 0; q = br.q;
+              continue;
+            }
+          }
+          if(++miss <= 4) continue;   /* v2.7: 1~4열 틈은 건너뛴다 (초릿대가 한두 열 비는 경우) */
+          break;
+        }
+      }
+      walk(seedI, +1);
+      walk(seedI, -1);
+      out.cnt = got;
       return out;
     }
     function countOf(t2){
@@ -2628,6 +2822,8 @@ function analyzeLum(L, dw, dh, kAxis, cfg){
       sat: sat,
       /* v2.7: 릴시트·돌출부 제외 정보 */
       reelSeat: seat, protN: protN, kFirst: kFirst, kLast: kLast,
+      /* v2.8: 틈 메우기(이어 붙인 열 수) · 양방향 배경 차분 여부 */
+      bridgeN: tr.bridgeN || 0, bidi: !!bgL,
       pmmD: pmmD
     };
   }
@@ -2659,7 +2855,7 @@ function detDims(w,h){
 function bgGet(dw, dh){
   if(!S.bgOn || !S.bg || !S.bg.lum) return null;
   if(S.bg.w!==dw || S.bg.h!==dh) return null;
-  return S.bg.lum;
+  return S.bg;          /* v2.8: lum + rgb 를 함께 넘긴다(색 차이 검출) */
 }
 /* 지금 화면(빈 거치대)을 기억해 둔다 — 이후엔 '기억한 바닥과 달라진 어둠'만 낚싯대로 본다 */
 function bgCapture(src, w, h){
@@ -2672,14 +2868,18 @@ function bgCapture(src, w, h){
   var d;
   try{ d = g.getImageData(0,0,D.dw,D.dh).data; }catch(e){ return false; }
   var lum = new Uint8Array(D.dw*D.dh);
-  for(var i=0,p=0;i<lum.length;i++,p+=4) lum[i] = (d[p]*77 + d[p+1]*151 + d[p+2]*28) >> 8;
-  S.bg = { lum:lum, w:D.dw, h:D.dh, ts:Date.now(), srcW:w, srcH:h };
+  var rgb = new Uint8Array(D.dw*D.dh*3);   /* v2.8: 색 차이 검출용 */
+  for(var i=0,p=0;i<lum.length;i++,p+=4){
+    lum[i] = (d[p]*77 + d[p+1]*151 + d[p+2]*28) >> 8;
+    rgb[i*3] = d[p]; rgb[i*3+1] = d[p+1]; rgb[i*3+2] = d[p+2];
+  }
+  S.bg = { lum:lum, rgb:rgb, w:D.dw, h:D.dh, ts:Date.now(), srcW:w, srcH:h };
   S.bgOn = true;
   return true;
 }
 function bgClear(silent, msg){
   S.bgOn = false;
-  S.bg = { lum:null, w:0, h:0, ts:0 };
+  S.bg = { lum:null, rgb:null, w:0, h:0, ts:0 };
   S.live.hist.length = 0; S.live.histA.length = 0;
   if(S.mode==='live') { S.live.lastRun = 0; }
   render(); updateLiveHud(); syncBgUI();

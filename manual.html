@@ -98,6 +98,9 @@ details.sec table.mtab{margin-bottom:4px}
 #pinLock .lock-note{font-size:10.5px;color:var(--dim2);text-align:center;max-width:300px;line-height:1.55}
 @keyframes lockShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 #pinLock.shake{animation:lockShake .42s cubic-bezier(.36,.07,.19,.97)}
+/* 잠금 중에는 본문을 가리고 스크롤을 막습니다 */
+html.rsc-locked,html.rsc-locked body{overflow:hidden}
+html.rsc-locked main{visibility:hidden}
 @media (max-height:640px){#pinLock{gap:11px}#pinLock .lock-mark{width:44px;height:44px;font-size:20px;border-radius:13px}#pinLock .keypad button{height:46px}}
 </style>
 </head>
@@ -398,9 +401,10 @@ details.sec table.mtab{margin-bottom:4px}
   }
   function say(t, err){ msg.textContent=t; msg.className='pin-msg'+(err?' err':''); }
   function authed(){ try{ return sessionStorage.getItem(LOCK_AUTH)==='1'; }catch(e){ return false; } }
-  function show(){ box.classList.remove('gone'); box.removeAttribute('aria-hidden'); }
+  function show(){ document.documentElement.classList.add('rsc-locked'); box.classList.remove('gone'); box.removeAttribute('aria-hidden'); }
   function hide(){
     box.classList.add('gone'); box.setAttribute('aria-hidden','true');
+    document.documentElement.classList.remove('rsc-locked');
     try{ document.querySelector('main h1').setAttribute('tabindex','-1'); document.querySelector('main h1').focus({preventScroll:true}); }catch(e){}
   }
 

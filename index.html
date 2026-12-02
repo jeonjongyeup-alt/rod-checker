@@ -487,6 +487,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #pinLock .lock-note{font-size:10.5px;color:var(--dim2);text-align:center;max-width:300px;line-height:1.55}
 @keyframes lockShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 #pinLock.shake{animation:lockShake .42s cubic-bezier(.36,.07,.19,.97)}
+/* 잠금 중에는 본문을 가리고 스크롤을 막습니다 */
+html.rsc-locked,html.rsc-locked body{overflow:hidden}
+html.rsc-locked #app{visibility:hidden}
 @media (max-height:640px){
   #pinLock{gap:11px}
   #pinLock .lock-mark{width:44px;height:44px;font-size:20px;border-radius:13px}
@@ -5317,12 +5320,14 @@ function lockShow(){
   var el=lockBox(); if(!el) return;
   lockPin=''; lockBusy=false; lockPaint();
   lockMsg('4자리 입장 번호를 입력하세요', false);
+  document.documentElement.classList.add('rsc-locked');
   el.classList.remove('gone'); el.removeAttribute('aria-hidden');
   try{ document.querySelector('#keypad button[data-key="1"]').focus({preventScroll:true}); }catch(e){}
 }
 function lockHide(){
   var el=lockBox(); if(!el) return;
   el.classList.add('gone'); el.setAttribute('aria-hidden','true');
+  document.documentElement.classList.remove('rsc-locked');
 }
 function startApp(){
   if(lockStarted) return;

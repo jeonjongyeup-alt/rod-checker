@@ -458,7 +458,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .tb-title{font-size:12.5px}
 }
 
-/* ---------- v2.9 잠금 화면 (4자리 PIN) ---------- */
+/* ---------- 잠금 화면 (4자리 PIN) ---------- */
 #pinLock{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;
   padding:calc(18px + var(--sat)) 20px calc(18px + var(--sab));overflow:auto;
   background:radial-gradient(1100px 560px at 50% -10%,rgba(55,162,255,.16),transparent 60%),
@@ -5247,7 +5247,7 @@ function init(){
   }
 }
 /* ------------------------------------------------------------------ *
- * v2.9 잠금 게이트 — 4자리 PIN 을 넣어야 측정기(카메라·분석)가 시작됩니다.
+ * 잠금 게이트 — 4자리 PIN 을 넣어야 측정기(카메라·분석)가 시작됩니다.
  *   · PIN 평문은 두지 않고 SHA-256 해시만 비교합니다 (crypto.subtle 없는 환경에서도 동작).
  *   · 인증 상태는 sessionStorage (탭을 닫으면 다시 잠김). 저장이 막힌 환경(파일 직접 열기 등)에서는
  *     매번 다시 물어보는 쪽으로 실패합니다.

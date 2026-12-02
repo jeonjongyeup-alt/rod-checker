@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="직진도 설명서">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>낚싯대 직진도 측정기 사용 설명서 v2.8</title>
 <style>
 :root{--bg:#0a0d14;--line:#1d2940;--line2:#2a3a57;--txt:#e9eefb;--dim:#8b9cbb}
@@ -67,9 +68,70 @@ details.sec[open]>summary::after{transform:rotate(180deg)}
 details.sec .sec-body{padding:0 10px 8px}
 details.sec table.mtab{margin-bottom:4px}
 .foot{font-size:10px;line-height:1.6;color:#6b7c99;border-top:1px solid var(--line);margin-top:14px;padding-top:10px;text-align:center}
+/* ---------- 잠금 화면 (4자리 PIN · 측정기와 동일) ---------- */
+#pinLock{--acc:#37a2ff;--bad:#ff5468;--dim2:#6b7c99;
+  position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;
+  padding:calc(18px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));overflow:auto;
+  background:radial-gradient(1100px 560px at 50% -10%,rgba(55,162,255,.16),transparent 60%),
+             radial-gradient(700px 480px at 100% 110%,rgba(30,224,123,.08),transparent 60%),var(--bg);
+  transition:opacity .26s ease,visibility .26s ease}
+#pinLock.gone{opacity:0;visibility:hidden;pointer-events:none}
+#pinLock .lock-brand{display:flex;flex-direction:column;align-items:center;gap:5px}
+#pinLock .lock-mark{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(150deg,#123048,#0b1524);border:1px solid var(--line2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.4)}
+#pinLock .lock-title{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+#pinLock .lock-sub{font-size:11.5px;color:var(--dim)}
+#pinLock .pin-dots{display:flex;gap:16px;margin:2px 0}
+#pinLock .pin-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line2);background:transparent;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease}
+#pinLock .pin-dots i.on{background:var(--acc);border-color:var(--acc);transform:scale(1.12)}
+#pinLock .pin-msg{height:16px;font-size:11.5px;color:var(--dim)}
+#pinLock .pin-msg.err{color:var(--bad)}
+#pinLock .keypad{display:grid;grid-template-columns:repeat(3,66px);gap:11px}
+#pinLock .keypad button{height:52px;border-radius:14px;font-size:20px;font-weight:600;color:var(--txt);
+  background:#0c111b;border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  transition:transform .08s ease,background .12s ease,border-color .12s ease;user-select:none}
+#pinLock .keypad button:active{transform:scale(.94);background:#16202f;border-color:var(--acc)}
+#pinLock .keypad button.fn{font-size:15px;color:var(--dim)}
+#pinLock .keypad button.blank{visibility:hidden}
+#pinLock .lock-note{font-size:10.5px;color:var(--dim2);text-align:center;max-width:300px;line-height:1.55}
+@keyframes lockShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+#pinLock.shake{animation:lockShake .42s cubic-bezier(.36,.07,.19,.97)}
+@media (max-height:640px){#pinLock{gap:11px}#pinLock .lock-mark{width:44px;height:44px;font-size:20px;border-radius:13px}#pinLock .keypad button{height:46px}}
 </style>
 </head>
 <body>
+<!-- ============================ 잠금 화면 (4자리 PIN) ============================ -->
+<div id="pinLock" role="dialog" aria-modal="true" aria-label="입장 번호 입력">
+  <div class="lock-brand">
+    <div class="lock-mark" aria-hidden="true">📖</div>
+    <div class="lock-title">낚싯대 직진도 측정기 설명서</div>
+    <div class="lock-sub">4자리 입장 번호를 입력하세요</div>
+  </div>
+
+  <div class="pin-dots" id="pinDots" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+  </div>
+  <div class="pin-msg" id="pinMsg" role="status" aria-live="polite">4자리 입장 번호를 입력하세요</div>
+
+  <div class="keypad" id="keypad">
+    <button type="button" data-key="1">1</button>
+    <button type="button" data-key="2">2</button>
+    <button type="button" data-key="3">3</button>
+    <button type="button" data-key="4">4</button>
+    <button type="button" data-key="5">5</button>
+    <button type="button" data-key="6">6</button>
+    <button type="button" data-key="7">7</button>
+    <button type="button" data-key="8">8</button>
+    <button type="button" data-key="9">9</button>
+    <button type="button" class="blank" tabindex="-1" aria-hidden="true"></button>
+    <button type="button" data-key="0">0</button>
+    <button type="button" class="fn" data-key="del" aria-label="한 자리 지우기">⌫</button>
+  </div>
+
+  <div class="lock-note">가족·주변인이 화면을 훔쳐보지 않도록 거는 잠금입니다.<br>잠금은 측정기 화면과 같은 번호입니다.</div>
+</div>
 <div class="mhead"><b>📖 사용 설명서<span class="ver">v2.8</span></b><a href="./">🎣 측정기</a></div>
 <main>
 <h1>낚싯대 직진도(휨) 측정기 — 현장 사용 설명서</h1>
@@ -272,6 +334,111 @@ details.sec table.mtab{margin-bottom:4px}
 <div class="foot">v2.8 · 임시 사용 설명서 · 측정값은 폰 안에서만 계산되며 어디에도 전송되지 않습니다.</div>
 </main>
 <script>
+/* ---- v2.9 잠금 (측정기와 같은 4자리 PIN · SHA-256 해시만 보관) ---- */
+(function(){
+  var LOCK_AUTH='rsc-auth-v1';
+  var LOCK_SHA='b7d7525bb8de465f1d0bb4c053a1efda4d423dbef59fe6ac7ca0cb44da7e9127'; /* sha256("0813") */
+  var pin='', busy=false;
+  var box=document.getElementById('pinLock');
+  var dots=document.querySelectorAll('#pinDots i');
+  var msg=document.getElementById('pinMsg');
+
+  function sha256Hex(s){
+    function utf8(str){
+      var out=[],i,c;
+      for(i=0;i<str.length;i++){
+        c=str.charCodeAt(i);
+        if(c<0x80) out.push(c);
+        else if(c<0x800){ out.push(0xc0|(c>>6),0x80|(c&63)); }
+        else if(c<0xd800||c>=0xe000){ out.push(0xe0|(c>>12),0x80|((c>>6)&63),0x80|(c&63)); }
+        else { i++; c=0x10000+(((c&0x3ff)<<10)|(str.charCodeAt(i)&0x3ff));
+          out.push(0xf0|(c>>18),0x80|((c>>12)&63),0x80|((c>>6)&63),0x80|(c&63)); }
+      }
+      return out;
+    }
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes=utf8(s), bitLen=bytes.length*8;
+    bytes.push(0x80); while(bytes.length%64!==56) bytes.push(0);
+    bytes.push(0,0,0,0,(bitLen>>>24)&255,(bitLen>>>16)&255,(bitLen>>>8)&255,bitLen&255);
+    function rotr(x,n){ return (x>>>n)|(x<<(32-n)); }
+    for(var off=0;off<bytes.length;off+=64){
+      var w=new Array(64), i;
+      for(i=0;i<16;i++) w[i]=(bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|(bytes[off+i*4+2]<<8)|bytes[off+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+      }
+      var a=H[0],b=H[1],c2=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(i=0;i<64;i++){
+        var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+        var ch=(e&f)^(~e&g);
+        var t1=(h+S1+ch+K[i]+w[i])|0;
+        var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+        var maj=(a&b)^(a&c2)^(b&c2);
+        var t2=(S0+maj)|0;
+        h=g;g=f;f=e;e=(d+t1)|0;d=c2;c2=b;b=a;a=(t1+t2)|0;
+      }
+      H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c2)|0;H[3]=(H[3]+d)|0;
+      H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+    }
+    return H.map(function(x){ return ('00000000'+(x>>>0).toString(16)).slice(-8); }).join('');
+  }
+
+  function paint(){
+    for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on', i<pin.length);
+  }
+  function say(t, err){ msg.textContent=t; msg.className='pin-msg'+(err?' err':''); }
+  function authed(){ try{ return sessionStorage.getItem(LOCK_AUTH)==='1'; }catch(e){ return false; } }
+  function show(){ box.classList.remove('gone'); box.removeAttribute('aria-hidden'); }
+  function hide(){
+    box.classList.add('gone'); box.setAttribute('aria-hidden','true');
+    try{ document.querySelector('main h1').setAttribute('tabindex','-1'); document.querySelector('main h1').focus({preventScroll:true}); }catch(e){}
+  }
+
+  function submitPin(){
+    if(sha256Hex(pin)===LOCK_SHA){
+      try{ sessionStorage.setItem(LOCK_AUTH,'1'); }catch(e){}
+      say('확인되었습니다', false);
+      setTimeout(hide, 160);
+    }else{
+      box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+      say('번호가 맞지 않습니다', true);
+      setTimeout(function(){ pin=''; paint(); say('다시 입력하세요', true); busy=false; }, 460);
+    }
+  }
+  function press(k){
+    if(busy) return;
+    if(k==='del'){ if(pin.length){ pin=pin.slice(0,-1); paint(); say('4자리 입장 번호를 입력하세요', false); } return; }
+    if(!/^[0-9]$/.test(k) || pin.length>=4) return;
+    pin+=k; paint();
+    if(pin.length===4){ say('확인 중…', false); busy=true; setTimeout(submitPin, 90); }
+    else say('4자리 입장 번호를 입력하세요', false);
+  }
+
+  document.getElementById('keypad').addEventListener('click', function(ev){
+    var b=ev.target && ev.target.closest ? ev.target.closest('button[data-key]') : null;
+    if(b) press(b.getAttribute('data-key'));
+  });
+  document.addEventListener('keydown', function(ev){
+    if(box.classList.contains('gone')) return;
+    if(/^[0-9]$/.test(ev.key)){ ev.preventDefault(); press(ev.key); }
+    else if(ev.key==='Backspace'){ ev.preventDefault(); press('del'); }
+  });
+
+  if(authed()) hide();
+  else { show(); paint(); say('4자리 입장 번호를 입력하세요', false);
+    try{ document.querySelector('#keypad button[data-key="1"]').focus({preventScroll:true}); }catch(e){} }
+})();
+
 document.querySelectorAll('[data-jump]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = document.getElementById(b.getAttribute('data-jump'));
